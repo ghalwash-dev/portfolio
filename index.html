@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Ghalwash | Web Developer</title>
+<meta name="description" content="Web developer building fast, Arabic-first full-stack web apps with Node.js. Booking systems, dashboards and PWAs.">
+<meta name="theme-color" content="#0e0f12">
+<style>
+:root{--bg:#0e0f12;--panel:#15171c;--line:#262932;--ink:#f1efe9;--mut:#9a9ca6;--gold:#c9a24d;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(14,15,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:.3px}
+.logo b{color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.lang:hover{border-color:var(--gold);color:var(--gold)}
+.hero{padding:110px 0 90px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-200px -100px auto auto;width:640px;height:640px;background:radial-gradient(closest-side,rgba(201,162,77,.18),transparent);pointer-events:none}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-1.5px;font-weight:750;max-width:14ch}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);font-size:19px;max-width:56ch;margin-top:26px}
+.cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:99px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.2s}
+.btn.pri{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn:not(.pri):hover{border-color:var(--gold);color:var(--gold)}
+.stats{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap}
+.stats div b{display:block;font-size:30px;font-weight:700}
+.stats div span{color:var(--mut);font-size:13px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.8px;margin-bottom:12px}
+.sub{color:var(--mut);max-width:60ch;margin-bottom:44px}
+.proj{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.proj .shots{position:relative}
+.proj .shots img{width:100%;display:block;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.proj .shots .m{position:absolute;width:30%;inset-inline-end:2%;bottom:-6%;border-radius:20px}
+.tag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid rgba(201,162,77,.4);padding:3px 11px;border-radius:99px;margin-bottom:14px}
+.proj h3{font-size:28px;margin-bottom:12px}
+.proj p{color:var(--mut)}
+.proj ul{margin:18px 0 22px;padding-inline-start:20px;color:var(--ink)}
+.proj li{margin:6px 0}
+.proj li::marker{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--panel);border:1px solid var(--line);padding:5px 12px;border-radius:8px;font-size:13px;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h4{font-size:17px;margin-bottom:8px;color:var(--gold)}
+.card p{color:var(--mut);font-size:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.about p{color:var(--mut);margin-bottom:14px}
+.timeline .row{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.timeline .row span{color:var(--mut);font-size:14px;white-space:nowrap}
+.contact{text-align:center}
+.contact .mail{display:inline-block;font-size:clamp(22px,4vw,36px);font-weight:700;margin:14px 0 30px;color:var(--gold);border-bottom:2px solid rgba(201,162,77,.4)}
+footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line);text-align:center}
+[data-ar]{display:none}
+html[lang=ar] [data-en]{display:none}
+html[lang=ar] [data-ar]{display:revert}
+html[lang=ar] h1{letter-spacing:0;line-height:1.25;max-width:none}
+html[lang=ar] .eyebrow{letter-spacing:0}
+@media(max-width:800px){
+ nav ul{display:none}
+ .proj,.about,.grid3{grid-template-columns:1fr}
+ .proj .shots .m{width:34%}
+ .hero{padding:70px 0 60px}
+ .about>*{min-width:0}
+ .timeline .row{flex-wrap:wrap}
+ .stats{gap:28px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a href="#top" class="logo">Mohamed<b>.</b>dev</a>
+ <ul>
+  <li><a href="#work"><span data-en>Work</span><span data-ar>الأعمال</span></a></li>
+  <li><a href="#skills"><span data-en>Skills</span><span data-ar>المهارات</span></a></li>
+  <li><a href="#about"><span data-en>About</span><span data-ar>نبذة</span></a></li>
+  <li><a href="#contact"><span data-en>Contact</span><span data-ar>تواصل</span></a></li>
+ </ul>
+ <button class="lang" id="lang" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="eyebrow"><span data-en>Web Developer · Egypt</span><span data-ar>مطوّر ويب · مصر</span></div>
+ <h1><span data-en>I build web apps that people <em>actually use</em>.</span><span data-ar>أبني تطبيقات ويب <em>يستخدمها الناس فعلا</em>.</span></h1>
+ <p class="lead"><span data-en>Full-stack developer working with Node.js. I focus on clean, tested, Arabic-first products: booking systems, admin dashboards and installable web apps that load fast on any phone.</span><span data-ar>مطوّر ويب متكامل أعمل بـ Node.js. أركّز على منتجات نظيفة ومختبرة وبواجهة عربية أولا: أنظمة حجز ولوحات تحكم وتطبيقات ويب قابلة للتثبيت تعمل بسرعة على أي جوال.</span></p>
+ <div class="cta">
+  <a class="btn pri" href="#work"><span data-en>See my work</span><span data-ar>شاهد أعمالي</span></a>
+  <a class="btn" href="Mohamed-Ghalwash-CV.pdf"><span data-en>Download CV</span><span data-ar>تحميل السيرة الذاتية</span></a>
+  <a class="btn" href="#contact"><span data-en>Get in touch</span><span data-ar>تواصل معي</span></a>
+ </div>
+ <div class="stats">
+  <div><b>159</b><span data-en>automated tests passing</span><span data-ar>اختبار آلي ناجح</span></div>
+  <div><b>0</b><span data-en>runtime dependencies</span><span data-ar>مكتبات خارجية في التشغيل</span></div>
+  <div><b>RTL</b><span data-en>Arabic-first interfaces</span><span data-ar>واجهات عربية أولا</span></div>
+ </div>
+</div></header>
+
+<section id="work"><div class="wrap">
+ <h2><span data-en>Selected work</span><span data-ar>أعمال مختارة</span></h2>
+ <p class="sub"><span data-en>A complete product, from the customer booking page to the owner's dashboard.</span><span data-ar>منتج كامل، من صفحة حجز العميل إلى لوحة تحكم المالك.</span></p>
+ <article class="proj">
+  <div class="shots">
+   <img src="assets/salon-home.jpg" alt="Salon booking page, Arabic RTL" loading="lazy">
+   <img class="m" src="assets/salon-mobile.jpg" alt="Salon booking page on mobile" loading="lazy">
+  </div>
+  <div>
+   <span class="tag"><span data-en>Case study · Full-stack</span><span data-ar>دراسة حالة · ويب متكامل</span></span>
+   <h3><span data-en>Salon booking and management system</span><span data-ar>نظام حجوزات وإدارة صالون</span></h3>
+   <p><span data-en>A men's salon needs online bookings and a simple way to run the day. I built both sides: a fast public booking flow and a full owner and staff dashboard. Shown here with demo data.</span><span data-ar>صالون رجالي يحتاج حجز أونلاين وطريقة بسيطة لإدارة اليوم. بنيت الجانبين: صفحة حجز عامة سريعة، ولوحة تحكم كاملة للمالك والموظفين. معروض هنا ببيانات تجريبية.</span></p>
+   <ul>
+    <li><span data-en>Service, barber and time-slot booking in under a minute, with cancellation by link and a waitlist</span><span data-ar>حجز الخدمة والحلاق والموعد في أقل من دقيقة، مع إلغاء بالرابط وقائمة انتظار</span></li>
+    <li><span data-en>Dashboard: KPIs, customers, revenue reports per barber and per service, discount codes, team and schedules</span><span data-ar>لوحة تحكم: مؤشرات وعملاء وتقارير إيراد لكل حلاق وخدمة وأكواد خصم وفريق ومواعيد</span></li>
+    <li><span data-en>Role-based access (owner / barber), login rate limiting, security headers, health endpoint</span><span data-ar>صلاحيات حسب الدور (مالك / حلاق)، حد لمحاولات الدخول، رؤوس أمان، فحص صحة</span></li>
+    <li><span data-en>Installable PWA, Dockerfile, production and demo modes, 159 automated tests</span><span data-ar>تطبيق ويب قابل للتثبيت، Dockerfile، وضع إنتاج ووضع عرض، 159 اختبارا آليا</span></li>
+   </ul>
+   <div class="chips"><span>Node.js</span><span>SQLite</span><span>Vanilla JS</span><span>HTML / CSS</span><span>PWA</span><span>Docker</span><span>RTL</span></div>
+  </div>
+ </article>
+ <div style="margin-top:70px" class="proj">
+  <div>
+   <span class="tag"><span data-en>Owner dashboard</span><span data-ar>لوحة المالك</span></span>
+   <h3><span data-en>Run the whole day from one screen</span><span data-ar>إدارة اليوم كله من شاشة واحدة</span></h3>
+   <p><span data-en>Today's bookings, occupancy, weekly trend and expected revenue, with tabs for customers, reports, team, discounts and settings. It works on desktop and phone.</span><span data-ar>حجوزات اليوم والإشغال واتجاه الأسبوع والإيراد المتوقع، مع تبويبات للعملاء والتقارير والفريق والخصومات والإعدادات. تعمل على الكمبيوتر والجوال.</span></p>
+  </div>
+  <div class="shots"><img src="assets/salon-admin.jpg" alt="Owner dashboard" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2><span data-en>What I do</span><span data-ar>ماذا أفعل</span></h2>
+ <p class="sub"><span data-en>Small, sturdy stacks. Fewer moving parts means fewer things that break for a business owner.</span><span data-ar>حزم تقنية صغيرة ومتينة. أجزاء أقل تعني أعطالا أقل لصاحب العمل.</span></p>
+ <div class="grid3">
+  <div class="card"><h4>Back end</h4><p>Node.js, REST APIs, SQLite, authentication, roles, rate limiting, input validation.</p></div>
+  <div class="card"><h4>Front end</h4><p><span data-en>Vanilla JavaScript, responsive HTML and CSS, right-to-left layouts, PWA and offline basics.</span><span data-ar>JavaScript، HTML وCSS متجاوبة، تخطيط من اليمين لليسار، PWA.</span></p></div>
+  <div class="card"><h4><span data-en>Quality and delivery</span><span data-ar>الجودة والتسليم</span></h4><p><span data-en>Automated tests, security headers, Docker, production and demo configs, clear Arabic and English docs.</span><span data-ar>اختبارات آلية، رؤوس أمان، Docker، إعدادات إنتاج وعرض، توثيق واضح بالعربية والإنجليزية.</span></p></div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2><span data-en>About</span><span data-ar>نبذة</span></h2>
+  <p><span data-en>I'm Mohamed Ashraf Ghalwash, a web developer based in Egypt. I like turning a business owner's daily headaches into a simple tool that just works, in the language their customers speak.</span><span data-ar>أنا محمد أشرف غلوش، مطوّر ويب من مصر. أحب تحويل مشاكل صاحب العمل اليومية إلى أداة بسيطة تعمل بلا تعقيد، وبلغة عملائه.</span></p>
+  <p><span data-en>I hold a B.A. in Education, English Language (Al-Azhar University), so I write clear interfaces and documentation in both English and Arabic.</span><span data-ar>حاصل على ليسانس آداب وتربية، قسم اللغة الإنجليزية من جامعة الأزهر، لذلك أكتب واجهات ووثائق واضحة بالإنجليزية والعربية.</span></p>
+ </div>
+ <div class="timeline">
+  <div class="row"><div><b><span data-en>B.A. Education, English Language</span><span data-ar>ليسانس آداب وتربية، اللغة الإنجليزية</span></b><br><span style="white-space:normal">Al-Azhar University</span></div><span>2020 – 2024</span></div>
+  <div class="row"><div><b><span data-en>Languages</span><span data-ar>اللغات</span></b><br><span style="white-space:normal"><span data-en>Arabic (native), English</span><span data-ar>العربية (الأم)، الإنجليزية</span></span></div><span></span></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+ <h2><span data-en>Let's build something.</span><span data-ar>لنبنِ شيئا معا.</span></h2>
+ <p class="sub" style="margin-inline:auto"><span data-en>Open to freelance web projects.</span><span data-ar>متاح لمشاريع ويب فريلانس.</span></p>
+ <a class="mail" href="mailto:mohamedgl764@gmail.com">mohamedgl764@gmail.com</a><br>
+ <a class="btn pri" href="Mohamed-Ghalwash-CV.pdf"><span data-en>Download CV (EN)</span><span data-ar>السيرة الذاتية (EN)</span></a>
+ <a class="btn" href="Mohamed-Ghalwash-CV-AR.pdf"><span data-en>CV in Arabic</span><span data-ar>السيرة الذاتية بالعربية</span></a>
+</div></section>
+
+<footer>© 2026 Mohamed Ashraf Ghalwash</footer>
+
+<script>
+(function(){
+ var h=document.documentElement,b=document.getElementById('lang');
+ function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('lang',l)}catch(e){}}
+ var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+ if(s)set(s);
+ b.onclick=function(){set(h.lang==='ar'?'en':'ar')};
+})();
+</script>
+</body>
+</html>
