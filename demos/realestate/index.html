@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقارنا | عقارات السعودية (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#1d4ed8}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.hero{border-radius:22px;margin:16px 0;min-height:220px;display:flex;align-items:flex-end;background:url(img/31849530.jpg) center/cover;position:relative;overflow:hidden}
+.hero .in{position:relative;z-index:2;width:100%;padding:26px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
+.hero h1{font-size:28px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.searchrow select{width:auto;min-width:140px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:80px}
+.lst{overflow:hidden;display:flex;flex-direction:column}
+.lst .im{position:relative}
+.lst img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.fav{position:absolute;top:8px;inset-inline-end:8px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);font-size:17px;display:flex;align-items:center;justify-content:center}
+.fav.on{background:var(--acc);color:#fff}
+.lst .b{padding:14px}
+.lst h3{font-size:17px}
+.loc{font-size:13px;color:var(--mut)}
+.specs{display:flex;gap:14px;font-size:13px;color:var(--mut);margin:8px 0}
+.price{font-weight:800;font-size:19px;color:var(--acc)}
+.price span{font-size:13px;font-weight:400;color:var(--mut)}
+#modal{inset-inline:0;bottom:0;top:auto;max-height:90vh;max-width:640px;margin:auto;border-radius:24px 24px 0 0}
+#modal .body{padding:0 22px 22px;overflow:auto}
+#modal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.mh{display:flex;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+@media(max-width:640px){.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <section class="hero"><div class="in"><h1 data-t="heroh">ابحث عن بيتك في السعودية</h1><p data-t="herop">فلل وشقق ومكاتب — عينات توضيحية للعرض</p></div></section>
+ <div class="searchrow card" style="padding:12px">
+  <select id="fcity" data-t-aria="city"></select>
+  <select id="ftype" data-t-aria="type"></select>
+  <select id="fsort" data-t-aria="sort"></select>
+  <div class="sld row" style="flex:1;min-width:200px"><span class="mut" style="font-size:13px" data-t="max">أعلى سعر</span><input type="range" id="fmax" min="200000" max="5000000" step="100000" value="5000000" style="flex:1"><output id="fmaxo" style="font-weight:700;min-width:110px"></output></div>
+  <button class="chip" id="ffav" data-t="favonly">المفضلة</button>
+ </div>
+ <section id="grid"></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="modal" role="dialog" aria-modal="true">
+ <div class="mh"><h2 id="mt"></h2><div class="sp"></div><button class="chip" id="closem" data-t-aria="close">✕</button></div>
+ <div class="body" id="mbody"></div>
+</aside>
+<script src="../shared/app.js"></script>
+<script>
+var L=[
+ {id:1,img:'13752348.jpg',type:'villa',city:'riyadh',price:2800000,beds:5,baths:4,area:420,ar:'فيلا عصرية بحي الياسمين',en:'Modern villa, Al Yasmin',dar:'فيلا حديثة بتصميم مفتوح وحديقة خاصة',den:'Contemporary villa, open plan, private garden'},
+ {id:2,img:'38661238.jpg',type:'apt',city:'jeddah',price:950000,beds:3,baths:2,area:165,ar:'شقة فاخرة بإطلالة',en:'Luxury apartment with a view',dar:'تشطيبات راقية وصالة واسعة',den:'High-end finishes, spacious lounge'},
+ {id:3,img:'31737861.jpg',type:'villa',city:'riyadh',price:3900000,beds:6,baths:5,area:540,ar:'فيلا واجهة زجاجية',en:'Glass-front villa',dar:'إضاءة ليلية مميزة ومساحات واسعة',den:'Striking night lighting and generous space'},
+ {id:4,img:'7167067.jpg',type:'apt',city:'khobar',price:620000,beds:2,baths:2,area:110,ar:'شقة عصرية قرب الكورنيش',en:'Modern flat near the Corniche',dar:'قريبة من الخدمات والبحر',den:'Close to amenities and the sea'},
+ {id:5,img:'19227245.jpg',type:'apt',city:'riyadh',price:780000,beds:2,baths:2,area:125,ar:'شقة بمطبخ مفتوح',en:'Apartment, open kitchen',dar:'مطبخ حديث وتوزيع عملي',den:'Modern kitchen, practical layout'},
+ {id:6,img:'38299664.jpg',type:'villa',city:'jeddah',price:4500000,beds:7,baths:6,area:700,ar:'فيلا مع مسبح',en:'Villa with pool',dar:'مسبح خاص وجلسات خارجية',den:'Private pool and outdoor seating'},
+ {id:7,img:'5511098.jpg',type:'office',city:'riyadh',price:1500000,beds:0,baths:2,area:240,ar:'مكتب إداري جاهز',en:'Ready office space',dar:'تقسيمات زجاجية وموقع تجاري',den:'Glass partitions, commercial location'},
+ {id:8,img:'38661238.jpg',type:'apt',city:'dammam',price:540000,beds:1,baths:1,area:85,ar:'شقة غرفة وصالة',en:'One-bedroom flat',dar:'مناسبة للاستثمار',den:'Investment-friendly unit'}];
+var CITIES=[['all','كل المدن','All cities'],['riyadh','الرياض','Riyadh'],['jeddah','جدة','Jeddah'],['khobar','الخبر','Khobar'],['dammam','الدمام','Dammam']];
+var TYPES=[['all','كل الأنواع','All types'],['villa','فيلا','Villa'],['apt','شقة','Apartment'],['office','مكتب','Office']];
+var SORTS=[['new','الأحدث','Newest'],['lo','السعر: من الأقل','Price: low to high'],['hi','السعر: من الأعلى','Price: high to low'],['area','المساحة','Area']];
+var D={title:{ar:'عقارنا | عقارات السعودية (تجريبي)',en:'Aqarna | Saudi Real Estate (Demo)'},
+heroh:{ar:'ابحث عن بيتك في السعودية',en:'Find your home in Saudi Arabia'},herop:{ar:'فلل وشقق ومكاتب — عينات توضيحية للعرض',en:'Villas, apartments and offices — illustrative samples'},
+city:{ar:'المدينة',en:'City'},type:{ar:'النوع',en:'Type'},sort:{ar:'الترتيب',en:'Sort'},max:{ar:'أعلى سعر',en:'Max price'},
+favonly:{ar:'المفضلة ♥',en:'Favourites ♥'},close:{ar:'إغلاق',en:'Close'},beds:{ar:'غرف',en:'beds'},baths:{ar:'حمامات',en:'baths'},m:{ar:'م²',en:'m²'},
+contact:{ar:'تواصل لطلب معاينة',en:'Request a viewing'},sent:{ar:'تم إرسال الطلب (تجريبي)',en:'Request sent (demo)'},name:{ar:'الاسم',en:'Name'},email:{ar:'البريد الإلكتروني',en:'Email'},
+req:{ar:'هذا الحقل مطلوب',en:'This field is required'},none:{ar:'لا توجد نتائج مطابقة',en:'No matching results'}};
+var st={city:'all',type:'all',sort:'new',max:5000000,favonly:false,favs:App.get('favs',{})};
+function nm(l){return App.lang==='ar'?l.ar:l.en}function ds(l){return App.lang==='ar'?l.dar:l.den}
+function fill(id,arr){var s=document.getElementById(id);s.innerHTML='';arr.forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=App.lang==='ar'?o[1]:o[2];s.appendChild(x)})}
+function render(){fill('fcity',CITIES);document.getElementById('fcity').value=st.city;fill('ftype',TYPES);document.getElementById('ftype').value=st.type;fill('fsort',SORTS);document.getElementById('fsort').value=st.sort;
+ document.getElementById('fmaxo').textContent=App.money(st.max);document.getElementById('ffav').classList.toggle('on',st.favonly);
+ var g=document.getElementById('grid');g.innerHTML='';
+ var list=L.filter(function(l){return (st.city==='all'||l.city===st.city)&&(st.type==='all'||l.type===st.type)&&l.price<=st.max&&(!st.favonly||st.favs[l.id])});
+ if(st.sort==='lo')list.sort(function(a,b){return a.price-b.price});if(st.sort==='hi')list.sort(function(a,b){return b.price-a.price});if(st.sort==='area')list.sort(function(a,b){return b.area-a.area});
+ if(!list.length){g.innerHTML='<div class="empty card" style="grid-column:1/-1">'+App.t('none')+'</div>';return}
+ list.forEach(function(l){var el=document.createElement('article');el.className='card lst';
+  el.innerHTML='<div class="im"><img src="img/'+l.img+'" alt="'+App.esc(nm(l))+'" loading="lazy"><span class="tag">'+App.tx(TYPES.find(function(t){return t[0]===l.type}).slice(1)[App.lang==='ar'?0:1])+'</span><button class="fav'+(st.favs[l.id]?' on':'')+'" data-t-aria="favonly">♥</button></div><div class="b"><h3>'+App.esc(nm(l))+'</h3><div class="loc">'+App.tx(CITIES.find(function(c){return c[0]===l.city}).slice(1)[App.lang==='ar'?0:1])+'</div><div class="specs">'+(l.beds?'<span>🛏 '+l.beds+' '+App.t('beds')+'</span>':'')+'<span>🛁 '+l.baths+'</span><span>📐 '+l.area+' '+App.t('m')+'</span></div><div class="row"><span class="price">'+App.money(l.price)+'</span><span class="sp"></span><button class="btn sm" data-t-aria="contact">'+App.t('contact')+'</button></div></div>';
+  el.querySelector('.fav').onclick=function(){st.favs[l.id]=!st.favs[l.id];if(!st.favs[l.id])delete st.favs[l.id];App.put('favs',st.favs);render()};
+  el.querySelector('.btn').onclick=function(){openModal(l)};
+  g.appendChild(el)})}
+function openModal(l){document.getElementById('mt').textContent=nm(l);
+ document.getElementById('mbody').innerHTML='<img src="img/'+l.img+'" alt=""><p style="margin:12px 0">'+App.esc(ds(l))+'</p><div class="specs">'+(l.beds?'<span>🛏 '+l.beds+'</span>':'')+'<span>🛁 '+l.baths+'</span><span>📐 '+l.area+' '+App.t('m')+'</span></div><div class="price" style="margin:8px 0 14px">'+App.money(l.price)+'</div><label data-t="name">'+App.t('name')+'</label><input id="mn"><label data-t="email">'+App.t('email')+'</label><input id="me" type="email"><div class="emsg" id="merr" style="color:#dc2626;font-size:12px;min-height:16px"></div><button class="btn block" id="msend">'+App.t('contact')+'</button>';
+ document.getElementById('msend').onclick=function(){var ok=document.getElementById('mn').value.trim()&&/@/.test(document.getElementById('me').value);document.getElementById('merr').textContent=ok?'':App.t('req');if(ok){App.toast(App.t('sent'));closeM()}};
+ document.getElementById('scrim').classList.add('on');document.getElementById('modal').classList.add('on')}
+function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+document.getElementById('closem').onclick=closeM;document.getElementById('scrim').onclick=closeM;
+document.getElementById('fcity').onchange=function(e){st.city=e.target.value;render()};
+document.getElementById('ftype').onchange=function(e){st.type=e.target.value;render()};
+document.getElementById('fsort').onchange=function(e){st.sort=e.target.value;render()};
+document.getElementById('fmax').oninput=function(e){st.max=+e.target.value;render()};
+document.getElementById('ffav').onclick=function(){st.favonly=!st.favonly;render()};
+App.init({dict:D,ns:'re',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+</script>
+</body>
+</html>

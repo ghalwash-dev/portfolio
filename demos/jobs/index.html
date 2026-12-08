@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وظفني | وظائف السعودية (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#6d28d9}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.hero{padding:34px 20px;text-align:center}
+.hero h1{font-size:30px}.hero p{color:var(--mut)}
+.bigsearch{display:flex;gap:10px;max-width:640px;margin:18px auto 0;flex-wrap:wrap}
+.bigsearch input{flex:1;min-width:220px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.job{display:flex;gap:14px;padding:18px;margin-bottom:12px;cursor:pointer;transition:.15s}
+.job:hover{transform:translateY(-2px)}
+.av{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;flex:none}
+.job h3{font-size:17px}.co{font-size:13px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag2{font-size:12px;background:color-mix(in srgb,var(--acc) 9%,#fff);color:var(--acc);padding:3px 10px;border-radius:999px;font-weight:600}
+.sal{font-weight:800;white-space:nowrap}
+.save{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px}
+.save.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#modal{inset-inline:0;bottom:0;top:auto;max-height:92vh;max-width:680px;margin:auto;border-radius:24px 24px 0 0}
+.mh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+#modal .body{padding:22px;overflow:auto}
+.duty{padding-inline-start:18px;margin:8px 0}
+.duty li{margin:6px 0}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <section class="hero"><h1 data-t="heroh">وظيفتك التالية في التقنية تبدأ هنا</h1><p data-t="herop">وظائف عينات توضيحية من شركات افتراضية</p>
+ <div class="bigsearch"><input id="q" data-t-ph="searchph"><button class="btn" id="go" data-t="search">بحث</button></div></section>
+ <div class="filters" id="filters"></div>
+ <section id="list" aria-live="polite"></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="modal" role="dialog" aria-modal="true">
+ <div class="mh"><div class="av" id="mav"></div><div><h2 id="mt" style="font-size:19px"></h2><div class="co" id="mco"></div></div><div class="sp"></div><button class="chip" id="closem" data-t-aria="close">✕</button></div>
+ <div class="body" id="mbody"></div>
+</aside>
+<script src="../shared/app.js"></script>
+<script>
+var COS=[{n:'تِك نوفا',e:'TechNova',c:'#0ea5e9'},{n:'بيانات الخليج',e:'Gulf Data',c:'#16a34a'},{n:'سحابة',e:'Sahaba Cloud',c:'#f59e0b'},{n:'مدى للتقنية',e:'Mada Tech',c:'#ef4444'},{n:'نمو الرقمية',e:'Numu Digital',c:'#8b5cf6'}];
+var J=[
+ {id:1,co:0,ar:'مهندس برمجيات أول',en:'Senior Software Engineer',city:'riyadh',t:'full',rem:true,sal:'22000-28000',dar:['قيادة فريق صغير من المطورين','تصميم واجهات برمجية وأنظمة موزعة','مراجعة الكود ورفع جودة الإنتاج'],den:['Lead a small team of developers','Design APIs and distributed systems','Review code and raise quality']},
+ {id:2,co:1,ar:'محلل بيانات',en:'Data Analyst',city:'jeddah',t:'full',rem:false,sal:'14000-18000',dar:['بناء لوحات مؤشرات','تحليل بيانات المبيعات','التعاون مع فرق المنتج'],den:['Build dashboards','Analyze sales data','Work with product teams']},
+ {id:3,co:2,ar:'مهندس سحابة (دوام جزئي)',en:'Cloud Engineer (Part-time)',city:'riyadh',t:'part',rem:true,sal:'9000-12000',dar:['إدارة بنية تحتية سحابية','أتمتة النشر','مراقبة الأداء'],den:['Manage cloud infrastructure','Automate deployments','Monitor performance']},
+ {id:4,co:3,ar:'مصمم واجهات UX/UI',en:'UX/UI Designer',city:'khobar',t:'full',rem:true,sal:'13000-17000',dar:['تصميم تجارب استخدام عربية وإنجليزية','بناء أنظمة تصميم','اختبارات قابلية الاستخدام'],den:['Design bilingual experiences','Build design systems','Run usability tests']},
+ {id:5,co:4,ar:'مطور واجهات أمامية',en:'Frontend Developer',city:'riyadh',t:'full',rem:false,sal:'15000-20000',dar:['تطوير واجهات React','تحسين الأداء والوصولية','دعم اللغتين RTL/LTR'],den:['Build React interfaces','Improve performance and accessibility','Support RTL/LTR']},
+ {id:6,co:2,ar:'مختص دعم فني',en:'Technical Support Specialist',city:'dammam',t:'contract',rem:false,sal:'7000-9000',dar:['حل تذاكر العملاء','توثيق الحلول','تصعيد المشاكل التقنية'],den:['Resolve customer tickets','Document solutions','Escalate technical issues']},
+ {id:7,co:4,ar:'مدير منتجات',en:'Product Manager',city:'riyadh',t:'full',rem:true,sal:'25000-32000',dar:['وضع خارطة طريق المنتج','تحليل السوق الخليجي','قيادة الإطلاقات'],den:['Own the product roadmap','Analyze the Gulf market','Lead launches']},
+ {id:8,co:1,ar:'مهندس ذكاء اصطناعي',en:'AI Engineer',city:'jeddah',t:'contract',rem:true,sal:'20000-26000',dar:['بناء نماذج لغوية عربية','تكامل النماذج مع المنتجات','تقييم جودة المخرجات'],den:['Build Arabic language models','Integrate models into products','Evaluate output quality']}];
+var CITIES=[['all','كل المدن','All cities'],['riyadh','الرياض','Riyadh'],['jeddah','جدة','Jeddah'],['khobar','الخبر','Khobar'],['dammam','الدمام','Dammam']];
+var TT=[['all','كل الأنواع','All types'],['full','دوام كامل','Full-time'],['part','دوام جزئي','Part-time'],['contract','عقد','Contract']];
+var D={title:{ar:'وظفني | وظائف السعودية (تجريبي)',en:'Wathefni | Saudi Jobs (Demo)'},
+heroh:{ar:'وظيفتك التالية في التقنية تبدأ هنا',en:'Your next tech job starts here'},herop:{ar:'وظائف عينات توضيحية من شركات افتراضية',en:'Sample listings from fictional companies'},
+searchph:{ar:'مسمى وظيفي أو شركة…',en:'Job title or company…'},search:{ar:'بحث',en:'Search'},close:{ar:'إغلاق',en:'Close'},
+remote:{ar:'عن بُعد',en:'Remote'},apply:{ar:'قدّم الآن',en:'Apply now'},save:{ar:'حفظ',en:'Save'},
+about:{ar:'المهام',en:'Responsibilities'},name:{ar:'الاسم الكامل',en:'Full name'},email:{ar:'البريد الإلكتروني',en:'Email'},
+cv:{ar:'رابط السيرة الذاتية (اختياري)',en:'CV link (optional)'},send:{ar:'إرسال الطلب',en:'Submit application'},
+req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},sent:{ar:'تم إرسال طلبك (تجريبي)',en:'Application sent (demo)'},
+none:{ar:'لا توجد وظائف مطابقة',en:'No matching jobs'},found:{ar:'وظيفة',en:'jobs'},saved:{ar:'المحفوظة',en:'Saved'}};
+var st={q:'',city:'all',t:'all',saved:App.get('saved',{}),showSaved:false};
+function nm(j){return App.lang==='ar'?j.ar:j.en}function coN(j){return App.lang==='ar'?COS[j.co].n:COS[j.co].e}
+function render(){var f=document.getElementById('filters');f.innerHTML='';
+ var chips=[['saved','♥ '+App.t('saved'),st.showSaved],['remote','⌂ '+App.t('remote'),st.rem]]; 
+ chips.forEach(function(c){var b=document.createElement('button');b.className='chip'+(c[2]?' on':'');b.textContent=c[1];
+  b.onclick=function(){if(c[0]==='saved')st.showSaved=!st.showSaved;else st.rem=!st.rem;render()};f.appendChild(b)});
+ [['city',CITIES],['t',TT]].forEach(function(p){var s=document.createElement('select');s.style.width='auto';p[1].forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=App.lang==='ar'?o[1]:o[2];s.appendChild(x)});s.value=st[p[0]];s.onchange=function(){st[p[0]]=s.value;render()};f.appendChild(s)});
+ var g=document.getElementById('list');g.innerHTML='';
+ var list=J.filter(function(j){var ok=(!st.q||(nm(j)+coN(j)).toLowerCase().indexOf(st.q.toLowerCase())>-1||j.ar.indexOf(st.q)>-1)&&(st.city==='all'||j.city===st.city)&&(st.t==='all'||j.t===st.t)&&(!st.rem||j.rem)&&(!st.showSaved||st.saved[j.id]);return ok});
+ if(!list.length){g.innerHTML='<div class="empty card">'+App.t('none')+'</div>';return}
+ list.forEach(function(j){var co=COS[j.co];var el=document.createElement('article');el.className='card job';
+  el.innerHTML='<div class="av" style="background:'+co.c+'">'+coN(j)[0]+'</div><div style="flex:1"><h3>'+App.esc(nm(j))+'</h3><div class="co">'+App.esc(coN(j))+' · '+App.tx(CITIES.find(function(c){return c[0]===j.city}).slice(1)[App.lang==='ar'?0:1])+'</div><div class="tags"><span class="tag2">'+App.tx(TT.find(function(t){return t[0]===j.t}).slice(1)[App.lang==='ar'?0:1])+'</span>'+(j.rem?'<span class="tag2">'+App.t('remote')+'</span>':'')+'</div></div><div style="text-align:end"><div class="sal">'+j.sal+' <span style="font-weight:400;font-size:12px">'+(App.lang==='ar'?'ر.س':'SAR')+'</span></div><button class="save'+(st.saved[j.id]?' on':'')+'" style="margin-top:8px" aria-label="'+App.t('save')+'">'+(st.saved[j.id]?'★':'☆')+'</button></div>';
+  el.querySelector('.save').onclick=function(e){e.stopPropagation();st.saved[j.id]=!st.saved[j.id];if(!st.saved[j.id])delete st.saved[j.id];App.put('saved',st.saved);render()};
+  el.onclick=function(){openJ(j)};g.appendChild(el)})}
+function openJ(j){var co=COS[j.co];document.getElementById('mav').style.background=co.c;document.getElementById('mav').textContent=coN(j)[0];
+ document.getElementById('mt').textContent=nm(j);document.getElementById('mco').textContent=coN(j);
+ var dts=App.lang==='ar'?j.dar:j.den;
+ document.getElementById('mbody').innerHTML='<h3 style="margin:6px 0">'+App.t('about')+'</h3><ul class="duty">'+dts.map(function(d){return '<li>'+App.esc(d)+'</li>'}).join('')+'</ul><div class="sal" style="margin:12px 0">'+j.sal+' '+(App.lang==='ar'?'ر.س':'SAR')+'</div><label>'+App.t('name')+'</label><input id="an"><label>'+App.t('email')+'</label><input id="ae" type="email"><label>'+App.t('cv')+'</label><input id="ac" type="url"><div id="aerr" style="color:#dc2626;font-size:12px;min-height:16px"></div><button class="btn block" id="asend">'+App.t('send')+'</button>';
+ document.getElementById('asend').onclick=function(){var ok=document.getElementById('an').value.trim()&&/@/.test(document.getElementById('ae').value);document.getElementById('aerr').textContent=ok?'':App.t('req');if(ok){App.toast(App.t('sent'));closeM()}};
+ document.getElementById('scrim').classList.add('on');document.getElementById('modal').classList.add('on')}
+function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+document.getElementById('closem').onclick=closeM;document.getElementById('scrim').onclick=closeM;
+document.getElementById('q').oninput=function(e){st.q=e.target.value;render()};
+document.getElementById('go').onclick=render;
+App.init({dict:D,ns:'jobs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+</script>
+</body>
+</html>

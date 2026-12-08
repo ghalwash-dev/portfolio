@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم درة | طلب طعام أونلاين (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#b45309}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}.logo b{color:var(--acc)}
+.search{flex:1;position:relative;max-width:420px}
+.search input{padding-inline-start:38px}
+.search svg{position:absolute;inset-inline-start:12px;top:13px;opacity:.55}
+.hero{border-radius:22px;overflow:hidden;position:relative;margin:16px 0;min-height:180px;display:flex;align-items:flex-end;background:url(img/38431262.jpg) center/cover}
+.hero .in{position:relative;z-index:2;padding:28px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);width:100%}
+.hero h1{font-size:30px;line-height:1.25}.hero p{opacity:.92}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:120px}
+.dish{display:flex;flex-direction:column;overflow:hidden}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dish .b{padding:14px}
+.dish h3{font-size:17px;margin-bottom:2px}
+.dish .desc{font-size:13px;color:var(--mut);min-height:40px}
+.dish .f{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-weight:800;font-size:17px}
+.add{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-size:22px;line-height:0}
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+#cartbar{position:fixed;bottom:16px;inset-inline:0;z-index:55;display:none}
+#cartbar.on{display:block}
+#cartbar .in{max-width:1080px;margin:auto;padding:0 16px}
+#cartbar .btn{box-shadow:0 12px 30px -10px rgba(0,0,0,.45);display:flex;justify-content:space-between;width:100%;border-radius:16px;padding:16px 22px;font-size:16px}
+#drawer{inset-inline-end:0;top:0;bottom:0;width:min(430px,94vw)}
+#drawer header{display:flex;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+#ditems{flex:1;overflow:auto;padding:8px 18px}
+.ditem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ditem img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ditem h4{font-size:15px}.ditem .mut{font-size:12px}
+.dsum{padding:14px 18px;border-top:1px solid var(--line);background:var(--card)}
+.dsum .row{justify-content:space-between;font-size:14px;padding:2px 0}
+.dsum .total{font-weight:800;font-size:17px;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+#track{inset-inline:0;bottom:0;top:auto;max-height:88vh;border-radius:24px 24px 0 0;max-width:560px;margin:auto}
+#track .body{padding:22px;overflow:auto}
+.steps{list-style:none;margin-top:14px}
+.steps li{display:flex;gap:14px;padding:14px 0;position:relative}
+.steps li::before{content:"";position:absolute;inset-inline-start:11px;top:40px;bottom:-6px;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;position:relative;z-index:2}
+li.done .dot{background:var(--ok);border-color:var(--ok)}
+li.done .dot::after{content:"✓";color:#fff;font-size:13px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+li.now .dot{border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 20%,transparent)}
+li.now .st{font-weight:800;color:var(--acc)}
+li.mut .st{color:var(--mut)}
+.eta{font-size:14px;background:color-mix(in srgb,var(--acc) 10%,#fff);border:1px solid color-mix(in srgb,var(--acc) 30%,#fff);padding:10px 14px;border-radius:12px;margin-top:6px}
+.field.err input{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.emsg{color:#dc2626;font-size:12px;min-height:16px}
+.pay{display:flex;gap:10px;margin-top:6px}
+.pay .opt{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#fff}
+.pay .opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,#fff);font-weight:700}
+@media(max-width:640px){.hero h1{font-size:22px}#grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid" data-t="skip">Skip</a>
+<div class="demo-banner" id="banner"></div>
+<header class="site"><div class="wrap hbar">
+  <div class="logo"><span data-t="brand1">مطعم</span> <b data-t="brand2">دُرة</b></div>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" data-t-ph="searchph" aria-label="search"></div>
+  <div class="sp"></div>
+  <button class="chip" id="trackbtn" data-t="track">تتبع طلبي</button>
+</div></header>
+<main class="wrap">
+  <section class="hero"><div class="in"><h1 data-t="heroh">أكل بيتي بنكهة الخليج، يوصلك ساخن</h1><p data-t="herop">كبسة، مشويات، وشاورما تُحضَّر عند الطلب</p></div></section>
+  <nav class="pills" id="cats" aria-label="categories"></nav>
+  <section id="grid" aria-live="polite"></section>
+</main>
+<div id="cartbar"><div class="in"><button class="btn" id="opencart"><span id="cbcount"></span><span id="cbtotal"></span></button></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="drawer" role="dialog" aria-modal="true">
+  <header><h2 data-t="cart">سلة الطلب</h2><div class="sp"></div><button class="chip" id="closecart" data-t-aria="close">✕</button></header>
+  <div id="ditems"></div>
+  <div id="checkout" class="hide" style="padding:0 18px 8px">
+    <div class="field" id="fname"><label data-t="name">الاسم</label><input id="in-name" autocomplete="name"><div class="emsg" id="e-name"></div></div>
+    <div class="field" id="faddr"><label data-t="addr">عنوان التوصيل</label><input id="in-addr"><div class="emsg" id="e-addr"></div></div>
+    <label data-t="pay">طريقة الدفع</label>
+    <div class="pay"><button class="opt on" data-p="cod" data-t="cod">عند الاستلام</button><button class="opt" data-p="card" data-t="carddemo">بطاقة (تجريبي)</button></div>
+  </div>
+  <div class="dsum" id="dsum"></div>
+</aside>
+<aside class="sheet" id="track" role="dialog" aria-modal="true">
+  <header style="display:flex;align-items:center;padding:18px;border-bottom:1px solid var(--line)"><h2 data-t="tracktitle">تتبع الطلب</h2><div class="sp"></div><button class="chip" id="closetrack" data-t-aria="close">✕</button></header>
+  <div class="body" id="trackbody"></div>
+</aside>
+<script src="../shared/app.js"></script>
+<script>
+var IMGS={kabsa:'32986473.jpg',mandi:'32986472.jpg',grill:'29358864.jpg',shaw:'6416559.jpg',burger:'15010311.jpg',pizza:'5848255.jpg',pasta:'14930716.jpg',grilled:'34134207.jpg',fatt:'12557608.jpg',fries:'18467142.jpg',cake:'14457504.jpg',juice:'17429550.jpg',mezze:'6275158.jpg'};
+var MENU=[
+ {id:'kabsa',cat:'mains',img:IMGS.kabsa,price:45,ar:'كبسة لحم',en:'Lamb Kabsa',dar:'أرز بسمتي متبل مع لحم ضأن',den:'Spiced basmati rice with lamb'},
+ {id:'mandi',cat:'mains',img:IMGS.mandi,price:42,ar:'مندي دجاج',en:'Chicken Mandi',dar:'دجاج مشوي على أرز زعفران',den:'Grilled chicken over saffron rice'},
+ {id:'grill',cat:'mains',img:IMGS.grill,price:68,ar:'مشاوي مشكلة',en:'Mixed Grill',dar:'كباب وشيش طاووق وريش',den:'Kebab, shish tawook and lamb chops'},
+ {id:'grilled',cat:'mains',img:IMGS.grilled,price:38,ar:'دجاج مشوي مع أرز',en:'Grilled Chicken & Rice',dar:'نصف دجاجة متبلة مع أرز وسلطة',den:'Half marinated chicken, rice and salad'},
+ {id:'shaw',cat:'sand',img:IMGS.shaw,price:18,ar:'شاورما دجاج',en:'Chicken Shawarma',dar:'خبز صاج وثومية',den:'Saj bread with garlic sauce'},
+ {id:'burger',cat:'sand',img:IMGS.burger,price:32,ar:'برجر لحم',en:'Beef Burger',dar:'لحم واغيو مع جبنة شيدر',den:'Wagyu beef with cheddar'},
+ {id:'pizza',cat:'sand',img:IMGS.pizza,price:39,ar:'بيتزا خضار',en:'Veggie Pizza',dar:'عجينة إيطالية وخضار طازجة',den:'Italian dough, fresh vegetables'},
+ {id:'pasta',cat:'sand',img:IMGS.pasta,price:35,ar:'باستا ألفريدو',en:'Alfredo Pasta',dar:'كريمة وجبنة بارميزان',den:'Cream and parmesan'},
+ {id:'fatt',cat:'start',img:IMGS.fatt,price:24,ar:'سلطة سيزر',en:'Caesar Salad',dar:'خس روماني ودجاج مشوي',den:'Romaine lettuce, grilled chicken'},
+ {id:'mezze',cat:'start',img:IMGS.mezze,price:28,ar:'مقبلات مشكلة',en:'Mezze Platter',dar:'حمص وفلافل وشكشوكة',den:'Hummus, falafel and shakshuka'},
+ {id:'fries',cat:'start',img:IMGS.fries,price:12,ar:'بطاطس مقلية',en:'French Fries',dar:'مقرمشة مع صوص خاص',den:'Crispy with house sauce'},
+ {id:'cake',cat:'sweet',img:IMGS.cake,price:26,ar:'كيك شوكولاتة',en:'Chocolate Cake',dar:'طبقات غنية بالكاكاو',den:'Rich cocoa layers'},
+ {id:'juice',cat:'sweet',img:IMGS.juice,price:14,ar:'عصير برتقال طازج',en:'Fresh Orange Juice',dar:'يُعصر عند الطلب',den:'Squeezed to order'}];
+var CATS=[['all','الكل','All'],['mains','أطباق رئيسية','Mains'],['sand','ساندويتش وبيتزا','Sandwiches & Pizza'],['start','مقبلات وسلطات','Starters & Salads'],['sweet','حلويات ومشروبات','Desserts & Drinks']];
+var D={title:{ar:'مطعم درة | طلب طعام أونلاين (تجريبي)',en:'Durra Restaurant | Online Food Ordering (Demo)'},
+brand1:{ar:'مطعم',en:'Durra'},brand2:{ar:'دُرة',en:'Restaurant'},searchph:{ar:'ابحث عن طبق…',en:'Search a dish…'},skip:{ar:'تخطَّ إلى القائمة',en:'Skip to menu'},
+heroh:{ar:'أكل بيتي بنكهة الخليج، يوصلك ساخن',en:'Gulf home cooking, delivered hot'},herop:{ar:'كبسة، مشويات، وشاورما تُحضَّر عند الطلب',en:'Kabsa, grills and shawarma made to order'},
+track:{ar:'تتبع طلبي',en:'Track my order'},cart:{ar:'سلة الطلب',en:'Your cart'},close:{ar:'إغلاق',en:'Close'},empty:{ar:'السلة فارغة',en:'Your cart is empty'},
+name:{ar:'الاسم',en:'Name'},addr:{ar:'عنوان التوصيل',en:'Delivery address'},pay:{ar:'طريقة الدفع',en:'Payment method'},
+cod:{ar:'عند الاستلام',en:'Cash on delivery'},carddemo:{ar:'بطاقة (تجريبي)',en:'Card (demo)'},
+sub:{ar:'المجموع الفرعي',en:'Subtotal'},del:{ar:'التوصيل',en:'Delivery'},vat:{ar:'الضريبة 15%',en:'VAT 15%'},tot:{ar:'الإجمالي',en:'Total'},
+place:{ar:'تأكيد الطلب',en:'Place order'},req:{ar:'هذا الحقل مطلوب',en:'This field is required'},added:{ar:'أُضيف إلى السلة',en:'Added to cart'},
+viewcart:{ar:'عرض السلة',en:'View cart'},tracktitle:{ar:'تتبع الطلب',en:'Order tracking'},noorder:{ar:'لا يوجد طلب نشط. أضف أطباقاً من القائمة واطلب.',en:'No active order. Add dishes and place an order.'},
+orderno:{ar:'رقم الطلب',en:'Order'},placed:{ar:'تم استلام طلبك',en:'Order received'},eta:{ar:'الوصول المتوقع خلال',en:'Estimated arrival in'},min:{ar:'دقيقة',en:'min'},
+neworder:{ar:'طلب جديد',en:'New order'},items:{ar:'طبق',en:'items'},steps:{ar:['تم الاستلام','قيد التحضير','في الفرن','خرج للتوصيل','وصل'],en:['Received','Preparing','Cooking','Out for delivery','Delivered']},
+note:{ar:'تجريبي: الطلب يُحفظ في متصفحك فقط ولا يصل لأي مطعم.',en:'Demo: the order stays in your browser; nothing is sent anywhere.'}};
+var state={cart:App.get('cart',{}),cat:'all',q:'',order:App.get('order',null),pay:'cod'};
+function dishName(d){return App.lang==='ar'?d.ar:d.en}function dishDesc(d){return App.lang==='ar'?d.dar:d.den}
+function cartCount(){var n=0;for(var k in state.cart)n+=state.cart[k];return n}
+function subtotal(){var s=0;for(var k in state.cart){var d=MENU.find(function(x){return x.id===k});s+=d.price*state.cart[k]}return s}
+function renderCats(){var c=document.getElementById('cats');c.innerHTML='';CATS.forEach(function(x){var b=document.createElement('button');b.className='chip'+(state.cat===x[0]?' on':'');b.textContent=App.lang==='ar'?x[1]:x[2];b.onclick=function(){state.cat=x[0];render()};c.appendChild(b)})}
+function render(){renderCats();var g=document.getElementById('grid');g.innerHTML='';var q=state.q.toLowerCase();
+ MENU.filter(function(d){var ok=state.cat==='all'||d.cat===state.cat;if(q)ok=ok&&(d.ar.indexOf(q)>-1||d.en.toLowerCase().indexOf(q)>-1);return ok}).forEach(function(d){
+  var el=document.createElement('article');el.className='card dish';var n=state.cart[d.id]||0;
+  el.innerHTML='<img src="img/'+d.img+'" alt="'+App.esc(dishName(d))+'" loading="lazy"><div class="b"><h3>'+App.esc(dishName(d))+'</h3><div class="desc">'+App.esc(dishDesc(d))+'</div><div class="f"><span class="price">'+App.money(d.price)+'</span><span class="ctl"></span></div></div>';
+  var ctl=el.querySelector('.ctl');
+  if(!n){var b=document.createElement('button');b.className='add';b.textContent='+';b.setAttribute('aria-label',dishName(d));b.onclick=function(){state.cart[d.id]=1;save();App.toast(App.t('added'));render()};ctl.appendChild(b)}
+  else{var q=document.createElement('span');q.className='qty';q.innerHTML='<button aria-label="+">+</button><b>'+n+'</b><button aria-label="-">−</button>';var bs=q.querySelectorAll('button');
+   bs[0].onclick=function(){state.cart[d.id]++;save();render()};bs[1].onclick=function(){state.cart[d.id]--;if(!state.cart[d.id])delete state.cart[d.id];save();render()};ctl.appendChild(q)}
+  g.appendChild(el)});
+ var bar=document.getElementById('cartbar'),cnt=cartCount();bar.classList.toggle('on',cnt>0);
+ if(cnt){document.getElementById('cbcount').textContent=cnt+' '+App.t('items')+' — '+App.t('viewcart');document.getElementById('cbtotal').textContent=App.money(subtotal()+7)}}
+function save(){App.put('cart',state.cart);App.put('order',state.order)}
+function renderDrawer(){var box=document.getElementById('ditems');box.innerHTML='';var ids=Object.keys(state.cart);
+ if(!ids.length){box.innerHTML='<p class="mut" style="padding:20px 0">'+App.t('empty')+'</p>'}
+ ids.forEach(function(id){var d=MENU.find(function(x){return x.id===id}),n=state.cart[id];
+  var el=document.createElement('div');el.className='ditem';
+  el.innerHTML='<img src="img/'+d.img+'" alt=""><div style="flex:1"><h4>'+App.esc(dishName(d))+'</h4><div class="mut">'+App.money(d.price)+' × '+n+'</div></div><span class="qty"><button>+</button><b>'+n+'</b><button>−</button></span>';
+  var bs=el.querySelectorAll('button');bs[0].onclick=function(){state.cart[id]++;save();render();renderDrawer()};bs[1].onclick=function(){state.cart[id]--;if(!state.cart[id])delete state.cart[id];save();render();renderDrawer()};
+  box.appendChild(el)});
+ var s=subtotal(),del=ids.length?7:0,vat=(s+del)*0.15,t=s+del+vat;
+ document.getElementById('checkout').classList.toggle('hide',!ids.length);
+ document.getElementById('dsum').innerHTML=ids.length?('<div class="row"><span class="mut">'+App.t('sub')+'</span><span>'+App.money(s)+'</span></div><div class="row"><span class="mut">'+App.t('del')+'</span><span>'+App.money(del)+'</span></div><div class="row"><span class="mut">'+App.t('vat')+'</span><span>'+App.money(vat)+'</span></div><div class="row total"><span>'+App.t('tot')+'</span><span>'+App.money(t)+'</span></div><button class="btn block" id="place" style="margin-top:10px">'+App.t('place')+'</button><p class="mut" style="font-size:11px;margin-top:8px">'+App.t('note')+'</p>'):'';
+ var p=document.getElementById('place');if(p)p.onclick=placeOrder}
+function placeOrder(){var nm=document.getElementById('in-name'),ad=document.getElementById('in-addr');var ok=true;
+ [['name',nm],['addr',ad]].forEach(function(p){var bad=!p[1].value.trim();document.getElementById('f'+p[0]).classList.toggle('err',bad);document.getElementById('e-'+p[0]).textContent=bad?App.t('req'):'';if(bad)ok=false});
+ if(!ok)return;
+ var s=subtotal(),t=s+7+(s+7)*0.15;
+ state.order={id:'D'+Math.floor(1000+Math.random()*9000),t0:Date.now(),total:t,pay:state.pay,items:JSON.parse(JSON.stringify(state.cart))};
+ state.cart={};save();render();renderDrawer();closeDrawer();openTrack();App.toast(App.t('placed'))}
+var TICK=11000;
+function stage(){if(!state.order)return -1;var m=(Date.now()-state.order.t0)/TICK;return Math.min(4,Math.floor(m))}
+function renderTrack(){var b=document.getElementById('trackbody');
+ if(!state.order){b.innerHTML='<p class="mut">'+App.t('noorder')+'</p>';return}
+ var st=stage(),names=D.steps[App.lang],left=Math.max(0,Math.ceil((4.6*TICK-(Date.now()-state.order.t0))/60000));
+ b.innerHTML='<div class="row"><b>'+App.t('orderno')+' '+state.order.id+'</b><span class="sp"></span><b>'+App.money(state.order.total)+'</b></div><div class="eta">'+(st>=4?names[4]:App.t('eta')+' ~'+left+' '+App.t('min'))+'</div><ul class="steps">'+names.map(function(n,i){var c=i<st?'done':i===st?(st>=4?'done':'now'):'mut';return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span></li>'}).join('')+'</ul><button class="btn ghost block" id="neword" style="margin-top:8px">'+App.t('neworder')+'</button>';
+ document.getElementById('neword').onclick=function(){state.order=null;save();renderTrack();closeAll()}}
+function openDrawer(){renderDrawer();document.getElementById('scrim').classList.add('on');document.getElementById('drawer').classList.add('on')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+function openTrack(){renderTrack();document.getElementById('scrim').classList.add('on');document.getElementById('track').classList.add('on')}
+function closeAll(){document.getElementById('track').classList.remove('on');closeDrawer()}
+document.getElementById('opencart').onclick=openDrawer;document.getElementById('closecart').onclick=closeAll;
+document.getElementById('trackbtn').onclick=openTrack;document.getElementById('closetrack').onclick=closeAll;
+document.getElementById('scrim').onclick=closeAll;
+document.getElementById('q').oninput=function(e){state.q=e.target.value;render()};
+document.querySelectorAll('.pay .opt').forEach(function(b){b.onclick=function(){document.querySelectorAll('.pay .opt').forEach(function(x){x.classList.remove('on')});b.classList.add('on');state.pay=b.dataset.p}});
+setInterval(function(){if(document.getElementById('track').classList.contains('on'))renderTrack()},4000);
+App.init({dict:D,ns:'rest',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render();if(document.getElementById('drawer').classList.contains('on'))renderDrawer();if(document.getElementById('track').classList.contains('on'))renderTrack()}});
+</script>
+</body>
+</html>

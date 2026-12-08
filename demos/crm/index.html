@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زخم CRM | لوحة المبيعات (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#334155}
+.wrap{max-width:1120px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800}.logo b{color:#0ea5e9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:18px}
+.kpi .v{font-size:26px;font-weight:800;margin-top:4px}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .u{font-size:12px;font-weight:700}
+.up{color:var(--ok)}.dn{color:#dc2626}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:16px}
+.panel{padding:18px}
+.panel h3{font-size:16px;margin-bottom:10px}
+canvas{width:100%;display:block}
+.pipe{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;align-items:center;gap:10px}
+.st .bar{height:30px;border-radius:8px;background:linear-gradient(90deg,#0ea5e9,#38bdf8);min-width:4px;display:flex;align-items:center;color:#fff;font-size:12px;font-weight:700;padding:0 10px}
+.st .n{font-size:13px;min-width:96px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-size:12px;color:var(--mut);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.b-new{background:#e0f2fe;color:#0369a1}.b-contact{background:#fef9c3;color:#a16207}.b-won{background:#dcfce7;color:#15803d}.b-lost{background:#fee2e2;color:#b91c1c}
+.addf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.addf input{flex:1;min-width:120px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <div class="top"><div class="logo"><span data-t="b1">زخم</span> <b>CRM</b></div><div class="sp"></div><span class="mut" data-t="range">آخر 6 أشهر</span></div>
+ <section class="kpis" id="kpis"></section>
+ <div class="grid2">
+  <div class="card panel"><h3 data-t="rev">الإيرادات الشهرية (ر.س)</h3><canvas id="chart" height="220"></canvas></div>
+  <div class="card panel"><h3 data-t="pipe">قناة المبيعات</h3><div class="pipe" id="pipe"></div></div>
+ </div>
+ <div class="card panel">
+  <h3 data-t="leads">العملاء المحتملون</h3>
+  <table><thead><tr><th data-t="name">الشركة</th><th data-t="val">القيمة</th><th data-t="stage">المرحلة</th><th data-t="src">المصدر</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="addf"><input id="an" data-t-ph="nameph"><input id="av" type="number" data-t-ph="valph" min="0"><button class="btn sm" id="add" data-t="add">إضافة</button></div>
+ </div>
+</main>
+<script src="../shared/app.js"></script>
+<script>
+var STAGES=[['new','جديد','New'],['contact','تواصل','Contacted'],['won','مكتسب','Won'],['lost','مفقود','Lost']];
+var LEADS0=[
+ {n:'شركة الأفق',e:'Ofoq Co',v:45000,s:'new',src:'web'},{n:'مؤسسة ريفان',e:'Rayyan Est',v:120000,s:'contact',src:'ref'},
+ {n:'تقنية مُكن',e:'Mukan Tech',v:78000,s:'won',src:'web'},{n:'حلول سديم',e:'Sadeem Solutions',v:30000,s:'contact',src:'ad'},
+ {n:'متاجر نبض',e:'Nabd Stores',v:200000,s:'won',src:'ref'},{n:'مصنع الروّاد',e:'Rowwad Factory',v:65000,s:'lost',src:'ad'}];
+var REV=[38,52,47,63,71,86];
+var D={title:{ar:'زخم CRM | لوحة المبيعات (تجريبي)',en:'Zakhm CRM | Sales Dashboard (Demo)'},
+b1:{ar:'زخم',en:'Zakhm'},range:{ar:'آخر 6 أشهر',en:'Last 6 months'},
+rev:{ar:'الإيرادات الشهرية (ر.س)',en:'Monthly revenue (SAR)'},pipe:{ar:'قناة المبيعات',en:'Sales pipeline'},
+leads:{ar:'العملاء المحتملون',en:'Leads'},name:{ar:'الشركة',en:'Company'},val:{ar:'القيمة',en:'Value'},stage:{ar:'المرحلة',en:'Stage'},src:{ar:'المصدر',en:'Source'},
+add:{ar:'إضافة',en:'Add'},nameph:{ar:'اسم الشركة',en:'Company name'},valph:{ar:'القيمة بالريال',en:'Value in SAR'},
+k1:{ar:'إيرادات الشهر',en:'Revenue this month'},k2:{ar:'صفقات مكتسبة',en:'Deals won'},k3:{ar:'قيد المتابعة',en:'In progress'},k4:{ar:'معدل الفوز',en:'Win rate'},
+months:{ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو'],en:['Jan','Feb','Mar','Apr','May','Jun']},
+srcs:{web:['موقع','Website'],ref:['إحالة','Referral'],ad:['إعلان','Ad']},th:{ar:'ألف',en:'k'},need:{ar:'أدخل الاسم والقيمة',en:'Enter name and value'}};
+var leads=App.get('leads',null)||LEADS0;
+function save(){App.put('leads',leads)}
+function kpis(){var won=leads.filter(function(l){return l.s==='won'}),act=leads.filter(function(l){return l.s==='new'||l.s==='contact'});
+ var rate=Math.round(won.length/Math.max(1,won.length+leads.filter(function(l){return l.s==='lost'}).length)*100);
+ var k=[[App.t('k1'),App.money(REV[5]*1000),'▲ 21%','up'],[App.t('k2'),String(won.length),'▲ 2','up'],[App.t('k3'),String(act.length),'','up'],[App.t('k4'),rate+'%',rate>50?'▲':'▼','up']];
+ document.getElementById('kpis').innerHTML=k.map(function(x){return '<div class="card kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div><div class="u '+x[3]+'">'+x[2]+'</div></div>'}).join('')}
+function chart(){var cv=document.getElementById('chart'),ctx=cv.getContext('2d');var W=cv.width=cv.offsetWidth*2,H=cv.height=440;ctx.scale(1,1);
+ ctx.clearRect(0,0,W,H);var max=Math.max.apply(null,REV)*1.15,pad=40,bw=(W-pad*2)/REV.length;
+ var grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#0ea5e9');grad.addColorStop(1,'#bae6fd');
+ REV.forEach(function(v,i){var h=v/max*(H-70),x=pad+i*bw+bw*0.15,y=H-40-h;ctx.fillStyle=grad;ctx.beginPath();
+  ctx.roundRect(x,y,bw*0.7,h,[10,10,0,0]);ctx.fill();ctx.fillStyle='#64748b';ctx.font='20px sans-serif';ctx.textAlign='center';
+  ctx.fillText(D.months[App.lang][i],x+bw*0.35,H-12);ctx.fillStyle='#0f172a';ctx.fillText(v,D.months[App.lang][i]?x+bw*0.35:0,y-8)})}
+function pipe(){var counts={new:0,contact:0,won:0,lost:0};leads.forEach(function(l){counts[l.s]++});var max=Math.max(1,counts.new,counts.contact,counts.won,counts.lost);
+ document.getElementById('pipe').innerHTML=STAGES.map(function(s){var c=counts[s[0]];return '<div class="st"><span class="n">'+(App.lang==='ar'?s[1]:s[2])+'</span><div class="bar" style="width:'+Math.max(8,c/max*70)+'%">'+c+'</div></div>'}).join('')}
+function rows(){document.getElementById('rows').innerHTML=leads.map(function(l){var s=STAGES.find(function(x){return x[0]===l.s});return '<tr><td>'+App.esc(App.lang==='ar'?l.n:l.e)+'</td><td>'+App.money(l.v)+'</td><td><span class="badge b-'+l.s+'">'+(App.lang==='ar'?s[1]:s[2])+'</span></td><td class="mut">'+D.srcs[l.src][App.lang==='ar'?0:1]+'</td></tr>'}).join('')}
+document.getElementById('add').onclick=function(){var n=document.getElementById('an').value.trim(),v=+document.getElementById('av').value;
+ if(!n||!v){App.toast(App.t('need'));return}leads.push({n:n,e:n,v:v,s:'new',src:'web'});save();document.getElementById('an').value='';document.getElementById('av').value='';all()};
+function all(){kpis();chart();pipe();rows()}
+addEventListener('resize',function(){chart()});
+App.init({dict:D,ns:'crm',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];all()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وصّل | تتبع الشحنات (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#0891b2}
+.wrap{max-width:640px;margin:auto;padding:16px}
+.hero{text-align:center;padding:30px 10px}
+.hero h1{font-size:30px}
+.big{display:flex;gap:8px;margin-top:16px}
+.big input{flex:1;text-align:center;letter-spacing:2px;font-weight:700}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.result{margin-top:22px}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:18px;flex-wrap:wrap;gap:8px}
+.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 18px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:99px;transition:width .6s}
+.steps{list-style:none;padding:18px}
+.steps li{display:flex;gap:14px;padding:12px 0;position:relative}
+.steps li::before{content:"";position:absolute;inset-inline-start:11px;top:36px;bottom:-4px;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;z-index:2}
+li.done .dot{background:var(--ok);border-color:var(--ok)}
+li.done .dot::after{content:"✓";color:#fff;font-size:13px;display:flex;justify-content:center;line-height:22px}
+li.now .dot{border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 20%,transparent)}
+li.now .st{font-weight:800;color:var(--acc)}
+li.mut .st{color:var(--mut)}
+.dt{font-size:12px;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
+.badge2{background:#fef3c7;color:#b45309;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.err{color:#dc2626;text-align:center;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <section class="hero"><div class="logo" style="font-size:34px;font-weight:800">وصّل<b style="color:var(--acc)">.</b></div>
+ <p class="mut" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
+ <div class="big"><input id="tn" data-t-ph="ph" maxlength="12"><button class="btn" id="go" data-t="go">تتبع</button></div>
+ <div class="chips" id="samples"></div>
+ <div class="err" id="err"></div></section>
+ <section class="result hide" id="res">
+  <div class="card">
+   <div class="phead"><div><b id="rtn"></b><div class="mut" id="rto" style="font-size:13px"></div></div><span class="badge2 hide" id="cod"></span></div>
+   <div class="pbar"><i id="pb"></i></div>
+   <ul class="steps" id="steps"></ul>
+  </div>
+ </section>
+</main>
+<script src="../shared/app.js"></script>
+<script>
+var SH={
+ 'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2},
+ 'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3},
+ 'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1}};
+var D={title:{ar:'وصّل | تتبع الشحنات (تجريبي)',en:'Wassel | Parcel Tracking (Demo)'},
+sub:{ar:'تتبع شحنتك لحظة بلحظة',en:'Track your shipment live'},ph:{ar:'SA-1001',en:'SA-1001'},go:{ar:'تتبع',en:'Track'},
+try:{ar:'جرّب:',en:'Try:'},notfound:{ar:'رقم غير موجود. جرّب الأرقام التجريبية بالأسفل.',en:'Number not found. Try the sample numbers below.'},
+cod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},to:{ar:'إلى',en:'To'},from:{ar:'من',en:'From'},
+steps:{ar:['تم استلام الشحنة','غادرت منشأة الفرز','في الطريق','خرجت للتوصيل','تم التوصيل'],en:['Shipment received','Left sorting facility','In transit','Out for delivery','Delivered']},
+dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40','الأحد 12:15','—'],en:['Sat 10:20','Sat 22:05','Sun 08:40','Sun 12:15','—']}};
+function show(tn){var s=SH[tn];var err=document.getElementById('err');
+ if(!s){err.textContent=App.t('notfound');document.getElementById('res').classList.add('hide');return}
+ err.textContent='';document.getElementById('res').classList.remove('hide');
+ document.getElementById('rtn').textContent=tn;
+ document.getElementById('rto').textContent=App.t('from')+' '+s.from[App.lang==='ar'?0:1]+' → '+App.t('to')+' '+s.to[App.lang==='ar'?0:1];
+ var cod=document.getElementById('cod');cod.classList.toggle('hide',!s.cod);cod.textContent=App.t('cod')+' · '+App.money(s.cod);
+ document.getElementById('pb').style.width=(s.stage/4*100)+'%';
+ document.getElementById('steps').innerHTML=D.steps[App.lang].map(function(n,i){var c=i<s.stage?'done':i===s.stage?'now':'mut';return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?D.dates[App.lang][i]:'')+'</span></li>'}).join('')}
+document.getElementById('go').onclick=function(){show(document.getElementById('tn').value.trim().toUpperCase())};
+document.getElementById('tn').onkeydown=function(e){if(e.key==='Enter')document.getElementById('go').click()};
+function samples(){var c=document.getElementById('samples');c.innerHTML='<span class="mut" style="font-size:13px">'+App.t('try')+'</span>';
+ Object.keys(SH).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=function(){document.getElementById('tn').value=k;show(k)};c.appendChild(b)})}
+App.init({dict:D,ns:'trk',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];samples();var v=document.getElementById('tn').value.trim().toUpperCase();if(SH[v])show(v)}});
+</script>
+</body>
+</html>

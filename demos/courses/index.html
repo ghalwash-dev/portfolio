@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصتنا | تعلّم أونلاين (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#9333ea}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.hero{padding:36px 16px;text-align:center;background:linear-gradient(120deg,#f3e8ff,#fdf4ff);border-radius:22px;margin:16px 0}
+.hero h1{font-size:30px}.hero p{color:var(--mut);max-width:520px;margin:8px auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-bottom:40px}
+.crs{overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.crs:hover{transform:translateY(-3px)}
+.crs img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.crs .b{padding:14px;flex:1;display:flex;flex-direction:column}
+.crs h3{font-size:16px}.meta{font-size:12px;color:var(--mut);margin:6px 0}
+.pb{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:auto}
+.pb i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.ptag{font-size:12px;font-weight:700;color:var(--acc);margin-top:6px}
+#modal{inset-inline:0;bottom:0;top:auto;max-height:92vh;max-width:640px;margin:auto;border-radius:24px 24px 0 0}
+.mh{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+#modal .body{padding:22px;overflow:auto}
+.lesson{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.lesson .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.lesson.done .ck{background:var(--ok);border-color:var(--ok)}
+.lesson .ck::after{content:"✓";opacity:0}.lesson.done .ck::after{opacity:1}
+.lesson .dur{font-size:12px;color:var(--mut)}
+.enrollbtn{margin-top:10px}
+.h2{font-size:20px;margin:26px 0 12px}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <section class="hero"><h1 data-t="heroh">تعلّم مهارة جديدة هذا الشهر</h1><p data-t="herop">دورات عينات توضيحية بتقدّم يُحفظ في متصفحك</p></section>
+ <h2 class="h2" data-t="mycourses">دوراتي</h2>
+ <section id="mine"></section>
+ <h2 class="h2" data-t="all">كل الدورات</h2>
+ <section id="grid"></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="modal" role="dialog" aria-modal="true">
+ <div class="mh"><h2 id="mt" style="font-size:18px"></h2><div class="sp"></div><button class="chip" id="closem" data-t-aria="close">✕</button></div>
+ <div class="body" id="mbody"></div>
+</aside>
+<script src="../shared/app.js"></script>
+<script>
+var C=[
+ {id:'web',img:'34803985.jpg',ar:'تطوير الويب من الصفر',en:'Web Development from Zero',lvl:'beg',h:12,dar:'HTML وCSS وجافاسكربت بمشاريع عملية',den:'HTML, CSS and JavaScript with real projects',ls:['مقدمة وHTML','التنسيق بـCSS','أساسيات جافاسكربت','التعامل مع DOM','مشروع: صفحة هبوط','النشر على GitHub Pages'],le:['Intro & HTML','Styling with CSS','JavaScript basics','Working with the DOM','Project: landing page','Deploy to GitHub Pages']},
+ {id:'design',img:'16284691.jpg',ar:'تصميم الواجهات',en:'UI Design Essentials',lvl:'mid',h:8,dar:'مبادئ التصميم والألوان والخطوط',den:'Design principles, color and type',ls:['نظرية الألوان','الخطوط العربية واللاتينية','التخطيط والشبكات','نماذج أولية'],le:['Color theory','Arabic & Latin type','Layout and grids','Prototyping']},
+ {id:'data',img:'5466250.jpg',ar:'تحليل البيانات',en:'Data Analysis',lvl:'mid',h:10,dar:'جداول ورسوم واستنتاجات',den:'Tables, charts and insights',ls:['تنظيف البيانات','الجداول المحورية','الرسوم البيانية','دراسة حالة'],le:['Data cleaning','Pivot tables','Charting','Case study']},
+ {id:'art',img:'41250539.jpg',ar:'فن الخط العربي',en:'Arabic Calligraphy',lvl:'beg',h:6,dar:'أساسيات الحروف والتكوين',den:'Letterforms and composition',ls:['الأدوات','الحروف المفردة','التراكيب','لوحة ختامية'],le:['Tools','Single letters','Compositions','Final piece']},
+ {id:'photo',img:'2376994.jpg',ar:'التصوير الفوتوغرافي',en:'Photography Basics',lvl:'adv',h:9,dar:'الإضاءة والتعريض والمعالجة',den:'Light, exposure and editing',ls:['فهم الكاميرا','الإضاءة الطبيعية','التكوين','المعالجة'],le:['Know your camera','Natural light','Composition','Editing']}];
+var LVL={beg:['مبتدئ','Beginner'],mid:['متوسط','Intermediate'],adv:['متقدم','Advanced']};
+var D={title:{ar:'منصتنا | تعلّم أونلاين (تجريبي)',en:'Mansatna | Learn Online (Demo)'},
+heroh:{ar:'تعلّم مهارة جديدة هذا الشهر',en:'Learn a new skill this month'},herop:{ar:'دورات عينات توضيحية بتقدّم يُحفظ في متصفحك',en:'Sample courses; progress saves in your browser'},
+mycourses:{ar:'دوراتي',en:'My courses'},all:{ar:'كل الدورات',en:'All courses'},close:{ar:'إغلاق',en:'Close'},
+hours:{ar:'ساعة',en:'hrs'},lessons:{ar:'درساً',en:'lessons'},enroll:{ar:'ابدأ الدورة',en:'Start course'},
+progress:{ar:'التقدم',en:'Progress'},done:{ar:'أكملت هذه الدورة',en:'Course complete'},nomine:{ar:'لم تبدأ أي دورة بعد. اختر من القائمة بالأسفل.',en:'No courses yet. Pick one below.'},
+cont:{ar:'متابعة',en:'Continue'},content:{ar:'محتوى الدورة',en:'Course content'}};
+var st=App.get('c',{});
+function prog(c){var p=st[c.id]||{};var n=0;c.ls.forEach(function(_,i){if(p[i])n++});return n}
+function card(c,mine){var n=prog(c),tot=c.ls.length,pct=Math.round(n/tot*100);
+ var el=document.createElement('article');el.className='card crs';
+ el.innerHTML='<img src="img/'+c.img+'" alt="" loading="lazy"><div class="b"><h3>'+App.esc(App.lang==='ar'?c.ar:c.en)+'</h3><div class="meta">'+LVL[c.lvl][App.lang==='ar'?0:1]+' · '+c.h+' '+App.t('hours')+' · '+tot+' '+App.t('lessons')+'</div>'+(n||mine?'<div class="pb"><i style="width:'+pct+'%"></i></div><div class="ptag">'+(pct===100?App.t('done'):pct+'%')+'</div>':'')+'</div>';
+ el.onclick=function(){openC(c)};return el}
+function render(){var mine=document.getElementById('mine');mine.innerHTML='';
+ var started=C.filter(function(c){return prog(c)>0});
+ mine.innerHTML=started.length?'':'<p class="mut">'+App.t('nomine')+'</p>';
+ started.forEach(function(c){mine.appendChild(card(c,true))});
+ var g=document.getElementById('grid');g.innerHTML='';C.forEach(function(c){g.appendChild(card(c))})}
+function openC(c){document.getElementById('mt').textContent=App.lang==='ar'?c.ar:c.en;
+ var p=st[c.id]||{};var names=App.lang==='ar'?c.ls:c.le;
+ document.getElementById('mbody').innerHTML='<img src="img/'+c.img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px" alt=""><p class="mut" style="margin:10px 0">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</p><h3 style="margin:8px 0">'+App.t('content')+'</h3>'+names.map(function(l,i){return '<div class="lesson'+(p[i]?' done':'')+'" data-i="'+i+'"><span class="ck"></span><span style="flex:1">'+App.esc(l)+'</span></div>'}).join('')+'<div class="pb" style="margin-top:12px"><i style="width:'+Math.round(prog(c)/c.ls.length*100)+'%"></i></div>';
+ document.querySelectorAll('#mbody .lesson').forEach(function(el){el.onclick=function(){var i=el.dataset.i;st[c.id]=st[c.id]||{};st[c.id][i]=!st[c.id][i];App.put('c',st);openC(c);render()}});
+ document.getElementById('scrim').classList.add('on');document.getElementById('modal').classList.add('on')}
+function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+document.getElementById('closem').onclick=closeM;document.getElementById('scrim').onclick=closeM;
+App.init({dict:D,ns:'crs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+</script>
+</body>
+</html>

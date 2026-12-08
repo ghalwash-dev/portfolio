@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نادي القمة | حجز الحصص (تجريبي)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--acc:#dc2626}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.hero{border-radius:22px;overflow:hidden;margin:16px 0;min-height:200px;display:flex;align-items:flex-end;background:url(img/33355990.jpg) center/cover;position:relative}
+.hero .in{position:relative;width:100%;padding:26px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
+.hero h1{font-size:28px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
+.cls{display:flex;gap:14px;padding:14px;margin-bottom:12px;align-items:center}
+.cls img{width:86px;height:86px;border-radius:14px;object-fit:cover;flex:none}
+.cls h3{font-size:16px}
+.time{font-weight:800;color:var(--acc);font-size:14px}
+.meta{font-size:13px;color:var(--mut)}
+.cap{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px;max-width:220px}
+.cap i{display:block;height:100%;background:var(--ok)}
+.cap.full i{background:var(--acc)}
+.bkbtn{min-width:110px}
+.my{padding:26px 0 60px}
+.mine-it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="banner"></div>
+<main class="wrap">
+ <section class="hero"><div class="in"><h1 data-t="heroh">احجز حصتك القادمة</h1><p data-t="herop">يوغا، ملاكمة، سباحة ولياقة — عينات توضيحية</p></div></section>
+ <nav class="days" id="days"></nav>
+ <section id="list"></section>
+ <section class="my"><h2 data-t="mybook">حجوزاتي</h2><div id="mine"></div></section>
+</main>
+<script src="../shared/app.js"></script>
+<script>
+var DAYS=[['sat','السبت','Sat'],['sun','الأحد','Sun'],['mon','الاثنين','Mon'],['tue','الثلاثاء','Tue'],['wed','الأربعاء','Wed'],['thu','الخميس','Thu']];
+var CL=[
+ {id:'yoga',img:'29720736.jpg',ar:'يوغا صباحية',en:'Morning Yoga',dow:['sun','tue','thu'],time:'07:00',dur:60,cap:14,dar:'تمارين إطالة وتنفس',den:'Stretching and breathing'},
+ {id:'fit',img:'13863730.jpg',ar:'لياقة وأثقال',en:'Strength & Fitness',dow:['sat','mon','wed'],time:'18:00',dur:75,cap:20,dar:'تدريب قوة بإشراف مدرب',den:'Coached strength training'},
+ {id:'box',img:'3912366.jpg',ar:'ملاكمة',en:'Boxing',dow:['sat','tue'],time:'19:30',dur:60,cap:12,dar:'تقنيات أساسية وكارديو',den:'Fundamentals and cardio'},
+ {id:'swim',img:'9030272.jpg',ar:'سباحة',en:'Swimming',dow:['sun','wed'],time:'08:00',dur:45,cap:10,dar:'تحسين الأسلوب واللياقة',den:'Technique and endurance'},
+ {id:'pt',img:'33355990.jpg',ar:'تدريب شخصي جماعي',en:'Small-group PT',dow:['mon','thu'],time:'20:00',dur:60,cap:6,dar:'مجموعة صغيرة باهتمام فردي',den:'Small group, personal focus'}];
+var D={title:{ar:'نادي القمة | حجز الحصص (تجريبي)',en:'Qimma Club | Class Booking (Demo)'},
+heroh:{ar:'احجز حصتك القادمة',en:'Book your next class'},herop:{ar:'يوغا، ملاكمة، سباحة ولياقة — عينات توضيحية',en:'Yoga, boxing, swimming and fitness — illustrative samples'},
+book:{ar:'احجز مقعدك',en:'Book a spot'},booked:{ar:'محجوز ✓',en:'Booked ✓'},cancel:{ar:'إلغاء',en:'Cancel'},full:{ar:'مكتمل',en:'Full'},
+left:{ar:'مقاعد متبقية',en:'spots left'},min:{ar:'دقيقة',en:'min'},mybook:{ar:'حجوزاتي',en:'My bookings'},none:{ar:'لا حجوزات بعد',en:'No bookings yet'},
+bok:{ar:'تم الحجز (تجريبي)',en:'Booked (demo)'},cok:{ar:'تم الإلغاء',en:'Cancelled'}};
+var st={day:'sat',booked:App.get('bk',{}),taken:App.get('tk',{})};
+function key(c,d){return c.id+'-'+d}
+function render(){var ds=document.getElementById('days');ds.innerHTML='';
+ DAYS.forEach(function(d){var b=document.createElement('button');b.className='chip'+(st.day===d[0]?' on':'');b.textContent=App.lang==='ar'?d[1]:d[2];b.onclick=function(){st.day=d[0];render()};ds.appendChild(b)});
+ var g=document.getElementById('list');g.innerHTML='';
+ CL.filter(function(c){return c.dow.indexOf(st.day)>-1}).forEach(function(c){var k=key(c,st.day),taken=st.taken[k]||0,mine=!!st.booked[k],leftn=c.cap-taken-(mine?1:0),full=leftn<=0&&!mine;
+  var el=document.createElement('article');el.className='card cls';
+  el.innerHTML='<img src="img/'+c.img+'" alt=""><div style="flex:1"><div class="time">'+c.time+' · '+c.dur+' '+App.t('min')+'</div><h3>'+App.esc(App.lang==='ar'?c.ar:c.en)+'</h3><div class="meta">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</div><div class="cap'+(full?' full':'')+'"><i style="width:'+Math.round((c.cap-leftn)/c.cap*100)+'%"></i></div><div class="meta">'+(mine?App.t('booked'):leftn+' '+App.t('left'))+'</div></div><button class="btn sm bkbtn '+(mine?'ghost':'')+'">'+(mine?App.t('cancel'):(full?App.t('full'):App.t('book')))+'</button>';
+  var b=el.querySelector('.bkbtn');if(!full||mine)b.onclick=function(){if(st.booked[k]){delete st.booked[k];App.toast(App.t('cok'))}else{st.booked[k]=1;App.toast(App.t('bok'))}App.put('bk',st.booked);render()};
+  g.appendChild(el)});
+ var m=document.getElementById('mine');m.innerHTML='';var keys=Object.keys(st.booked);
+ if(!keys.length)m.innerHTML='<p class="mut">'+App.t('none')+'</p>';
+ keys.forEach(function(k){var c=CL.find(function(x){return x.id===k.split('-')[0]}),d=k.split('-')[1];var dy=DAYS.find(function(x){return x[0]===d});
+  var el=document.createElement('div');el.className='mine-it';el.innerHTML='<span style="flex:1"><b>'+App.esc(App.lang==='ar'?c.ar:c.en)+'</b> · '+(App.lang==='ar'?dy[1]:dy[2])+' '+c.time+'</span><button class="chip">'+App.t('cancel')+'</button>';
+  el.querySelector('button').onclick=function(){delete st.booked[k];App.put('bk',st.booked);render()};m.appendChild(el)})}
+App.init({dict:D,ns:'gym',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+</script>
+</body>
+</html>
