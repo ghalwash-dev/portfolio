@@ -37,6 +37,7 @@ td.ra{font-weight:600;text-align:end}
 .tots{margin-top:22px;margin-inline-start:auto;max-width:320px;font-size:14px}
 .tots .row{justify-content:space-between;padding:6px 0;border-bottom:1px dotted #aaa592}
 .tots .g{font-weight:600;font-size:22px;color:#fff;background:var(--acc);border:0;margin-top:10px;padding:12px 14px;border-radius:3px}
+.qrbox{display:flex;gap:14px;align-items:center;margin-top:18px}.qrsq{width:84px;height:84px;border:2px dashed var(--mut);display:grid;place-items:center;font:700 18px 'IBM Plex Mono',monospace;color:var(--mut);flex:none}.qrbox p{margin:0;font-size:13px;color:var(--mut)}
 .vatnote{font:12px/1.6 'IBM Plex Mono','Noto Naskh Arabic',monospace;color:var(--mut);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 .rm{color:#b4432e;font-size:18px;padding:4px 10px}
 .actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
@@ -60,6 +61,7 @@ td.ra{font-weight:600;text-align:end}
   <div class="cols" style="margin-top:14px">
    <div><label data-t="vatno">الرقم الضريبي (15 خانة)</label><input id="vatno" inputmode="numeric" maxlength="15" placeholder="3XXXXXXXXXXXXXX"></div>
    <div><label data-t="client">العميل</label><input id="client" data-t-ph="clientph"></div>
+   <div><label data-t="cvatl">الرقم الضريبي للعميل (اختياري)</label><input id="cvat" inputmode="numeric" maxlength="15" placeholder="3XXXXXXXXXXXXXX"></div>
   </div>
   <table><thead><tr><th data-t="item" style="width:40%">البيان</th><th data-t="qty">الكمية</th><th data-t="price">السعر</th><th data-t="amt">المبلغ</th><th></th></tr></thead><tbody id="rows"></tbody></table>
   <button class="btn sm ghost addrow" id="addrow" style="margin-top:10px">+ <span data-t="addrow">إضافة بند</span></button>
@@ -68,6 +70,7 @@ td.ra{font-weight:600;text-align:end}
    <div class="row"><span class="mut" data-t="vat">ضريبة القيمة المضافة 15%</span><b id="tvat"></b></div>
    <div class="row g"><span data-t="grand">الإجمالي المستحق</span><span id="tg"></span></div>
   </div>
+  <div class="qrbox"><div class="qrsq" aria-hidden="true">QR</div><p data-t="qrnote"></p></div>
   <p class="vatnote" data-t="znote">صيغة مبسطة مستوحاة من متطلبات الفوترة الإلكترونية (هيئة الزكاة والضريبة والجمارك): رقم فاتورة، تاريخ، رقم ضريبي، بنود، وضريبة 15%. نسخة تجريبية وليست فاتورة نظامية.</p>
  </div>
  <div class="actions">
@@ -79,7 +82,7 @@ td.ra{font-weight:600;text-align:end}
 <script>
 var D={title:{ar:'فواتير | مولّد فواتير ضريبية (تجريبي)',en:'Fawateer | VAT Invoice Generator (Demo)'},
 title2:{ar:'فاتورة ضريبية',en:'Tax Invoice'},seller:{ar:'اسم المنشأة',en:'Business name'},sellerph:{ar:'مؤسسة المثال التجارية',en:'Example Trading Est.'},
-vatno:{ar:'الرقم الضريبي (15 خانة)',en:'VAT number (15 digits)'},client:{ar:'العميل',en:'Client'},clientph:{ar:'اسم العميل',en:'Client name'},
+vatno:{ar:'الرقم الضريبي للمنشأة (15 خانة)',en:'Seller VAT number (15 digits)'},cvatl:{ar:'الرقم الضريبي للعميل (اختياري)',en:'Buyer VAT number (optional)'},qrnote:{ar:'مكان رمز QR للفاتورة الإلكترونية. في الإنتاج يولّده مزوّد فوترة معتمد، وهذا العرض لا يدّعي الامتثال.',en:'Placeholder for the e-invoice QR code. In production a certified e-invoicing provider generates it; this demo does not claim compliance.'},client:{ar:'العميل',en:'Client'},clientph:{ar:'اسم العميل',en:'Client name'},
 item:{ar:'البيان',en:'Description'},qty:{ar:'الكمية',en:'Qty'},price:{ar:'السعر',en:'Price'},amt:{ar:'المبلغ',en:'Amount'},
 addrow:{ar:'إضافة بند',en:'Add item'},sub:{ar:'الإجمالي قبل الضريبة',en:'Subtotal (excl. VAT)'},vat:{ar:'ضريبة القيمة المضافة 15%',en:'VAT 15%'},grand:{ar:'الإجمالي المستحق',en:'Total due'},
 print:{ar:'طباعة / حفظ PDF',en:'Print / Save PDF'},new:{ar:'فاتورة جديدة',en:'New invoice'},inv:{ar:'فاتورة رقم',en:'Invoice'},
@@ -101,11 +104,12 @@ function head(){document.getElementById('stamp').textContent=App.t('stampt');doc
  document.getElementById('invdate').textContent=new Date().toLocaleDateString(App.lang==='ar'?'ar-SA':'en-GB',{year:'numeric',month:'long',day:'numeric'})}
 document.getElementById('seller').oninput=function(e){st.seller=e.target.value;save()};
 document.getElementById('vatno').oninput=function(e){st.vatno=e.target.value;save()};
+document.getElementById('cvat').oninput=function(e){st.cvat=e.target.value;save()};
 document.getElementById('client').oninput=function(e){st.client=e.target.value;save()};
 document.getElementById('addrow').onclick=function(){st.rows.push({d:'',q:1,p:0});save();renderRows();totals()};
 document.getElementById('print').onclick=function(){window.print()};
 document.getElementById('newinv').onclick=function(){st={n:Math.floor(1000+Math.random()*9000),rows:[{d:'',q:1,p:0}],seller:st.seller,vatno:st.vatno,client:''};save();fill();renderRows();totals();head()};
-function fill(){document.getElementById('seller').value=st.seller||'';document.getElementById('vatno').value=st.vatno||'';document.getElementById('client').value=st.client||''}
+function fill(){document.getElementById('seller').value=st.seller||'';document.getElementById('vatno').value=st.vatno||'';document.getElementById('client').value=st.client||'';document.getElementById('cvat').value=st.cvat||''}
 App.init({dict:D,ns:'inv',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];fill();renderRows();totals();head()}});
 </script>
 </body>
