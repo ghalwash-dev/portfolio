@@ -37,3 +37,17 @@ window.App = (function () {
   A.banner = { ar: 'نسخة تجريبية للعرض فقط. المحتوى عينات توضيحية والأسعار والبيانات غير حقيقية.', en: 'Demo for portfolio only. Content is sample content; prices and data are illustrative, not real.' };
   return A;
 })();
+
+/* keyboard access: make click-only elements focusable and Enter/Space operable */
+(function(){
+  function fix(){
+    document.querySelectorAll('*').forEach(function(e){
+      if(e.__kb||typeof e.onclick!=='function')return;
+      if(e.matches('a[href],button,input,select,textarea,summary,label'))return;
+      e.__kb=1;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','button');
+      e.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target===e){ev.preventDefault();e.click()}});
+    });
+  }
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,60)}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',fix);
+})();
