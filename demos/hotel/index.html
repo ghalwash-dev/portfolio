@@ -33,7 +33,7 @@ h1,h2,h3,.serif{font-family:'Amiri',Georgia,serif;font-weight:700}
 html[dir=rtl] .room:nth-child(even){direction:ltr}
 .art{min-height:240px;position:relative;display:flex;align-items:flex-end;padding:14px}
 .art span{font-size:11px;letter-spacing:.12em;color:#fff;background:#0006;padding:3px 8px}
-.a1{background:linear-gradient(160deg,#c9a45f,#6b4a1c)}.a2{background:linear-gradient(160deg,#3f6b5f,#14302b)}.a3{background:linear-gradient(160deg,#d9c9a6,#8c7a52)}
+.a1{background:#6b4a1c url(img/room-classic.jpg) center/cover}.a2{background:#14302b url(img/room-deluxe.jpg) center/cover}.a3{background:#8c7a52 url(img/room-suite.jpg) center/cover}
 .art:before{content:"";position:absolute;inset:18px;border:1px solid #ffffff55}
 .info{padding:26px 30px;direction:rtl;display:flex;flex-direction:column;gap:8px}
 html[dir=ltr] .info{direction:ltr}
@@ -53,7 +53,7 @@ html[dir=ltr] .info{direction:ltr}
 .card,.card input,.btn,.bar,.bar input,.bar select,.bar button,.room{border-radius:0!important}
 footer{text-align:center;padding:26px;color:#6a7a74;font-size:13px;border-top:1px solid var(--line)}
 #langsw{position:fixed;top:44px;left:12px;right:auto;bottom:auto;width:auto;z-index:40;background:var(--ink);color:#f6e7c1;border:0;border-radius:0;padding:8px 14px;cursor:pointer}
-@media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar label:nth-child(3){grid-column:1/3}.bar button{grid-column:1/3;padding:14px}.room{grid-template-columns:1fr}.art{min-height:140px}.top a{display:none}}
+@media(max-width:700px){.bar>*{min-width:0}.bar label{border-inline-end:0}.bar{overflow:hidden;grid-template-columns:1fr 1fr}.bar label:nth-child(3){grid-column:1/3}.bar button{grid-column:1/3;padding:14px}.room{grid-template-columns:1fr}.art{min-height:140px}.top a{display:none}}
 </style>
 </head>
 <body>
@@ -92,7 +92,7 @@ function $(i){return document.getElementById(i)}
 function nights(){var a=new Date($('din').value),b=new Date($('dout').value);var n=Math.round((b-a)/864e5);return isFinite(n)&&n>0?n:0}
 function render(){var n=nights(),g=+$('gs').value;
 $('nights').textContent=n?(App.lang==='ar'?n+' ليالٍ':n+' night'+(n>1?'s':'')):App.t('pick');
-var h='';R.forEach(function(r){var ok=g<=r.cap;h+='<article class="room"><div class="art '+r.a+'"><span>'+(App.lang==='ar'?'صورة توضيحية':'ILLUSTRATIVE')+'</span></div><div class="info"><h3>'+App.tx(r.n)+'</h3><p>'+App.tx(r.d)+'</p><div class="am">'+App.tx(r.am).map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="pr"><div><b>'+App.money(r.p)+'</b><small>'+(App.lang==='ar'?'لليلة':'per night')+(n?' · '+(App.lang==='ar'?'الإجمالي ':'total ')+App.money(r.p*n*1.15):'')+'</small></div><button class="btn" data-id="'+r.id+'"'+(n&&ok?'':' disabled style="opacity:.45;cursor:not-allowed"')+'>'+(ok?(App.lang==='ar'?'احجز':'Book'):(App.lang==='ar'?'لا تتسع':'Too many guests'))+'</button></div></div></article>'});
+var h='';R.forEach(function(r){var ok=g<=r.cap;h+='<article class="room"><div class="art '+r.a+'"><span>'+(App.lang==='ar'?'صورة عينة':'SAMPLE PHOTO')+'</span></div><div class="info"><h3>'+App.tx(r.n)+'</h3><p>'+App.tx(r.d)+'</p><div class="am">'+App.tx(r.am).map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="pr"><div><b>'+App.money(r.p)+'</b><small>'+(App.lang==='ar'?'لليلة':'per night')+(n?' · '+(App.lang==='ar'?'الإجمالي ':'total ')+App.money(r.p*n*1.15):'')+'</small></div><button class="btn" data-id="'+r.id+'"'+(n&&ok?'':' disabled style="opacity:.45;cursor:not-allowed"')+'>'+(ok?(App.lang==='ar'?'احجز':'Book'):(App.lang==='ar'?'لا تتسع':'Too many guests'))+'</button></div></div></article>'});
 $('list').innerHTML=h}
 D.pick={ar:'اختر تاريخي الوصول والمغادرة لعرض الأسعار',en:'Choose check-in and check-out dates to see totals'};
 App.init({dict:D,ns:'hotel',onLang:function(l){$('banner').textContent=App.banner[l];render()}});
