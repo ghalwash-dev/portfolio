@@ -88,13 +88,24 @@ li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
 <script src="../shared/app.js"></script>
 <script>
 var SH={
- 'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2,eta:['الخميس 11 ديسمبر، بين 9 صباحا و6 مساء','Thursday 11 December, 9am to 6pm']},
- 'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3,eta:['اليوم، بين 12 و6 مساء','Today, 12pm to 6pm']},
- 'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1,eta:['السبت 13 ديسمبر، بين 9 صباحا و6 مساء','Saturday 13 December, 9am to 6pm']},
- 'SA-1004':{to:['بريدة','Buraidah'],from:['الرياض','Riyadh'],cod:0,stage:3,eta:['غدا، بين 9 صباحا و12 ظهرا','Tomorrow, 9am to 12pm'],
-   fail:['لم يكن المستلم متاحا عند الوصول.','The receiver was not available when the courier arrived.']},
- 'SA-1005':{to:['مكة','Makkah'],from:['جدة','Jeddah'],cod:0,stage:4,eta:['تم التسليم الأحد 10:40','Delivered Sunday 10:40'],
-   receiver:['خالد ع.','Khalid A.']}};
+ 'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2,
+   eta:['الخميس 11 ديسمبر، بين 9 صباحا و6 مساء','Thursday 11 December, 9am to 6pm'],
+   dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40'],en:['Sat 10:20','Sat 22:05','Sun 08:40']}},
+ 'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3,
+   eta:['اليوم، بين 12 و6 مساء','Today, 12pm to 6pm'],
+   dates:{ar:['السبت 09:10','السبت 21:40','الأحد 06:55','الأحد 11:30'],en:['Sat 09:10','Sat 21:40','Sun 06:55','Sun 11:30']}},
+ 'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1,
+   eta:['السبت 13 ديسمبر، بين 9 صباحا و6 مساء','Saturday 13 December, 9am to 6pm'],
+   dates:{ar:['الأحد 07:15','الأحد 19:30'],en:['Sun 07:15','Sun 19:30']}},
+ 'SA-1004':{to:['بريدة','Buraidah'],from:['الرياض','Riyadh'],cod:0,stage:3,
+   eta:['غدا، بين 9 صباحا و12 ظهرا','Tomorrow, 9am to 12pm'],
+   fail:['لم يكن المستلم متاحا عند الوصول.','The receiver was not available when the courier arrived.'],
+   dates:{ar:['السبت 08:05','السبت 20:15','الأحد 07:20','الأحد 12:15'],en:['Sat 08:05','Sat 20:15','Sun 07:20','Sun 12:15']}},
+ 'SA-1005':{to:['مكة','Makkah'],from:['جدة','Jeddah'],cod:0,stage:4,
+   eta:['تم التسليم الأحد 14:35','Delivered Sunday 14:35'],
+   receiver:['خالد ع.','Khalid A.'],
+   dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40','الأحد 12:15','الأحد 14:35'],
+          en:['Sat 10:20','Sat 22:05','Sun 08:40','Sun 12:15','Sun 14:35']}}};
 var D={brand:{ar:'وصّل',en:'Wassel'},title:{ar:'وصّل | تتبع الشحنات',en:'Wassel | Parcel Tracking'},
 sub:{ar:'تتبع شحنتك لحظة بلحظة',en:'Track your shipment live'},ph:{ar:'SA-1001',en:'SA-1001'},go:{ar:'تتبع',en:'Track'},
 now:{ar:'الحالة الآن',en:'Status now'},sample:{ar:'',en:''},try:{ar:'جرّب:',en:'Try:'},
@@ -135,7 +146,7 @@ function show(tn,push){
  }else{exc.classList.add('hide');exc.innerHTML=''}
  document.getElementById('steps').innerHTML=D.steps[App.lang].map(function(n,i){
   var c=i<s.stage?'done':i===s.stage?'now':'mut';
-  return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?D.dates[App.lang][i]:'')+'</span></li>'}).join('');
+  return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?(s.dates?s.dates[App.lang][i]:D.dates[App.lang][i]):'')+'</span></li>'}).join('');
  document.getElementById('copy').textContent=App.t('copy');
  document.getElementById('print').textContent=App.t('print');
  if(push!==false){try{history.replaceState(null,'','?tn='+encodeURIComponent(tn))}catch(e){}}
