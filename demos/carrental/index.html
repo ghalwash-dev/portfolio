@@ -4,47 +4,65 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سيارتي | تأجير سيارات (تجريبي)</title>
 <link rel="stylesheet" href="../shared/base.css">
-<style>
-:root{--acc:#be123c}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-.hero{border-radius:22px;overflow:hidden;margin:16px 0;min-height:210px;display:flex;align-items:flex-end;background:url(img/28638872.jpg) center/cover;position:relative}
-.hero .in{position:relative;width:100%;padding:26px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
-.hero h1{font-size:28px}
-.searchrow{display:flex;gap:10px;flex-wrap:wrap;padding:14px;margin:16px 0;align-items:end}
-.searchrow .f{flex:1;min-width:150px}
-.searchrow label{margin:0 0 4px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:90px}
-.car{overflow:hidden}
-.car img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.car .b{padding:14px}
-.car h3{font-size:17px}
-.specs{display:flex;gap:12px;font-size:13px;color:var(--mut);margin:6px 0;flex-wrap:wrap}
-.price{font-weight:800;font-size:19px;color:var(--acc)}
+<style>@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts/almarai-ara-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts/almarai-lat-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts/almarai-ara-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts/almarai-lat-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Almarai';font-weight:800;font-display:swap;src:url(fonts/almarai-ara-800.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Almarai';font-weight:800;font-display:swap;src:url(fonts/almarai-lat-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{--bg:#e9edf2;--card:#fff;--txt:#0f1b2a;--mut:#5b6877;--line:#d7dde5;--acc:#d6203b;--on:#fff;--ok:#0f9d58;--r:14px;--sh:0 18px 36px -26px rgba(15,27,42,.5)}
+body{font-family:'Almarai','Segoe UI',system-ui,sans-serif}
+.demo-banner{background:#0f1b2a;color:#fff}
+.hero{position:relative;min-height:380px;background:linear-gradient(180deg,rgba(15,27,42,.55),rgba(15,27,42,.85)),url(img/28638872.jpg) center/cover;color:#fff;display:flex;align-items:center;padding:40px 16px 110px}
+.hero .in{max-width:1100px;margin:auto;width:100%}
+.hero h1{font-size:clamp(34px,5.5vw,60px);font-weight:800;line-height:1.1;max-width:14ch}
+.hero p{margin-top:12px;font-size:18px;color:#dbe3ec}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.searchrow{display:flex;gap:12px;flex-wrap:wrap;padding:18px;margin:-70px 0 20px;align-items:end;position:relative;z-index:5;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.searchrow .f{flex:1;min-width:160px}.searchrow label{margin:0 0 4px;font-weight:700;color:var(--txt)}
+.searchrow .btn{min-height:50px;border-radius:12px;padding:0 30px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cats .chip{border-radius:10px;font-weight:700}.cats .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#grid{display:flex;flex-direction:column;gap:14px;padding-bottom:70px}
+.car{display:grid;grid-template-columns:300px 1fr 200px;overflow:hidden;border-radius:16px;transition:.2s}
+.car:hover{box-shadow:0 24px 40px -26px rgba(15,27,42,.6);transform:translateY(-2px)}
+.car img{width:100%;height:100%;min-height:170px;object-fit:cover}
+.car .b{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.car h3{font-size:21px;font-weight:800}
+.tag{display:inline-block;align-self:flex-start;background:#0f1b2a;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:6px;letter-spacing:.04em}
+.specs{display:flex;gap:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.specs span{background:var(--bg);padding:3px 10px;border-radius:6px}
+.buy{border-inline-start:1px dashed var(--line);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:stretch;text-align:center}
+.price{font-weight:800;font-size:28px;color:var(--txt);line-height:1}
 .price span{font-size:13px;font-weight:400;color:var(--mut)}
-#modal{inset-inline:0;bottom:0;top:auto;max-width:560px;margin:auto;border-radius:24px 24px 0 0}
-.mh{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
-#modal .body{padding:22px}
+.est{font-size:13px;color:var(--mut)}.est b{color:var(--acc)}
+#modal{inset-block:0;inset-inline-end:0;width:min(460px,100%);border-radius:0}
+.mh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);background:#0f1b2a;color:#fff}
+#modal .body{padding:20px;overflow:auto;flex:1}
 .tot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.tot .row{justify-content:space-between;font-size:14px;padding:2px 0}
-.tot .g{font-weight:800;font-size:18px}
+.tot .row{justify-content:space-between;font-size:14px;padding:3px 0}
+.tot .g{font-weight:800;font-size:20px;border-top:2px solid var(--txt);margin-top:6px;padding-top:8px}
+#closem{background:#fff}
+@media(max-width:820px){.car{grid-template-columns:1fr}.car img{height:200px}.buy{border-inline-start:0;border-top:1px dashed var(--line)}#modal{inset-block:auto 0;inset-inline:0;width:100%;max-height:92vh;border-radius:22px 22px 0 0}.searchrow{margin-top:-60px}}
 </style>
 </head>
 <body>
 <div class="demo-banner" id="banner"></div>
+<section class="hero"><div class="in"><h1 data-t="heroh">استأجر سيارتك في دقائق</h1><p data-t="herop">سيدان ودفع رباعي واقتصادية — عينات توضيحية</p></div></section>
 <main class="wrap">
- <section class="hero"><div class="in"><h1 data-t="heroh">استأجر سيارتك في دقائق</h1><p data-t="herop">سيدان ودفع رباعي واقتصادية — عينات توضيحية</p></div></section>
  <div class="card searchrow">
   <div class="f"><label data-t="city">مدينة الاستلام</label><select id="city"></select></div>
   <div class="f"><label data-t="from">من تاريخ</label><input type="date" id="dfrom"></div>
   <div class="f"><label data-t="to">إلى تاريخ</label><input type="date" id="dto"></div>
   <button class="btn" id="apply" data-t="show">عرض السيارات</button>
  </div>
- <p class="mut" id="daysinfo" style="margin-bottom:10px"></p>
+ <div class="cats" id="cats"></div><p class="mut" id="daysinfo" style="margin-bottom:10px"></p>
  <section id="grid"></section>
 </main>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="modal" role="dialog" aria-modal="true">
- <div class="mh"><h2 id="mt" style="font-size:18px"></h2><div class="sp"></div><button class="chip" id="closem" data-t-aria="close">✕</button></div>
+ <div class="mh"><h2 id="mt" style="font-size:18px"></h2><div class="sp"></div><button class="chip" id="closem" data-t="close"></button></div>
  <div class="body" id="mbody"></div>
 </aside>
 <script src="../shared/app.js"></script>
@@ -64,8 +82,8 @@ book:{ar:'احجز الآن',en:'Book now'},name:{ar:'الاسم',en:'Name'},ema
 sub:{ar:'الإيجار',en:'Rental'},ins:{ar:'تأمين أساسي (15 ر.س/يوم)',en:'Basic insurance (SAR 15/day)'},vat:{ar:'الضريبة 15%',en:'VAT 15%'},tot:{ar:'الإجمالي',en:'Total'},
 req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},bok:{ar:'تم الحجز (تجريبي)',en:'Booked (demo)'},
 pick:{ar:'اختر التواريخ والمدينة',en:'Pick dates and a city'},nodays:{ar:'تاريخ الإرجاع يجب أن يكون بعد الاستلام',en:'Return date must be after pickup'},none:{ar:'لا سيارات متاحة في هذه المدينة',en:'No cars in this city'},
-av:{ar:'متاحة في',en:'Available in'}};
-var st={city:'riyadh',from:'',to:'',days:0};
+av:{ar:'متاحة في',en:'Available in'},allc:{ar:'الكل',en:'All'},est:{ar:'الإجمالي التقريبي',en:'Estimated total'},incl:{ar:'شامل التأمين والضريبة',en:'incl. insurance and VAT'},catn:{eco:['اقتصادية','Economy'],sedan:['سيدان','Sedan'],suv:['دفع رباعي','SUV'],lux:['فاخرة','Premium']}};
+var st={city:'riyadh',from:'',to:'',days:0,cat:'all'};
 function nm(c){return App.lang==='ar'?c.ar:c.en}
 function calcDays(){if(!st.from||!st.to)return 0;var d=(new Date(st.to)-new Date(st.from))/86400000;return d>0?Math.round(d):-1}
 function fillCity(){var s=document.getElementById('city');s.innerHTML='';CITIES.forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=App.lang==='ar'?c[1]:c[2];s.appendChild(o)});s.value=st.city}
@@ -75,10 +93,12 @@ function render(){fillCity();st.days=calcDays();
  else if(st.days>0){info.textContent=st.days+' '+App.t('days');info.style.color=''}
  else info.textContent=App.t('pick');
  var g=document.getElementById('grid');g.innerHTML='';
- var list=CARS.filter(function(c){return c.cities.indexOf(st.city)>-1});
+ var ci=App.lang==='ar'?0:1;var cs=document.getElementById('cats');cs.innerHTML='';[['all',[App.t('allc'),App.t('allc')]]].concat(Object.keys(D.catn).map(function(k){return [k,D.catn[k]]})).forEach(function(x){var b=document.createElement('button');b.className='chip'+(st.cat===x[0]?' on':'');b.textContent=x[1][ci];b.onclick=function(){st.cat=x[0];render()};cs.appendChild(b)});
+ var list=CARS.filter(function(c){return c.cities.indexOf(st.city)>-1&&(st.cat==='all'||c.cat===st.cat)});
  if(!list.length){g.innerHTML='<div class="card" style="padding:30px;text-align:center;grid-column:1/-1">'+App.t('none')+'</div>';return}
  list.forEach(function(c){var el=document.createElement('article');el.className='card car';
-  el.innerHTML='<img src="img/'+c.img+'" alt="'+App.esc(nm(c))+'" loading="lazy"><div class="b"><h3>'+App.esc(nm(c))+'</h3><div class="specs"><span>'+c.seats+' '+App.t('seats')+'</span><span>'+c.bag+' '+App.t('bags')+'</span><span>'+App.t('gear')+'</span></div><div class="row"><span class="price">'+App.money(c.day)+' <span>'+App.t('perday')+'</span></span><span class="sp"></span><button class="btn sm" '+((st.days>0)?'':'disabled')+'>'+App.t('book')+'</button></div></div>';
+  var est=st.days>0?Math.round((c.day*st.days+15*st.days)*1.15):0;
+  el.innerHTML='<img src="img/'+c.img+'" alt="'+App.esc(nm(c))+'" loading="lazy"><div class="b"><span class="tag">'+D.catn[c.cat][ci]+'</span><h3>'+App.esc(nm(c))+'</h3><div class="specs"><span>'+c.seats+' '+App.t('seats')+'</span><span>'+c.bag+' '+App.t('bags')+'</span><span>'+App.t('gear')+'</span></div></div><div class="buy"><span class="price">'+App.money(c.day)+' <span>'+App.t('perday')+'</span></span>'+(est?'<span class="est">'+App.t('est')+': <b>'+App.money(est)+'</b><br>'+App.t('incl')+'</span>':'')+'<button class="btn sm" '+((st.days>0)?'':'disabled')+'>'+App.t('book')+'</button></div>';
   var b=el.querySelector('.btn');if(st.days>0)b.onclick=function(){openM(c)};g.appendChild(el)})}
 function openM(c){document.getElementById('mt').textContent=nm(c);
  var rent=c.day*st.days,ins=15*st.days,vat=(rent+ins)*0.15,t=rent+ins+vat;
