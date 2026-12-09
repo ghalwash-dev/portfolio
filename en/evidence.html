@@ -1,0 +1,188 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence | Mohamed Ghalwash</title><meta name="description" content="Per-system evidence: test counts, the double-booking test, the backup restore date and the accessibility check date."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23f2eee5'%3EM%3C/text%3E%3C/svg%3E"><meta property="og:title" content="Mohamed Ghalwash | Booking systems and dashboards"><meta property="og:description" content="Booking systems and dashboards in Node.js. Tested, bilingual, fast on any phone."><meta property="og:type" content="website"><meta property="og:url" content="https://ghalwash-dev.github.io/portfolio/en/"><meta property="og:image" content="https://ghalwash-dev.github.io/portfolio/assets/salon-home.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f2eee5"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ashraf Ghalwash","alternateName":"محمد أشرف غلوش","jobTitle":"Full-Stack Web Developer","description":"Booking systems and dashboards, Arabic-first, Node.js","email":"mailto:mohamedgl764@gmail.com","url":"https://ghalwash-dev.github.io/portfolio/","sameAs":["https://github.com/ghalwash-dev"],"address":{"@type":"PostalAddress","addressCountry":"EG"},"knowsLanguage":["ar","en"]}</script><style>@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/2a09267a0e.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/0a5effdf0a.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/79612d0827.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/89da2d9092.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/9e97249f92.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ff270efc98.woff) format('woff');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/9a04d55e7b.woff) format('woff');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/22c100969a.woff) format('woff');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/8970773d51.woff) format('woff');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/93431f6eed.woff) format('woff');
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/2c7c74974d.woff) format('woff');
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/a09efa5b4c.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/3714946f02.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/17b1d07202.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/7eb8f8e39e.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/5a313541c3.woff) format('woff');
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+[data-ar]{display:none}html[lang=ar] [data-en]{display:none}html[lang=ar] [data-ar]{display:revert}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#f2eee5;--ink:#14120e;--mut:#5f5a4f;--line:#d8d1c0;--acc:#b0301c;--card:#e9e3d4}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Instrument Sans",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--ink)}
+.logo{font:600 15px "Instrument Sans";letter-spacing:.14em;text-transform:uppercase}
+.top nav{display:flex;gap:34px;font-size:14px}.top nav a{color:var(--mut)}.top nav a:hover{color:var(--ink)}
+.lang{font:inherit;font-size:13px;border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}.lang:hover{background:var(--ink);color:var(--bg)}
+.hero{padding:90px 0 70px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:34px;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:44px;height:1px;background:var(--acc)}
+h1{font:350 clamp(44px,7.6vw,112px)/.98 Fraunces,"Amiri",serif;letter-spacing:-.025em;max-width:15ch;font-variation-settings:"opsz" 144}
+h1 em{font-style:italic;color:var(--acc)}
+html[lang=ar] h1{font-family:Amiri,serif;font-weight:700;letter-spacing:0;line-height:1.25;max-width:none;font-size:clamp(40px,6.4vw,92px)}
+.lead{max-width:52ch;font-size:20px;color:var(--mut);margin-top:42px}
+.cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--ink);font-size:15px;border-radius:99px;transition:.2s}.btn.pri{background:var(--ink);color:var(--bg)}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 0 0;padding-inline-end:20px}.facts b{display:block;font:350 54px/1 Fraunces,serif;letter-spacing:-.02em}.facts span{font-size:14px;color:var(--mut)}
+section{padding:90px 0;border-top:1px solid var(--ink)}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}.sh small{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h2{font:350 clamp(34px,4.6vw,60px)/1.05 Fraunces,"Amiri",serif;letter-spacing:-.02em;max-width:20ch}html[lang=ar] h2{font-family:Amiri,serif;font-weight:700;letter-spacing:0}
+.stage{background:var(--card);padding:56px 56px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;overflow:hidden}
+.stage .txt{padding-bottom:56px}.stage h3{font:400 34px/1.15 Fraunces,"Amiri",serif;margin-bottom:16px}
+.stage p{color:var(--mut)}.stage ul{margin:22px 0;padding-inline-start:20px}.stage li{margin:7px 0}.stage li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--ink);padding:3px 12px;border-radius:99px;font-size:13px}
+.shot{position:relative}.shot img.d{border:1px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;width:100%;height:520px;object-fit:cover;object-position:top;box-shadow:0 -20px 60px -30px rgba(0,0,0,.35)}
+.shot img.m{position:absolute;inset-inline-end:-18px;bottom:0;width:34%;border:1px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;background:#fff}
+.links{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.note{font-size:13px;color:var(--mut);margin-top:12px}
+.dash{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center;margin-top:90px}.dash img{border:1px solid var(--ink);border-radius:10px}
+.dash h3{font:400 30px/1.15 Fraunces,"Amiri",serif;margin-bottom:14px}.dash p{color:var(--mut)}
+.rows .r{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}.rows .r:first-child{border-top:0}
+.rows h4{font:400 26px Fraunces,"Amiri",serif}.rows p{color:var(--mut);max-width:58ch}
+.about{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px}.about p{color:var(--mut);margin-bottom:14px}.about p:first-of-type{font:350 26px/1.35 Fraunces,"Amiri",serif;color:var(--ink)}
+.tl .row{padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.tl .row small{color:var(--mut);letter-spacing:0;text-transform:none;font-size:14px;white-space:nowrap}
+.contact{background:var(--ink);color:var(--bg);border:0;text-align:center}.contact h2{margin:0 auto 14px;max-width:none}.contact p{color:#b9b3a3}
+.mail{display:inline-block;margin:34px 0;font:350 clamp(26px,5vw,64px)/1.1 Fraunces,serif;letter-spacing:-.02em;border-bottom:1px solid var(--acc);color:var(--bg)}
+.contact .btn{border-color:var(--bg);color:var(--bg)}.contact .btn.pri{background:var(--bg);color:var(--ink)}.contact .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+footer{padding:26px 0;font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.hero>.wrap>*{animation:up .8s both}.hero .lead{animation-delay:.12s}.hero .cta{animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){.wrap{padding:0 22px}.top nav{display:none}.hero{padding:56px 0 40px}.facts{margin-top:50px}.facts b{font-size:38px}.sh,.rows .r,.about{grid-template-columns:1fr;gap:12px}.sh{margin-bottom:34px}.stage{grid-template-columns:1fr;padding:28px 22px 0;gap:30px}.stage .txt{padding-bottom:0}.shot img.d{height:300px}.shot img.m{inset-inline-end:-6px}.dash{grid-template-columns:1fr;margin-top:56px;gap:24px}section{padding:60px 0}footer{flex-direction:column;gap:6px}}
+
+.skip{position:absolute;inset-inline-start:12px;top:8px;transform:translateY(-300%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:50}.skip:focus{transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(242,238,229,.9);backdrop-filter:blur(10px)}
+.top{padding:18px 0}
+.hero .wrap{display:grid;grid-template-columns:1.55fr .8fr;gap:56px;align-items:center}
+.hero .hl>*{animation:up .9s both}
+h1{font-size:clamp(44px,6vw,92px)}
+html[lang=ar] h1{font-size:clamp(40px,5.2vw,78px)}
+.hero .facts{grid-column:1/-1}
+.fig{position:relative;animation:up 1.1s .25s both}
+.fig img{width:100%;max-width:300px;margin-inline:auto;border:1px solid var(--ink);border-radius:26px;box-shadow:0 40px 70px -40px rgba(20,18,14,.55);background:#fff}
+.fig figcaption{font-size:12px;letter-spacing:.06em;color:var(--mut);margin-top:14px;text-align:center}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-top:30px}.avail i{width:8px;height:8px;border-radius:50%;background:#3f8f5a;box-shadow:0 0 0 5px rgba(63,143,90,.15)}
+.built{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.built div{padding:26px 22px 8px;padding-inline-start:0;padding-inline-end:22px}.built b{display:block;font:400 22px/1.2 Fraunces,"Amiri",serif;margin-bottom:8px}html[lang=ar] .built b{font-family:Amiri,serif;font-weight:700}.built p{font-size:15px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:0}.fig{display:none}.built{grid-template-columns:1fr 1fr}.built div{padding-inline-end:12px}.avail{margin-top:24px}}
+html[lang=ar] h1 em{font-style:normal}.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.pk .c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}.pk h4{font:400 24px Fraunces,"Amiri",serif}.pk .pr{font:600 22px Fraunces,"Amiri",serif;color:var(--acc)}.pk ul{list-style:none;color:var(--mut);font-size:15px;display:grid;gap:6px;padding:0;margin:4px 0 0}.pk li:before{content:"\2013\00a0"}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px;counter-reset:st}.steps div{border-top:2px solid var(--ink);padding-top:14px;counter-increment:st}.steps div:before{content:"0" counter(st);display:block;font:600 13px Inter,sans-serif;color:var(--acc);margin-bottom:6px}.steps b{display:block;font-size:17px;margin-bottom:4px}.steps span{color:var(--mut);font-size:14px}.pk .fit{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.04em}.pk .c:nth-child(2){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.pnote{margin-top:28px;color:var(--mut);font-size:14px;max-width:70ch}@media(max-width:860px){.pk,.steps{grid-template-columns:1fr}}.rq{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;margin:22px auto;max-width:760px}.rq label{display:flex;flex-direction:column;gap:4px;font-size:13px;text-align:start}.rq input,.rq select{padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;font:inherit;background:#fffdf6;color:#14110c;min-width:170px}.rqn{flex-basis:100%;font-size:13px;color:var(--mut);margin:0}.rqn a{text-decoration:underline;text-underline-offset:3px}.dcard .own{align-self:flex-start;width:max-content;display:inline-block;font-size:11px;letter-spacing:.02em;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--mut);margin-inline-end:8px;vertical-align:middle}
+.dgrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.dgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grp{margin-top:56px}.grp h3{font:400 26px Fraunces,"Amiri",serif;margin:0 0 6px}.grp .gnote{color:var(--mut);font-size:14px;margin:0 0 18px;max-width:72ch}.eng{border:1px solid var(--ink);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px}.eng>.dcard{border:0;border-radius:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}.chips .cl{opacity:.85;white-space:nowrap}.chips a{color:var(--acc);text-decoration:none;border-bottom:1px solid #00000026;padding-bottom:1px}.chips a:hover{border-color:var(--acc)}.rdy{margin-top:64px;border:1px solid var(--ink);border-radius:16px;padding:26px 28px}.rdy h3{font:400 24px Fraunces,"Amiri",serif;margin:0 0 12px}.rdy ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;color:var(--mut)}.rdy li:before{content:"\2013\00a0"}@media(max-width:860px){.dgrid2,.dgrid3{grid-template-columns:1fr}.grp{margin-top:40px}.rdy{padding:20px 18px}}.fits{font-size:13px;color:var(--mut);margin:0;line-height:1.5}.rdy a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}.stamp{margin:14px 0 0;font-size:12px;letter-spacing:.04em;color:var(--mut);opacity:.9}.six{margin:0 0 18px;font-size:14px;color:var(--mut)}.six a{color:var(--acc);text-decoration:none;border-bottom:1px solid #00000026}</style><link rel="alternate" hreflang="ar" href="https://ghalwash-dev.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://ghalwash-dev.github.io/portfolio/index.html">
+</head><body><a class="skip" href="index.html#work"><span data-en>Skip to content</span></a><div class="topbar"><div class="wrap"><div class="top"><a class="logo" href="index.html#top">Mohamed Ghalwash</a><nav><a href="index.html#work"><span data-en>Work</span></a><a href="index.html#pricing"><span data-en>Pricing</span></a><a href="cases/"><span data-en>Build cases</span></a><a href="index.html#skills"><span data-en>Skills</span></a><a href="index.html#about"><span data-en>About</span></a><a href="index.html#contact"><span data-en>Contact</span></a></nav><a class="lang" id="lang" href="../">العربية</a></div></div></div>
+<header class="hero" id="top"><div class="wrap"><div class="hl"><div class="eyebrow"><span data-en>Web developer · Egypt</span></div><h1><span data-en>Online bookings <em>without the phone calls.</em></span></h1><p class="lead"><span data-en>I build booking systems and admin dashboards in Node.js for salons and clinics.</span></p>
+<div class="cta"><a class="btn pri" href="index.html#work"><span data-en>See my work</span></a><a class="btn" id="cvhero" href="../Mohamed-Ghalwash-CV.pdf"><span data-en>Download CV</span></a></div><div class="avail"><i></i><span data-en>Open to freelance projects</span></div></div><figure class="fig"><img src="../assets/salon-mobile.jpg" alt="Salon booking page on a phone, Arabic RTL"></figure>
+<div class="facts"><div><b>489</b><span><span data-en>automated tests passing</span></span></div><div><b>0</b><span><span data-en>runtime dependencies</span></span></div><div><b>RTL</b><span><span data-en>Arabic-first interfaces</span></span></div></div></div></header>
+<section id="ev"><div class="wrap"><div class="sh"><small>05 / <span data-en>Evidence</span></small><h2><span data-en>What I can show, system by system</span></h2></div><p style="max-width:720px;color:var(--mut);margin-bottom:26px"><span data-en>Every number below came from a check I ran myself, and the links go to the code or the live app. No client names, because I have no client to name yet.</span></p><style>.evt{width:100%;border-collapse:collapse;font-size:14px}.evt th{text-align:start;font-size:12px;letter-spacing:.06em;color:var(--mut);padding:10px 12px;border-bottom:2px solid var(--ink)}.evt td{padding:12px;border-bottom:1px solid rgba(0,0,0,.12);vertical-align:top}</style><div style="overflow-x:auto"><table class="evt"><thead><tr><th>System</th><th>Tests</th><th>Double booking</th><th>Backup restore</th><th>Accessibility</th></tr></thead><tbody><tr><td><b>Salon booking engine</b><br><span style="color:var(--mut);font-size:12.5px">3 live copies</span></td><td>120 tests: 104 functional, 5 security, 11 production</td><td>200 requests for the same slot at once: one succeeded, the rest were told it was taken</td><td>9 December 2026: a real booking survived a redeploy</td><td>axe, 9 December 2026, Arabic and English</td></tr><tr><td><b>Clinic booking engine</b><br><span style="color:var(--mut);font-size:12.5px">3 live copies</span></td><td>110 tests per copy: 82 functional, 19 security, 9 production</td><td>Same test, same result</td><td>9 December 2026</td><td>axe, 9 December 2026, Arabic and English</td></tr><tr><td><b>Parcel tracking demo</b></td><td>No automated suite: it is a front-end demo</td><td>Not applicable</td><td>Not applicable</td><td>axe, 9 December 2026, Arabic and English</td></tr><tr><td><b>Gym booking demo</b></td><td>No automated suite: it is a front-end demo</td><td>Not applicable</td><td>Not applicable</td><td>axe, 9 December 2026, Arabic and English</td></tr><tr><td><b>CRM demo</b></td><td>No automated suite: it is a front-end demo</td><td>Not applicable</td><td>Not applicable</td><td>axe, 9 December 2026, Arabic and English</td></tr></tbody></table></div><p class="gnote" style="margin-top:18px"><span data-en>Where the code is: the test folders are in the GitHub repos linked from the work section. Every live app answers on a health check path, /healthz, linked from the readiness block on the home page.</span></p><p class="gnote"><span data-en>Last checked: 9 December 2026.</span></p></div></section>
+<section class="contact" id="contact"><div class="wrap"><h2><span data-en>Tell me what you need.</span></h2><p><span data-en>Open to freelance web projects.</span></p><a class="mail" href="mailto:mohamedgl764@gmail.com">mohamedgl764@gmail.com</a><p class="rqn" style="max-width:760px;margin:18px auto 0;text-align:center"><span data-en>Not sure what fits? Look at the closest one first:</span> <a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" style="color:inherit"><span data-en>Salon</span></a> &middot; <a href="https://mawid-polyclinic.onrender.com" target="_blank" rel="noopener" style="color:inherit"><span data-en>Clinic</span></a> &middot; <a href="../demos/restaurant/" style="color:inherit"><span data-en>Restaurant</span></a> &middot; <a href="../demos/store/" style="color:inherit"><span data-en>Online store</span></a></p><form class="rq" id="rqf" onsubmit="return false"><label><span data-en>Your name</span><input id="rq-n" autocomplete="name"></label><label><span data-en>Project type</span><select id="rq-t"><option value="site" data-e="Business website" data-a="موقع تعريفي">Business website</option><option value="booking" data-e="Booking system" data-a="نظام حجز">Booking system</option><option value="dash" data-e="Dashboard or app" data-a="لوحة تحكم أو تطبيق">Dashboard or app</option></select></label><label><span data-en>City</span><input id="rq-c" autocomplete="address-level2"></label><button class="btn pri" id="rq-go" type="button"><span data-en>Write the request by email</span></button><p class="rqn"><span data-en>This opens your email app with a ready message. Nothing is sent until you press send.</span></p><p class="rqn"><span data-en>Next step: say what kind of business it is, how many staff, and what you want customers to book. It arrives as a ready email you send yourself.</span></p></form><div id="rqfb" hidden style="max-width:760px;margin:0 auto 18px;text-align:start"><p class="rqn" style="margin-bottom:6px"><span data-en>If your email app did not open, copy this message and send it to mohamedgl764@gmail.com.</span></p><textarea id="rqtx" readonly rows="6" style="width:100%;padding:10px;border-radius:10px;font:inherit;background:#fffdf6;color:#14110c"></textarea><p><button class="btn" id="rqcp" type="button"><span data-en>Copy message</span></button></p></div><div class="cta" style="justify-content:center"><a class="btn pri" href="../Mohamed-Ghalwash-CV.pdf"><span data-en>Download CV (EN)</span></a><a class="btn" href="../Mohamed-Ghalwash-CV.pdf"><span data-en>CV in Arabic</span></a><a class="btn" href="https://github.com/ghalwash-dev" target="_blank" rel="noopener">GitHub</a></div></div></section>
+<footer class="wrap"><span>© 2026 Mohamed Ashraf Ghalwash</span><a href="evidence/" style="color:inherit"><span data-en>Evidence</span></a><a href="cases/" style="color:inherit"><span data-en>Build cases</span></a><span>Egypt</span></footer><script>(function(){var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){d.className+=' nojs';return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(n){o.observe(n)});setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')})},6000)})();</script><script>(function(){var g=document.getElementById('rq-go');if(!g)return;function fx(){var ar=document.documentElement.lang==='ar';document.querySelectorAll('#rq-t option').forEach(function(o){o.textContent=ar?o.dataset.a:o.dataset.e})}fx();new MutationObserver(fx).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});g.onclick=function(){var ar=document.documentElement.lang==='ar',t=document.getElementById('rq-t'),n=document.getElementById('rq-n').value.trim(),c=document.getElementById('rq-c').value.trim();var kinds={site:[ 'Business website','موقع تعريفي'],booking:['Booking system','نظام حجز'],dash:['Dashboard or app','لوحة تحكم أو تطبيق']}[t.value][ar?1:0];var sub=ar?('طلب مشروع: '+kinds):('Project request: '+kinds);var body=ar?('مرحبا محمد،\nاسمي '+n+'.\nأحتاج: '+kinds+'.\nالمدينة: '+c+'.\nيمكنك التواصل معي على هذا البريد.'):('Hi Mohamed,\nMy name is '+n+'.\nI need: '+kinds+'.\nCity: '+c+'.\nYou can reply to this email.');var tx=document.getElementById('rqtx');tx.value=(ar?'إلى: mohamedgl764@gmail.com\nالموضوع: ':'To: mohamedgl764@gmail.com\nSubject: ')+sub+'\n\n'+body;document.getElementById('rqfb').hidden=false;document.getElementById('rqcp').onclick=function(){tx.select();try{navigator.clipboard.writeText(tx.value)}catch(x){document.execCommand('copy')}this.textContent=ar?'تم النسخ':'Copied'};location.href='mailto:mohamedgl764@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}})();</script></body></html>

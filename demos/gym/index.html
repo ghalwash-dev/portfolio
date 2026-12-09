@@ -53,13 +53,14 @@ body{font-family:'Changa','Segoe UI',system-ui,sans-serif;background:var(--bg)}
 <body data-tip-ar="اختر حصة من الجدول الأسبوعي، احجز مقعدا ثم ألغِه بنقرة." data-tip-en="Pick a class from the weekly timetable, book a seat, then cancel it in one tap.">
 <div class="demo-banner" id="banner"></div>
 <div id="smp" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:6px 14px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
+<div id="nb" style="background:#fff;color:#7c5a12;text-align:center;font-size:12.5px;padding:0 14px 6px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
 <section class="hero"><div class="in"><div class="tag" data-t="tag"></div><h1 id="hh"></h1><p data-t="herop"></p></div></section>
 <main class="wrap">
  <nav class="days" id="days"></nav>
  <div class="filters" id="filters" role="group"></div>
  <section id="list"></section>
  <section class="my"><h2 data-t="mybook">حجوزاتي</h2><div id="mine"></div><p class="rule" id="rule"></p></section>
- <p class="foot" data-t="sample"></p>
+ <p class="foot"><span data-t="sample"></span><button class="btn sm" id="rst" type="button" style="margin-inline-start:8px"></button></p>
 </main>
 <script src="../shared/app.js"></script>
 <script>
@@ -134,8 +135,11 @@ function render(){
   el.querySelector('button').onclick=function(){delete st.wait[k];App.put('wl',st.wait);render()};m.appendChild(el)});
  document.getElementById('rule').textContent=App.t('cancelNote')+(wks.length?' '+App.t('waitNote'):'');
 }
-App.init({dict:D,ns:'gym',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];
- var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في متصفحك وحده.':'Sample data only; your changes are saved in your browser alone.');render()}});
+document.getElementById('rst').onclick=function(){try{localStorage.removeItem('gym:bk');localStorage.removeItem('gym:wl')}catch(e){}location.reload()};
+document.getElementById('rst').textContent=App.lang==='ar'?'إعادة تعيين البيانات':'Reset the data';
+App.init({dict:D,ns:'gym',onLang:function(l){document.getElementById('rst').textContent=(l==='ar'?'إعادة تعيين البيانات':'Reset the data');document.getElementById('banner').textContent=App.banner[l];
+ var _b=document.getElementById('nb');if(_b)_b.textContent=(l==='ar'?'غير مبني: اشتراكات ودفع، وجدول حصص متكرر، ولوحة للمدربين.':'Not built: memberships and payments, recurring class schedules, and a trainer admin.');
+ var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في هذا المتصفح حتى تضغط إعادة تعيين.':'Sample data only; your changes stay in this browser until you press reset.');render()}});
 </script>
 </body>
 </html>
