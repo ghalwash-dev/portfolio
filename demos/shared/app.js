@@ -6,12 +6,18 @@ window.App = (function () {
     var b = document.createElement('button'); b.id = 'langsw'; b.type = 'button'; b.onclick = function () { A.set(A.lang === 'ar' ? 'en' : 'ar'); };
     document.body.appendChild(b);
     var t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t);
+    var nv = document.createElement('div'); nv.className = 'demo-nav'; nv.id = 'demonav';
+    var bl = document.createElement('a'); bl.className = 'bk'; bl.href = '../../'; nv.appendChild(bl);
+    var tp = document.createElement('span'); tp.className = 'tip'; nv.appendChild(tp);
+    var bn = document.getElementById('banner'); if (bn && bn.parentNode) bn.parentNode.insertBefore(nv, bn.nextSibling); else document.body.insertBefore(nv, document.body.firstChild);
     A.set(A.lang, true);
   };
   A.set = function (l, first) {
     A.lang = l; localStorage.setItem('demo_lang', l);
     var h = document.documentElement; h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
     var sw = document.getElementById('langsw'); if (sw) sw.textContent = l === 'ar' ? 'English' : 'العربية';
+    var nb = document.querySelector('#demonav .bk'); if (nb) nb.textContent = l === 'ar' ? 'العودة إلى المعرض' : 'Back to portfolio';
+    var nt = document.querySelector('#demonav .tip'), bd = document.body; if (nt && bd.dataset['tip' + (l === 'ar' ? 'Ar' : 'En')]) nt.textContent = (l === 'ar' ? 'جرّبه: ' : 'Try it: ') + bd.dataset['tip' + (l === 'ar' ? 'Ar' : 'En')];
     A.apply(document); if (A.onLang) A.onLang(l, first);
   };
   A.t = function (k) { var d = A.dict[k]; return d ? d[A.lang] || d.en : k; };
