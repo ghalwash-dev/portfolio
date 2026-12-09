@@ -4,48 +4,71 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وصّل | تتبع الشحنات (تجريبي)</title>
 <link rel="stylesheet" href="../shared/base.css">
-<style>
-:root{--acc:#0891b2}
-.wrap{max-width:640px;margin:auto;padding:16px}
-.hero{text-align:center;padding:46px 16px 38px;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 45%),radial-gradient(circle at 12% 85%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 40%),linear-gradient(160deg,#ecfeff,#f8fafc);border-radius:28px;margin-top:14px}
-.hero h1{font-size:30px}
-.big{display:flex;gap:8px;margin-top:16px}
-.big input{flex:1;text-align:center;letter-spacing:2px;font-weight:700}
-.chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.result{margin-top:22px}
-.phead{display:flex;justify-content:space-between;align-items:center;padding:18px;flex-wrap:wrap;gap:8px}
-.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 18px}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:99px;transition:width .6s}
-.steps{list-style:none;padding:18px}
-.steps li{display:flex;gap:14px;padding:12px 0;position:relative}
-.steps li::before{content:"";position:absolute;inset-inline-start:11px;top:36px;bottom:-4px;width:2px;background:var(--line)}
-.steps li:last-child::before{display:none}
-.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;z-index:2}
-li.done .dot{background:var(--ok);border-color:var(--ok)}
-li.done .dot::after{content:"✓";color:#fff;font-size:13px;display:flex;justify-content:center;line-height:22px}
-li.now .dot{border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 20%,transparent)}
-li.now .st{font-weight:800;color:var(--acc)}
-li.mut .st{color:var(--mut)}
-.dt{font-size:12px;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
-.badge2{background:#fef3c7;color:#b45309;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.err{color:#dc2626;text-align:center;min-height:22px;margin-top:8px}
+<style>@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(fonts/rubik-ara-500.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(fonts/rubik-lat-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-weight:800;font-display:swap;src:url(fonts/rubik-ara-800.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Rubik';font-weight:800;font-display:swap;src:url(fonts/rubik-lat-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/ibmplexmono-lat-600.woff2) format('woff2')}
+
+:root{--bg:#f4f4ef;--card:#fff;--txt:#141414;--mut:#6b6b63;--line:#deded4;--acc:#141414;--y:#ffc400;--on:#ffc400;--ok:#15803d;--r:14px;--sh:0 20px 40px -28px rgba(0,0,0,.5)}
+body{font-family:'Rubik','Segoe UI',system-ui,sans-serif}
+.demo-banner{background:#141414;color:var(--y)}
+.band{background:var(--y);background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 14px,transparent 14px 28px);padding:34px 16px 70px}
+.band .in{max-width:760px;margin:auto}
+.brand{font-size:40px;font-weight:800;letter-spacing:-.02em}.brand b{background:#141414;color:var(--y);padding:0 .15em;border-radius:6px;margin-inline-start:4px}
+.sub{font-size:18px;margin:6px 0 20px;font-weight:500}
+.big{display:flex;gap:0;background:#141414;border-radius:12px;padding:6px}
+.big input{flex:1;background:transparent;color:#fff;border:0;font:600 22px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px}
+.big input::placeholder{color:#777}
+.big .btn{background:var(--y);color:#141414;border-radius:8px;font-weight:800;padding:0 28px}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.chips .chip{background:transparent;border:2px solid #141414;font:600 14px 'IBM Plex Mono',monospace;color:#141414}.chips .chip:hover{background:#141414;color:var(--y)}
+.err{color:#7f1d1d;font-weight:700;min-height:22px;margin-top:8px}
+.wrap{max-width:760px;margin:-44px auto 40px;padding:0 16px}
+.card{border-radius:14px}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;flex-wrap:wrap;gap:8px;border-bottom:2px dashed var(--line)}
+#rtn{font:600 22px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.barcode{height:26px;width:140px;background:repeating-linear-gradient(90deg,#141414 0 2px,transparent 2px 5px,#141414 5px 6px,transparent 6px 10px,#141414 10px 13px,transparent 13px 15px)}
+.route{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:26px 22px 10px}
+.city b{display:block;font-size:20px;font-weight:800}.city span{font-size:12px;color:var(--mut)}
+.track{position:relative;height:6px;background:var(--line);border-radius:99px}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;background:#141414;border-radius:99px;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.truck{position:absolute;top:50%;inset-inline-start:0;transform:translate(50%,-50%);transition:inset-inline-start .9s cubic-bezier(.3,.8,.3,1);background:var(--y);border:3px solid #141414;border-radius:10px;width:44px;height:30px;display:grid;place-items:center}
+[dir=ltr] .truck{transform:translate(-50%,-50%)}
+.status{padding:4px 22px 6px;font-size:13px;color:var(--mut)}.status b{display:block;font-size:26px;color:var(--txt);font-weight:800}
+.steps{list-style:none;padding:12px 22px 22px;margin:0}
+.steps li{display:flex;gap:14px;padding:10px 0;position:relative;align-items:center}
+.steps li::before{content:"";position:absolute;inset-inline-start:11px;top:34px;bottom:-10px;width:3px;background:var(--line)}
+.steps li.done::before{background:#141414}.steps li:last-child::before{display:none}
+.dot{width:26px;height:26px;border-radius:8px;border:3px solid var(--line);background:#fff;flex:none;z-index:2}
+li.done .dot{background:#141414;border-color:#141414}
+li.now .dot{background:var(--y);border-color:#141414;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,196,0,.8)}100%{box-shadow:0 0 0 12px rgba(255,196,0,0)}}
+li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
+.dt{font:600 13px 'IBM Plex Mono',monospace;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
+.badge2{background:#141414;color:var(--y);font-size:13px;font-weight:800;padding:5px 12px;border-radius:6px}
+.foot{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 40px}
+@media(max-width:560px){.route{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "t t"}.route .track{grid-area:t;order:3;margin:6px 8px}.big input{font-size:18px;min-width:0}.big .btn{padding:0 16px}.brand{font-size:32px}}
+@media(prefers-reduced-motion:reduce){li.now .dot{animation:none}}
 </style>
 </head>
 <body>
 <div class="demo-banner" id="banner"></div>
-<main class="wrap">
- <section class="hero"><div class="logo" style="font-size:34px;font-weight:800">وصّل<b style="color:var(--acc)">.</b></div>
- <p class="mut" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
- <div class="big"><input id="tn" data-t-ph="ph" maxlength="12"><button class="btn" id="go" data-t="go">تتبع</button></div>
+<section class="band"><div class="in"><div class="brand">وصّل<b>.</b></div>
+ <p class="sub" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
+ <div class="big"><input id="tn" data-t-ph="ph" maxlength="12" autocomplete="off"><button class="btn" id="go" data-t="go">تتبع</button></div>
  <div class="chips" id="samples"></div>
- <div class="err" id="err"></div></section>
+ <div class="err" id="err"></div></div></section>
+<main class="wrap">
  <section class="result hide" id="res">
   <div class="card">
-   <div class="phead"><div><b id="rtn"></b><div class="mut" id="rto" style="font-size:13px"></div></div><span class="badge2 hide" id="cod"></span></div>
-   <div class="pbar"><i id="pb"></i></div>
+   <div class="phead"><div><b id="rtn"></b><div class="mut" id="rto" style="font-size:13px"></div></div><div class="barcode" aria-hidden="true"></div><span class="badge2 hide" id="cod"></span></div>
+   <div class="route"><div class="city" id="rf"></div><div class="track"><i id="pb"></i><span class="truck" id="truck"><svg width="26" height="16" viewBox="0 0 26 16"><rect x="1" y="2" width="14" height="10" fill="#141414"/><path d="M15 5h5l4 4v3H15z" fill="#141414"/><circle cx="6" cy="13" r="2.4" fill="#ffc400" stroke="#141414" stroke-width="1.6"/><circle cx="19" cy="13" r="2.4" fill="#ffc400" stroke="#141414" stroke-width="1.6"/></svg></span></div><div class="city" id="rt" style="text-align:end"></div></div>
+   <div class="status" id="stt"></div>
    <ul class="steps" id="steps"></ul>
   </div>
  </section>
+ <p class="foot" data-t="sample"></p>
 </main>
 <script src="../shared/app.js"></script>
 <script>
@@ -55,7 +78,7 @@ var SH={
  'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1}};
 var D={title:{ar:'وصّل | تتبع الشحنات (تجريبي)',en:'Wassel | Parcel Tracking (Demo)'},
 sub:{ar:'تتبع شحنتك لحظة بلحظة',en:'Track your shipment live'},ph:{ar:'SA-1001',en:'SA-1001'},go:{ar:'تتبع',en:'Track'},
-try:{ar:'جرّب:',en:'Try:'},notfound:{ar:'رقم غير موجود. جرّب الأرقام التجريبية بالأسفل.',en:'Number not found. Try the sample numbers below.'},
+now:{ar:'الحالة الآن',en:'Status now'},sample:{ar:'بيانات الشحنات تجريبية.',en:'Shipment data is sample only.'},try:{ar:'جرّب:',en:'Try:'},notfound:{ar:'رقم غير موجود. جرّب الأرقام التجريبية أعلاه.',en:'Number not found. Try the sample numbers above.'},
 cod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},to:{ar:'إلى',en:'To'},from:{ar:'من',en:'From'},
 steps:{ar:['تم استلام الشحنة','غادرت منشأة الفرز','في الطريق','خرجت للتوصيل','تم التوصيل'],en:['Shipment received','Left sorting facility','In transit','Out for delivery','Delivered']},
 dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40','الأحد 12:15','—'],en:['Sat 10:20','Sat 22:05','Sun 08:40','Sun 12:15','—']}};
@@ -63,9 +86,9 @@ function show(tn){var s=SH[tn];var err=document.getElementById('err');
  if(!s){err.textContent=App.t('notfound');document.getElementById('res').classList.add('hide');return}
  err.textContent='';document.getElementById('res').classList.remove('hide');
  document.getElementById('rtn').textContent=tn;
- document.getElementById('rto').textContent=App.t('from')+' '+s.from[App.lang==='ar'?0:1]+' → '+App.t('to')+' '+s.to[App.lang==='ar'?0:1];
+ document.getElementById('rto').textContent='';
  var cod=document.getElementById('cod');cod.classList.toggle('hide',!s.cod);cod.textContent=App.t('cod')+' · '+App.money(s.cod);
- document.getElementById('pb').style.width=(s.stage/4*100)+'%';
+ var pc=s.stage/4*100;document.getElementById('pb').style.width=pc+'%';document.getElementById('truck').style.insetInlineStart=pc+'%';document.getElementById('rf').innerHTML='<b>'+s.from[App.lang==='ar'?0:1]+'</b><span>'+App.t('from')+'</span>';document.getElementById('rt').innerHTML='<b>'+s.to[App.lang==='ar'?0:1]+'</b><span>'+App.t('to')+'</span>';document.getElementById('stt').innerHTML='<span>'+App.t('now')+'</span><b>'+D.steps[App.lang][s.stage]+'</b>';
  document.getElementById('steps').innerHTML=D.steps[App.lang].map(function(n,i){var c=i<s.stage?'done':i===s.stage?'now':'mut';return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?D.dates[App.lang][i]:'')+'</span></li>'}).join('')}
 document.getElementById('go').onclick=function(){show(document.getElementById('tn').value.trim().toUpperCase())};
 document.getElementById('tn').onkeydown=function(e){if(e.key==='Enter')document.getElementById('go').click()};
