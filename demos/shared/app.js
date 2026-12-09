@@ -44,7 +44,9 @@ window.App = (function () {
     document.querySelectorAll('*').forEach(function(e){
       if(e.__kb||typeof e.onclick!=='function')return;
       if(e.matches('a[href],button,input,select,textarea,summary,label'))return;
-      e.__kb=1;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','button');
+      e.__kb=1;var nest=e.querySelector('a[href],button,input,select,textarea');
+      if(nest){if(e.matches('article,li,[class~=card],[class~=c]')&&e.querySelectorAll('a[href],button,input,select,textarea').length<4){e.tabIndex=0}else return}
+      else{e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','button')}
       e.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target===e){ev.preventDefault();e.click()}});
     });
   }
