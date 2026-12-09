@@ -69,6 +69,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line)}
 <div class="demo-banner" id="banner"></div>
 <div id="smp" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:6px 14px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
 <div id="nb" style="background:#fff;color:#7c5a12;text-align:center;font-size:12.5px;padding:0 14px 6px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
+<div id="evl" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:0 14px 8px"></div>
 <div class="shell">
  <aside class="side"><div class="logo"><span data-t="b1">زخم</span> <b>CRM</b></div><div class="pv" id="pv"></div><div><h4 data-t="fl"></h4><div class="fl" id="fl"></div></div></aside>
  <main class="main">
@@ -192,6 +193,7 @@ document.getElementById('ntb').onclick=function(){var t=document.getElementById(
 document.getElementById('rst').onclick=function(){try{localStorage.removeItem('crm:leads')}catch(e){}location.reload()};
 addEventListener('resize',function(){chart()});
 App.init({dict:D,ns:'crm',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];
+ var _e=document.getElementById('evl');if(_e)_e.innerHTML=(l==='ar'?'ما هو مختبر وما هو غير مختبر: <a href="../../evidence/" style="color:inherit;text-decoration:underline">صفحة الأدلة</a>.':'What is tested and what is not: <a href="../../evidence/" style="color:inherit;text-decoration:underline">the evidence page</a>.');
  var _b=document.getElementById('nb');if(_b)_b.textContent=(l==='ar'?'غير مبني: مزامنة بريد وتقويم، واستيراد بيانات، وقواعد أتمتة، وصلاحيات مستخدمين.':'Not built: email and calendar sync, data import, automation rules, and user permissions.');
  var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في هذا المتصفح حتى تضغط إعادة تعيين.':'Sample data only; your changes stay in this browser until you press reset.');all()}});
 </script>

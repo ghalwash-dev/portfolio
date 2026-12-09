@@ -67,6 +67,7 @@ li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
 <div class="demo-banner" id="banner"></div>
 <div id="smp" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:6px 14px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
 <div id="nb" style="background:#fff;color:#7c5a12;text-align:center;font-size:12.5px;padding:0 14px 6px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
+<div id="evl" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:0 14px 8px"></div>
 <section class="band"><div class="in"><div class="brand"><span data-t="brand"></span><b>.</b></div>
  <p class="sub" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
  <div class="big"><input id="tn" data-t-ph="ph" maxlength="12" autocomplete="off"><button class="btn" id="go" data-t="go">تتبع</button></div>
@@ -181,6 +182,7 @@ function samples(){var c=document.getElementById('samples');
   b.onclick=function(){document.getElementById('tn').value=k;show(k)};c.appendChild(b)})}
 App.init({dict:D,ns:'trk',onLang:function(l){
  document.getElementById('banner').textContent=App.banner[l];
+ var _e=document.getElementById('evl');if(_e)_e.innerHTML=(l==='ar'?'ما هو مختبر وما هو غير مختبر: <a href="../../evidence/" style="color:inherit;text-decoration:underline">صفحة الأدلة</a>.':'What is tested and what is not: <a href="../../evidence/" style="color:inherit;text-decoration:underline">the evidence page</a>.');
  var _b=document.getElementById('nb');if(_b)_b.textContent=(l==='ar'?'غير مبني: ربط مباشر مع شركات الشحن، وإشعارات واتساب أو رسائل.':'Not built: direct carrier integration, and WhatsApp or SMS notifications.');
  var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط.':'Sample data only.');
  samples();renderRecent();
