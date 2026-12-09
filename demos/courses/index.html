@@ -95,7 +95,7 @@ function nm(c){return App.lang==='ar'?c.ar:c.en}
 function ring(pct,big){return '<div class="ring" style="--p:'+pct+(big?'':';width:64px;height:64px')+'"><b>'+pct+'%</b></div>'}
 function card(c,mine){var n=prog(c),tot=c.ls.length,pct=Math.round(n/tot*100);
  var el=document.createElement('article');el.className='card crs';el.tabIndex=0;
- el.innerHTML='<div class="im"><img src="img/'+c.img+'" alt="" loading="lazy"><span class="lv">'+LVL[c.lvl][App.lang==='ar'?0:1]+'</span></div><div class="b"><h3>'+App.esc(nm(c))+'</h3><div class="meta">'+c.h+' '+App.t('hours')+' · '+tot+' '+App.t('lessons')+'</div>'+(n||mine?'<div class="pb"><i style="width:'+pct+'%"></i></div><div class="ptag">'+(pct===100?App.t('done'):pct+'%')+'</div>':'')+'</div>';
+ el.innerHTML='<div class="im"><picture><source type="image/webp" srcset="img/'+c.img.replace('.jpg','.webp')+'"><img src="img/'+c.img+'" alt="" loading="lazy"></picture><span class="lv">'+LVL[c.lvl][App.lang==='ar'?0:1]+'</span></div><div class="b"><h3>'+App.esc(nm(c))+'</h3><div class="meta">'+c.h+' '+App.t('hours')+' · '+tot+' '+App.t('lessons')+'</div>'+(n||mine?'<div class="pb"><i style="width:'+pct+'%"></i></div><div class="ptag">'+(pct===100?App.t('done'):pct+'%')+'</div>':'')+'</div>';
  el.onclick=function(){openC(c)};el.onkeydown=function(e){if(e.key==='Enter')openC(c)};return el}
 function render(){
  var ar=App.lang==='ar';
@@ -115,7 +115,7 @@ function render(){
 function openC(c){document.getElementById('mt').textContent=nm(c);
  var p=st[c.id]||{};var names=App.lang==='ar'?c.ls:c.le;var n=prog(c),pct=Math.round(n/c.ls.length*100);
  var nx=-1;for(var i=0;i<names.length;i++){if(!p[i]){nx=i;break}}
- document.getElementById('mbody').innerHTML='<img src="img/'+c.img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px" alt=""><div class="mhero">'+ring(pct,1)+'<div><p class="mut">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</p><p class="ptag">'+(pct===100?App.t('done'):n+' / '+c.ls.length+' '+App.t('lessons'))+'</p></div></div><h3 style="margin:8px 0">'+App.t('content')+'</h3>'+names.map(function(l,i){return '<div class="lesson'+(p[i]?' done':'')+(i===nx?' next':'')+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span style="flex:1">'+App.esc(l)+'</span><span class="ck"></span></div>'}).join('');
+ document.getElementById('mbody').innerHTML='<picture><source type="image/webp" srcset="img/'+c.img.replace('.jpg','.webp')+'"><img src="img/'+c.img+'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px" alt=""></picture><div class="mhero">'+ring(pct,1)+'<div><p class="mut">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</p><p class="ptag">'+(pct===100?App.t('done'):n+' / '+c.ls.length+' '+App.t('lessons'))+'</p></div></div><h3 style="margin:8px 0">'+App.t('content')+'</h3>'+names.map(function(l,i){return '<div class="lesson'+(p[i]?' done':'')+(i===nx?' next':'')+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span style="flex:1">'+App.esc(l)+'</span><span class="ck"></span></div>'}).join('');
  document.querySelectorAll('#mbody .lesson').forEach(function(el){el.onclick=function(){var i=el.dataset.i;st[c.id]=st[c.id]||{};st[c.id][i]=!st[c.id][i];App.put('c',st);openC(c);render()}});
  document.getElementById('scrim').classList.add('on');document.getElementById('modal').classList.add('on')}
 function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('scrim').classList.remove('on')}

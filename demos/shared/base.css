@@ -34,3 +34,4 @@ label{font-size:13px;color:var(--mut);display:block;margin:12px 0 4px}
 [role=button]:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 #banner.demo-banner{display:none!important}
 html,body{overflow-x:clip}
+picture{display:contents}
