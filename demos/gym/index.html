@@ -4,33 +4,54 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نادي القمة | حجز الحصص (تجريبي)</title>
 <link rel="stylesheet" href="../shared/base.css">
-<style>
-:root{--acc:#dc2626}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-.hero{border-radius:22px;overflow:hidden;margin:16px 0;min-height:200px;display:flex;align-items:flex-end;background:url(img/33355990.jpg) center/cover;position:relative}
-.hero .in{position:relative;width:100%;padding:26px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
-.hero h1{font-size:28px}
-.days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
-.cls{display:flex;gap:14px;padding:14px;margin-bottom:12px;align-items:center}
-.cls img{width:86px;height:86px;border-radius:14px;object-fit:cover;flex:none}
-.cls h3{font-size:16px}
-.time{font-weight:800;color:var(--acc);font-size:14px}
+<style>@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/bebas-lat-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Changa';font-weight:500;font-display:swap;src:url(fonts/changa-ara-500.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Changa';font-weight:500;font-display:swap;src:url(fonts/changa-lat-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Changa';font-weight:800;font-display:swap;src:url(fonts/changa-ara-800.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Changa';font-weight:800;font-display:swap;src:url(fonts/changa-lat-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{--bg:#0e0e11;--card:#17171c;--txt:#f5f5f4;--mut:#a3a3ad;--line:#2b2b33;--acc:#ff5a1f;--on:#111;--ok:#34d399;--r:6px;--sh:none}
+body{font-family:'Changa','Segoe UI',system-ui,sans-serif;background:var(--bg)}
+.demo-banner{background:#ff5a1f;color:#111}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:linear-gradient(90deg,#0e0e11 8%,rgba(14,14,17,.55) 60%,rgba(14,14,17,.2)),url(img/33355990.jpg) center/cover;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);padding-bottom:40px}
+[dir=rtl] .hero{background:linear-gradient(270deg,#0e0e11 8%,rgba(14,14,17,.55) 60%,rgba(14,14,17,.2)),url(img/33355990.jpg) center/cover}
+.hero .in{max-width:1040px;margin:auto;width:100%;padding:0 16px}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.05;max-width:14ch;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:#d4d4d8;margin-top:12px;font-size:17px}
+.tag{display:inline-block;font:400 18px 'Bebas Neue',Changa,sans-serif;letter-spacing:.18em;color:var(--acc);margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:6px 0 22px;margin-top:-6px}
+.days .chip{border-radius:6px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:800;font-size:16px;line-height:1.2}
+.days .chip small{font-weight:500;color:var(--mut);font-size:12px}
+.days .chip.on{background:var(--acc);border-color:var(--acc);color:#111}.days .chip.on small{color:#2a1200}
+.cls{display:grid;grid-template-columns:110px 1fr auto;gap:18px;padding:0;margin-bottom:10px;align-items:stretch;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.2s;animation:in .4s both}
+.cls:hover{border-color:var(--acc);transform:translateX(-4px)}[dir=ltr] .cls:hover{transform:translateX(4px)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tm{background:#111116;display:flex;flex-direction:column;align-items:center;justify-content:center;border-inline-end:2px solid var(--acc);padding:14px 6px}
+.tm b{font:400 44px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--acc)}.tm span{font-size:12px;color:var(--mut)}
+.cls .bd{padding:14px 0;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.cls h3{font-size:22px;font-weight:800}
+.pips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;max-width:300px}.pips i{width:10px;height:10px;border-radius:2px;background:var(--line)}.pips i.t{background:#5b5b66}.pips i.m{background:var(--acc)}
 .meta{font-size:13px;color:var(--mut)}
-.cap{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px;max-width:220px}
-.cap i{display:block;height:100%;background:var(--ok)}
-.cap.full i{background:var(--acc)}
-.bkbtn{min-width:110px}
-.my{padding:26px 0 60px}
-.mine-it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ac{display:flex;align-items:center;padding:14px}
+.bkbtn{min-width:120px;border-radius:4px;text-transform:uppercase;font-weight:800}
+.btn.ghost{color:var(--txt);border-color:#555}
+.my{padding:34px 0 70px}.my h2{font-weight:800;font-size:24px;margin-bottom:10px}
+.mine-it{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:8px;background:var(--card);border:1px dashed var(--acc);border-radius:6px}
+.chip{background:var(--card);color:var(--txt);border-color:var(--line)}
+.foot{color:var(--mut);font-size:13px;padding-bottom:40px}
+@media(max-width:640px){.cls{grid-template-columns:84px 1fr}.cls .ac{grid-column:1/-1;padding:0 14px 14px}.bkbtn{width:100%}.days{grid-template-columns:repeat(3,1fr)}.tm b{font-size:36px}.hero{min-height:300px}}
 </style>
 </head>
 <body>
 <div class="demo-banner" id="banner"></div>
+<section class="hero"><div class="in"><div class="tag">WEEKLY SCHEDULE</div><h1 id="hh"></h1><p data-t="herop"></p></div></section>
 <main class="wrap">
- <section class="hero"><div class="in"><h1 data-t="heroh">احجز حصتك القادمة</h1><p data-t="herop">يوغا، ملاكمة، سباحة ولياقة — عينات توضيحية</p></div></section>
  <nav class="days" id="days"></nav>
  <section id="list"></section>
  <section class="my"><h2 data-t="mybook">حجوزاتي</h2><div id="mine"></div></section>
+ <p class="foot" data-t="sample"></p>
 </main>
 <script src="../shared/app.js"></script>
 <script>
@@ -45,15 +66,17 @@ var D={title:{ar:'نادي القمة | حجز الحصص (تجريبي)',en:'Qi
 heroh:{ar:'احجز حصتك القادمة',en:'Book your next class'},herop:{ar:'يوغا، ملاكمة، سباحة ولياقة — عينات توضيحية',en:'Yoga, boxing, swimming and fitness — illustrative samples'},
 book:{ar:'احجز مقعدك',en:'Book a spot'},booked:{ar:'محجوز ✓',en:'Booked ✓'},cancel:{ar:'إلغاء',en:'Cancel'},full:{ar:'مكتمل',en:'Full'},
 left:{ar:'مقاعد متبقية',en:'spots left'},min:{ar:'دقيقة',en:'min'},mybook:{ar:'حجوزاتي',en:'My bookings'},none:{ar:'لا حجوزات بعد',en:'No bookings yet'},
-bok:{ar:'تم الحجز (تجريبي)',en:'Booked (demo)'},cok:{ar:'تم الإلغاء',en:'Cancelled'}};
+bok:{ar:'تم الحجز (تجريبي)',en:'Booked (demo)'},cok:{ar:'تم الإلغاء',en:'Cancelled'},classes:{ar:'حصص',en:'classes'},coach:{ar:'جدول الأسبوع',en:'Weekly schedule'},hh:{ar:'الحصة القادمة <em>تبدأ بحجز</em>',en:'Your next session <em>starts with a booking</em>'},sample:{ar:'جدول تجريبي لعرض الفكرة',en:'Sample schedule for demonstration'}};
 var st={day:'sat',booked:App.get('bk',{}),taken:App.get('tk',{})};
 function key(c,d){return c.id+'-'+d}
 function render(){var ds=document.getElementById('days');ds.innerHTML='';
- DAYS.forEach(function(d){var b=document.createElement('button');b.className='chip'+(st.day===d[0]?' on':'');b.textContent=App.lang==='ar'?d[1]:d[2];b.onclick=function(){st.day=d[0];render()};ds.appendChild(b)});
+ document.getElementById('hh').innerHTML=App.t('hh');
+ DAYS.forEach(function(d){var n=CL.filter(function(c){return c.dow.indexOf(d[0])>-1}).length;var b=document.createElement('button');b.className='chip'+(st.day===d[0]?' on':'');b.innerHTML=(App.lang==='ar'?d[1]:d[2])+'<small>'+n+' '+App.t('classes')+'</small>';b.onclick=function(){st.day=d[0];render()};ds.appendChild(b)});
  var g=document.getElementById('list');g.innerHTML='';
- CL.filter(function(c){return c.dow.indexOf(st.day)>-1}).forEach(function(c){var k=key(c,st.day),taken=st.taken[k]||0,mine=!!st.booked[k],leftn=c.cap-taken-(mine?1:0),full=leftn<=0&&!mine;
-  var el=document.createElement('article');el.className='card cls';
-  el.innerHTML='<img src="img/'+c.img+'" alt=""><div style="flex:1"><div class="time">'+c.time+' · '+c.dur+' '+App.t('min')+'</div><h3>'+App.esc(App.lang==='ar'?c.ar:c.en)+'</h3><div class="meta">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</div><div class="cap'+(full?' full':'')+'"><i style="width:'+Math.round((c.cap-leftn)/c.cap*100)+'%"></i></div><div class="meta">'+(mine?App.t('booked'):leftn+' '+App.t('left'))+'</div></div><button class="btn sm bkbtn '+(mine?'ghost':'')+'">'+(mine?App.t('cancel'):(full?App.t('full'):App.t('book')))+'</button>';
+ CL.filter(function(c){return c.dow.indexOf(st.day)>-1}).sort(function(a,b){return a.time<b.time?-1:1}).forEach(function(c,ix){var k=key(c,st.day),taken=st.taken[k]||0,mine=!!st.booked[k],leftn=c.cap-taken-(mine?1:0),full=leftn<=0&&!mine;
+  var pips='';for(var i=0;i<c.cap;i++){pips+='<i class="'+(i<taken?'t':(i===taken&&mine?'m':''))+'"></i>'}
+  var el=document.createElement('article');el.className='card cls';el.style.animationDelay=(ix*70)+'ms';
+  el.innerHTML='<div class="tm"><b>'+c.time+'</b><span>'+c.dur+' '+App.t('min')+'</span></div><div class="bd"><h3>'+App.esc(App.lang==='ar'?c.ar:c.en)+'</h3><div class="meta">'+App.esc(App.lang==='ar'?c.dar:c.den)+'</div><div class="pips">'+pips+'</div><div class="meta">'+(mine?App.t('booked'):leftn+' '+App.t('left'))+'</div></div><div class="ac"><button class="btn sm bkbtn '+(mine?'ghost':'')+'">'+(mine?App.t('cancel'):(full?App.t('full'):App.t('book')))+'</button></div>';
   var b=el.querySelector('.bkbtn');if(!full||mine)b.onclick=function(){if(st.booked[k]){delete st.booked[k];App.toast(App.t('cok'))}else{st.booked[k]=1;App.toast(App.t('bok'))}App.put('bk',st.booked);render()};
   g.appendChild(el)});
  var m=document.getElementById('mine');m.innerHTML='';var keys=Object.keys(st.booked);
