@@ -5,28 +5,50 @@
 <title>وظفني | وظائف السعودية (تجريبي)</title>
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-:root{--acc:#6d28d9}
-.wrap{max-width:1000px;margin:auto;padding:0 16px}
-.hero{padding:46px 20px 38px;text-align:center;background:radial-gradient(circle at 88% 18%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 45%),radial-gradient(circle at 10% 82%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 40%),linear-gradient(160deg,#f5f3ff,#fafaf9);border-radius:28px;margin-top:14px}
-.hero h1{font-size:30px}.hero p{color:var(--mut)}
-.bigsearch{display:flex;gap:10px;max-width:640px;margin:18px auto 0;flex-wrap:wrap}
-.bigsearch input{flex:1;min-width:220px}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.job{display:flex;gap:14px;padding:18px;margin-bottom:12px;cursor:pointer;transition:.15s}
-.job:hover{transform:translateY(-2px)}
-.av{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;flex:none}
-.job h3{font-size:17px}.co{font-size:13px;color:var(--mut)}
+@font-face{font-family:'Readex Pro';font-weight:400;src:url(fonts/readex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:400;src:url(fonts/readex-lat-400.woff2) format('woff2')}
+@font-face{font-family:'Readex Pro';font-weight:600;src:url(fonts/readex-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:600;src:url(fonts/readex-lat-600.woff2) format('woff2')}
+@font-face{font-family:'Readex Pro';font-weight:700;src:url(fonts/readex-ar-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:700;src:url(fonts/readex-lat-700.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:700;src:url(fonts/sora-lat-700.woff2) format('woff2')}
+:root{--bg:#faf7f2;--card:#fff;--txt:#182430;--mut:#5f6b76;--line:#e6e0d4;--acc:#14345c;--coral:#e2725b;--ok:#2f7d4f;--r:16px;--sh:0 16px 36px -24px rgba(20,52,92,.35)}
+body{font-family:'Readex Pro','Segoe UI',system-ui,sans-serif}
+[dir=ltr] body{font-family:'Readex Pro','Segoe UI',system-ui,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+.btn{border-radius:10px;background:var(--acc)}
+.hero{padding:52px 34px 44px;background:linear-gradient(135deg,#14345c 0%,#1d4a7a 60%,#2b6299 100%);border-radius:24px;margin-top:18px;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:260px;height:260px;border:40px solid rgba(226,114,91,.35);border-radius:50%}
+.hero h1{font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.45;max-width:22ch}
+[dir=ltr] .hero h1{font-family:'Sora',sans-serif;line-height:1.25}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{opacity:.88;margin-top:6px}
+.bigsearch{display:flex;gap:10px;max-width:620px;margin-top:22px;flex-wrap:wrap;position:relative;z-index:2}
+.bigsearch input{flex:1;min-width:220px;border:0;border-radius:10px}
+.bigsearch .btn{background:var(--coral);font-weight:700}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;align-items:center}
+.filters select{width:auto;border-radius:999px;background:var(--card)}
+.filters .chip{border-radius:999px}
+.filters .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.job{display:flex;gap:16px;padding:20px;margin-bottom:12px;cursor:pointer;transition:.16s;border-radius:16px;border-inline-start:4px solid transparent}
+.job:hover{transform:translateY(-2px);border-inline-start-color:var(--coral);box-shadow:0 18px 36px -24px rgba(20,52,92,.4)}
+.av{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff;flex:none}
+.job h3{font-size:17px;font-weight:700}
+[dir=ltr] .job h3{font-family:'Sora',sans-serif;font-size:16px}
+.co{font-size:13px;color:var(--mut)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tag2{font-size:12px;background:color-mix(in srgb,var(--acc) 9%,#fff);color:var(--acc);padding:3px 10px;border-radius:999px;font-weight:600}
-.sal{font-weight:800;white-space:nowrap}
-.save{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px}
-.save.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-#modal{inset-inline:0;bottom:0;top:auto;max-height:92vh;max-width:680px;margin:auto;border-radius:24px 24px 0 0}
+.tag2{font-size:12px;background:transparent;border:1px solid color-mix(in srgb,var(--acc) 30%,#fff);color:var(--acc);padding:3px 11px;border-radius:999px;font-weight:600}
+.sal{font-weight:700;color:var(--acc);white-space:nowrap}
+.save{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;color:var(--coral);font-size:16px}
+.save.on{background:var(--coral);color:#fff;border-color:var(--coral)}
+#modal{inset-inline:0;bottom:0;top:auto;max-height:92vh;max-width:680px;margin:auto;border-radius:22px 22px 0 0}
 .mh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
 #modal .body{padding:22px;overflow:auto}
 .duty{padding-inline-start:18px;margin:8px 0}
 .duty li{margin:6px 0}
 .empty{padding:40px;text-align:center;color:var(--mut)}
+input,select,textarea{background:var(--card)}
+@media(max-width:640px){.hero{padding:36px 22px 30px}}
 </style>
 </head>
 <body>
