@@ -23,6 +23,7 @@ window.App = (function () {
   A.t = function (k) { var d = A.dict[k]; return d ? d[A.lang] || d.en : k; };
   A.tx = function (o) { return o == null ? '' : typeof o === 'string' ? o : (o[A.lang] || o.en || o.ar); };
   A.apply = function (root) {
+    root.querySelectorAll('[data-al-ar]').forEach(function (e) { e.setAttribute('aria-label', A.lang === 'ar' ? e.dataset.alAr : e.dataset.alEn); });
     root.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = A.t(e.dataset.t); });
     root.querySelectorAll('[data-t-ph]').forEach(function (e) { e.placeholder = A.t(e.dataset.tPh); });
     root.querySelectorAll('[data-t-aria]').forEach(function (e) { e.setAttribute('aria-label', A.t(e.dataset.tAria)); });

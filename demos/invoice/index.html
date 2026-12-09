@@ -89,8 +89,8 @@ var st=App.get('inv',null)||{n:Math.floor(1000+Math.random()*9000),rows:[{d:'',q
 function save(){App.put('inv',st)}
 function renderRows(){var tb=document.getElementById('rows');tb.innerHTML='';
  st.rows.forEach(function(r,i){var tr=document.createElement('tr');
-  tr.innerHTML='<td><input data-t-ph="rowph" class="rd"></td><td style="width:90px"><input type="number" min="1" class="rq"></td><td style="width:120px"><input type="number" min="0" step="0.01" class="rp"></td><td class="ra" style="width:110px;font-weight:700"></td><td style="width:40px"><button class="rm" aria-label="x">×</button></td>';
-  var rd=tr.querySelector('.rd'),rq=tr.querySelector('.rq'),rp=tr.querySelector('.rp');rd.value=r.d;rq.value=r.q;rp.value=r.p;rd.placeholder=App.t('rowph');
+  tr.innerHTML='<td><input data-t-ph="rowph" class="rd"></td><td style="width:90px"><input type="number" min="1" class="rq" data-al-ar="الكمية" data-al-en="Quantity"></td><td style="width:120px"><input type="number" min="0" step="0.01" class="rp" data-al-ar="السعر" data-al-en="Price"></td><td class="ra" style="width:110px;font-weight:700"></td><td style="width:40px"><button class="rm" aria-label="x">×</button></td>';
+  var rd=tr.querySelector('.rd'),rq=tr.querySelector('.rq'),rp=tr.querySelector('.rp');rd.value=r.d;rq.value=r.q;rp.value=r.p;rd.placeholder=App.t('rowph');App.apply(tr);
   rd.oninput=function(){r.d=rd.value;save()};rq.oninput=function(){r.q=+rq.value||0;save();totals();tr.querySelector('.ra').textContent=App.money(r.q*r.p)};rp.oninput=function(){r.p=+rp.value||0;save();totals();tr.querySelector('.ra').textContent=App.money(r.q*r.p)};
   tr.querySelector('.ra').textContent=App.money(r.q*r.p);
   tr.querySelector('.rm').onclick=function(){if(st.rows.length>1){st.rows.splice(i,1);save();renderRows();totals()}};
