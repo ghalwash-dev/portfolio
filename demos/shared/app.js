@@ -4,11 +4,11 @@ window.App = (function () {
   A.init = function (o) {
     A.dict = o.dict || {}; A.onLang = o.onLang || function () {}; A.ns = o.ns || 'demo'; A.cur = o.cur || 'SAR';
     var b = document.createElement('button'); b.id = 'langsw'; b.type = 'button'; b.onclick = function () { A.set(A.lang === 'ar' ? 'en' : 'ar'); };
-    document.body.appendChild(b);
     var t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t);
     var nv = document.createElement('div'); nv.className = 'demo-nav'; nv.id = 'demonav';
     var bl = document.createElement('a'); bl.className = 'bk'; bl.href = '../../'; nv.appendChild(bl);
     var tp = document.createElement('span'); tp.className = 'tip'; nv.appendChild(tp);
+    nv.appendChild(b);
     var bn = document.getElementById('banner'); if (bn && bn.parentNode) bn.parentNode.insertBefore(nv, bn.nextSibling); else document.body.insertBefore(nv, document.body.firstChild);
     A.set(A.lang, true);
   };
