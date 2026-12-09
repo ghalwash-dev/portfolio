@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://ghalwash-dev.github.io/portfolio/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/cases/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/restaurant/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/store/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/realestate/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/jobs/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/courses/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/gym/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/invoice/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/crm/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/tracking/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/carrental/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/demos/hotel/</loc></url>
-<url><loc>https://ghalwash-dev.github.io/portfolio/evidence/</loc></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/en/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/evidence/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/en/evidence/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/cases/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/en/cases/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/scope/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/en/scope/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/restaurant/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/store/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/realestate/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/jobs/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/courses/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/gym/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/invoice/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/crm/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/tracking/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/carrental/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://ghalwash-dev.github.io/portfolio/demos/hotel/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
