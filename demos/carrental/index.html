@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سيارتي | تأجير سيارات (تجريبي)</title>
-<meta name="description" content="Sayarty car rental demo: date and city search with a quote including insurance and VAT. | سيارتي تجريبي: بحث بالتاريخ والمدينة وسعر شامل التأمين والضريبة."><meta property="og:title" content="Sayarty car rental demo"><meta property="og:description" content="Sayarty car rental demo: date and city search with a quote including insurance and VAT."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/carrental/"><link rel="stylesheet" href="../shared/base.css">
+<title>سيارتي | تأجير سيارات</title>
+<meta name="description" content="Sayarty car rental: date and city search with a quote including insurance and VAT. | سيارتي: بحث بالتاريخ والمدينة وسعر شامل التأمين والضريبة."><meta property="og:title" content="Sayarty car rental"><meta property="og:description" content="Sayarty car rental: date and city search with a quote including insurance and VAT."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/carrental/"><link rel="stylesheet" href="../shared/base.css">
 <style>@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts/almarai-ara-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts/almarai-lat-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts/almarai-ara-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
@@ -49,7 +49,7 @@ body{font-family:'Almarai','Segoe UI',system-ui,sans-serif}
 </head>
 <body data-tip-ar="اختر المدينة والتواريخ لترى السعر الإجمالي، ثم احجز من الدرج الجانبي." data-tip-en="Pick a city and dates to see the total, then book from the side drawer.">
 <div class="demo-banner" id="banner"></div>
-<section class="hero"><div class="in"><h1 data-t="heroh">استأجر سيارتك في دقائق</h1><p data-t="herop">سيدان ودفع رباعي واقتصادية · عينات توضيحية</p></div></section>
+<section class="hero"><div class="in"><h1 data-t="heroh">استأجر سيارتك في دقائق</h1><p data-t="herop">سيدان ودفع رباعي واقتصادية</p></div></section>
 <main class="wrap">
  <div class="card searchrow">
   <div class="f"><label data-t="city">مدينة الاستلام</label><select data-al-ar="مدينة الاستلام" data-al-en="Pickup city" id="city"></select></div>
@@ -74,13 +74,13 @@ var CARS=[
  {id:4,img:'28638872.jpg',cat:'suv',ar:'دفع رباعي',en:'SUV 4x4',day:320,seats:7,bag:4,gear:'auto',cities:['riyadh','jeddah','dammam','abha']},
  {id:5,img:'7540412.jpg',cat:'sedan',ar:'سيدان أعمال',en:'Business sedan',day:220,seats:5,bag:3,gear:'auto',cities:['jeddah','dammam','khobar']}];
 var CITIES=[['riyadh','الرياض','Riyadh'],['jeddah','جدة','Jeddah'],['dammam','الدمام','Dammam'],['khobar','الخبر','Khobar'],['abha','أبها','Abha']];
-var D={title:{ar:'سيارتي | تأجير سيارات (تجريبي)',en:'Sayarty | Car Rental (Demo)'},
-heroh:{ar:'استأجر سيارتك في دقائق',en:'Rent your car in minutes'},herop:{ar:'سيدان ودفع رباعي واقتصادية · عينات توضيحية',en:'Sedans, SUVs and economy · illustrative samples'},
+var D={title:{ar:'سيارتي | تأجير سيارات',en:'Sayarty | Car Rental'},
+heroh:{ar:'استأجر سيارتك في دقائق',en:'Rent your car in minutes'},herop:{ar:'سيدان ودفع رباعي واقتصادية',en:'Sedans, SUVs and economy'},
 city:{ar:'مدينة الاستلام',en:'Pickup city'},from:{ar:'من تاريخ',en:'Pickup date'},to:{ar:'إلى تاريخ',en:'Return date'},show:{ar:'عرض السيارات',en:'Show cars'},close:{ar:'إغلاق',en:'Close'},
 day:{ar:'يوم',en:'day'},days:{ar:'أيام',en:'days'},perday:{ar:'/ يوم',en:'/ day'},seats:{ar:'مقاعد',en:'seats'},bags:{ar:'حقائب',en:'bags'},gear:{ar:'أوتوماتيك',en:'Automatic'},
 book:{ar:'احجز الآن',en:'Book now'},name:{ar:'الاسم',en:'Name'},email:{ar:'البريد الإلكتروني',en:'Email'},
 sub:{ar:'الإيجار',en:'Rental'},ins:{ar:'تأمين أساسي (15 ر.س/يوم)',en:'Basic insurance (SAR 15/day)'},vat:{ar:'الضريبة 15%',en:'VAT 15%'},tot:{ar:'الإجمالي',en:'Total'},
-req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},bok:{ar:'تم الحجز (تجريبي)',en:'Booked (demo)'},
+req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},bok:{ar:'تم الحجز',en:'Booked'},
 pick:{ar:'اختر التواريخ والمدينة',en:'Pick dates and a city'},nodays:{ar:'تاريخ الإرجاع يجب أن يكون بعد الاستلام',en:'Return date must be after pickup'},none:{ar:'لا سيارات متاحة في هذه المدينة',en:'No cars in this city'},
 av:{ar:'متاحة في',en:'Available in'},allc:{ar:'الكل',en:'All'},est:{ar:'الإجمالي التقريبي',en:'Estimated total'},incl:{ar:'شامل التأمين والضريبة',en:'incl. insurance and VAT'},catn:{eco:['اقتصادية','Economy'],sedan:['سيدان','Sedan'],suv:['دفع رباعي','SUV'],lux:['فاخرة','Premium']}};
 var st={city:'riyadh',from:'',to:'',days:0,cat:'all'};

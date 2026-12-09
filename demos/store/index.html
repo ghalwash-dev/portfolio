@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سوقنا | متجر إلكتروني (تجريبي)</title>
-<meta name="description" content="Souqna store demo: catalog, filters, promo codes, free-shipping rule and checkout. | متجر سوقنا تجريبي: كتالوج وفلاتر وأكواد خصم وشحن مجاني وإتمام طلب."><meta property="og:title" content="Souqna store demo"><meta property="og:description" content="Souqna store demo: catalog, filters, promo codes, free-shipping rule and checkout."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/store/"><link rel="stylesheet" href="../shared/base.css">
+<title>سوقنا | متجر إلكتروني</title>
+<meta name="description" content="Souqna store: catalog, filters, promo codes, free-shipping rule and checkout. | متجر سوقنا: كتالوج وفلاتر وأكواد خصم وشحن مجاني وإتمام طلب."><meta property="og:title" content="Souqna store"><meta property="og:description" content="Souqna store: catalog, filters, promo codes, free-shipping rule and checkout."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/store/"><link rel="stylesheet" href="../shared/base.css">
 <style>
 @font-face{font-family:'Cairo';font-weight:400;src:url(fonts/cairo-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Cairo';font-weight:400;src:url(fonts/cairo-lat-400.woff2) format('woff2')}
@@ -82,7 +82,7 @@ input,select,textarea{border-radius:10px}
  <button class="chip cartbtn" id="opencart"><span data-t="cart">السلة</span><span class="n hide" id="cartn"></span></button>
 </div></header>
 <main class="wrap">
- <section class="hero"><div style="flex:1;min-width:220px"><h1 data-t="heroh">تخفيضات نهاية الأسبوع</h1><p data-t="herop">شحن مجاني للطلبات فوق 200 ر.س · أسعار العينات توضيحية</p></div><button class="btn" style="background:#fff;color:var(--acc)" data-t="shopnow" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">تسوق الآن</button></section>
+ <section class="hero"><div style="flex:1;min-width:220px"><h1 data-t="heroh">تخفيضات نهاية الأسبوع</h1><p data-t="herop">شحن مجاني للطلبات فوق 200 ر.س</p></div><button class="btn" style="background:#fff;color:var(--acc)" data-t="shopnow" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">تسوق الآن</button></section>
  <div class="layout">
   <aside class="f">
    <div class="card"><h3 data-t="fcat">الفئة</h3><div id="fcats"></div></div>
@@ -115,9 +115,9 @@ var P=[
  {id:'ph',img:'24263954.jpg',price:1399,cat:'tech',ar:'هاتف ذكي',en:'Smartphone'},
  {id:'gc',img:'14541069.jpg',price:210,cat:'tech',ar:'يد تحكم ألعاب',en:'Game Controller'}];
 var CATS=[['all','الكل','All'],['tech','إلكترونيات','Electronics'],['fashion','أزياء','Fashion'],['beauty','عناية','Beauty'],['home','المنزل','Home']];
-var D={paym:{ar:'طريقة الدفع (عرض تجريبي، لا يتم أي دفع)',en:'Payment method (demo, nothing is charged)'},pcod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},title:{ar:'سوقنا | متجر إلكتروني (تجريبي)',en:'Souqna | Online Store (Demo)'},b1:{ar:'سوق',en:'Souq'},b2:{ar:'نا',en:'na'},
+var D={paym:{ar:'طريقة الدفع (عرض تجريبي، لا يتم أي دفع)',en:'Payment method (demo, nothing is charged)'},pcod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},title:{ar:'سوقنا | متجر إلكتروني',en:'Souqna | Online Store'},b1:{ar:'سوق',en:'Souq'},b2:{ar:'نا',en:'na'},
 searchph:{ar:'ابحث عن منتج…',en:'Search products…'},cart:{ar:'السلة',en:'Cart'},close:{ar:'إغلاق',en:'Close'},
-heroh:{ar:'تخفيضات نهاية الأسبوع',en:'Weekend Sale'},herop:{ar:'شحن مجاني للطلبات فوق 200 ر.س · أسعار العينات توضيحية',en:'Free shipping over SAR 200 · sample prices, illustrative'},
+heroh:{ar:'تخفيضات نهاية الأسبوع',en:'Weekend Sale'},herop:{ar:'شحن مجاني للطلبات فوق 200 ر.س',en:'Free shipping over SAR 200'},
 shopnow:{ar:'تسوق الآن',en:'Shop now'},fcat:{ar:'الفئة',en:'Category'},fprice:{ar:'أعلى سعر',en:'Max price'},sort:{ar:'الترتيب',en:'Sort'},
 s1:{ar:'الأكثر رواجاً',en:'Most popular'},s2:{ar:'السعر: من الأقل',en:'Price: low to high'},s3:{ar:'السعر: من الأعلى',en:'Price: high to low'},
 found:{ar:'منتج',en:'products'},add:{ar:'أضف',en:'Add'},added:{ar:'أُضيف إلى السلة',en:'Added'},

@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وظفني | وظائف السعودية (تجريبي)</title>
-<meta name="description" content="Wathefni job board demo: search, remote filter, saved jobs and a validated apply form. | وظفني تجريبي: بحث وفلتر عن بعد ووظائف محفوظة ونموذج تقديم."><meta property="og:title" content="Wathefni job board demo"><meta property="og:description" content="Wathefni job board demo: search, remote filter, saved jobs and a validated apply form."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/jobs/"><link rel="stylesheet" href="../shared/base.css">
+<title>وظفني | وظائف السعودية</title>
+<meta name="description" content="Wathefni job board: search, remote filter, saved jobs and a validated apply form. | وظفني: بحث وفلتر عن بعد ووظائف محفوظة ونموذج تقديم."><meta property="og:title" content="Wathefni job board"><meta property="og:description" content="Wathefni job board: search, remote filter, saved jobs and a validated apply form."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/jobs/"><link rel="stylesheet" href="../shared/base.css">
 <style>
 @font-face{font-family:'Readex Pro';font-weight:400;src:url(fonts/readex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Readex Pro';font-weight:400;src:url(fonts/readex-lat-400.woff2) format('woff2')}
@@ -54,7 +54,7 @@ input,select,textarea{background:var(--card)}
 <body data-tip-ar="ابحث عن وظيفة، فعّل فلتر العمل عن بعد، احفظها وقدّم عليها." data-tip-en="Search, turn on the remote filter, save a job and apply.">
 <div class="demo-banner" id="banner"></div>
 <main class="wrap">
- <section class="hero"><h1 data-t="heroh">وظيفتك التالية في التقنية تبدأ هنا</h1><p data-t="herop">وظائف عينات توضيحية من شركات افتراضية</p>
+ <section class="hero"><h1 data-t="heroh">وظيفتك التالية في التقنية تبدأ هنا</h1><p data-t="herop">وظائف تقنية وتصميم ومبيعات</p>
  <div class="bigsearch"><input id="q" data-t-ph="searchph"><button class="btn" id="go" data-t="search">بحث</button></div></section>
  <div class="filters" id="filters"></div>
  <section id="list" aria-live="polite"></section>
@@ -78,13 +78,13 @@ var J=[
  {id:8,co:1,ar:'مهندس ذكاء اصطناعي',en:'AI Engineer',city:'jeddah',t:'contract',rem:true,sal:'20000-26000',dar:['بناء نماذج لغوية عربية','تكامل النماذج مع المنتجات','تقييم جودة المخرجات'],den:['Build Arabic language models','Integrate models into products','Evaluate output quality']}];
 var CITIES=[['all','كل المدن','All cities'],['riyadh','الرياض','Riyadh'],['jeddah','جدة','Jeddah'],['khobar','الخبر','Khobar'],['dammam','الدمام','Dammam']];
 var TT=[['all','كل الأنواع','All types'],['full','دوام كامل','Full-time'],['part','دوام جزئي','Part-time'],['contract','عقد','Contract']];
-var D={title:{ar:'وظفني | وظائف السعودية (تجريبي)',en:'Wathefni | Saudi Jobs (Demo)'},
-heroh:{ar:'وظيفتك التالية في التقنية تبدأ هنا',en:'Your next tech job starts here'},herop:{ar:'وظائف عينات توضيحية من شركات افتراضية',en:'Sample listings from fictional companies'},
+var D={title:{ar:'وظفني | وظائف السعودية',en:'Wathefni | Saudi Jobs'},
+heroh:{ar:'وظيفتك التالية في التقنية تبدأ هنا',en:'Your next tech job starts here'},herop:{ar:'وظائف تقنية وتصميم ومبيعات',en:'Tech, design and sales roles'},
 searchph:{ar:'مسمى وظيفي أو شركة…',en:'Job title or company…'},search:{ar:'بحث',en:'Search'},close:{ar:'إغلاق',en:'Close'},
 remote:{ar:'عن بُعد',en:'Remote'},apply:{ar:'قدّم الآن',en:'Apply now'},save:{ar:'حفظ',en:'Save'},
 about:{ar:'المهام',en:'Responsibilities'},name:{ar:'الاسم الكامل',en:'Full name'},email:{ar:'البريد الإلكتروني',en:'Email'},
 cv:{ar:'رابط السيرة الذاتية (اختياري)',en:'CV link (optional)'},send:{ar:'إرسال الطلب',en:'Submit application'},
-req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},sent:{ar:'تم إرسال طلبك (تجريبي)',en:'Application sent (demo)'},
+req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},sent:{ar:'تم إرسال طلبك',en:'Application sent'},
 none:{ar:'لا توجد وظائف مطابقة',en:'No matching jobs'},found:{ar:'وظيفة',en:'jobs'},saved:{ar:'المحفوظة',en:'Saved'}};
 var st={q:'',city:'all',t:'all',saved:App.get('saved',{}),showSaved:false};
 function nm(j){return App.lang==='ar'?j.ar:j.en}function coN(j){return App.lang==='ar'?COS[j.co].n:COS[j.co].e}

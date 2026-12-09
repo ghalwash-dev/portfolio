@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عقارنا | عقارات السعودية (تجريبي)</title>
-<meta name="description" content="Aqarna listings demo: city and price filters, favourites and viewing requests. | عقارنا تجريبي: فلاتر المدينة والسعر والمفضلة وطلب معاينة."><meta property="og:title" content="Aqarna listings demo"><meta property="og:description" content="Aqarna listings demo: city and price filters, favourites and viewing requests."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/realestate/"><link rel="stylesheet" href="../shared/base.css">
+<title>عقارنا | عقارات السعودية</title>
+<meta name="description" content="Aqarna listings: city and price filters, favourites and viewing requests. | عقارنا: فلاتر المدينة والسعر والمفضلة وطلب معاينة."><meta property="og:title" content="Aqarna listings"><meta property="og:description" content="Aqarna listings: city and price filters, favourites and viewing requests."><meta property="og:type" content="website"><link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/demos/realestate/"><link rel="stylesheet" href="../shared/base.css">
 <style>
 @font-face{font-family:'El Messiri';font-weight:600;src:url(fonts/elmessiri-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'El Messiri';font-weight:600;src:url(fonts/elmessiri-lat-600.woff2) format('woff2')}
@@ -64,7 +64,7 @@ input,select,textarea{background:var(--card)}
 <body data-tip-ar="صفّ العقارات حسب المدينة والسعر، ثم احفظ عقارا واطلب معاينة." data-tip-en="Filter by city and price, save a listing and request a viewing.">
 <div class="demo-banner" id="banner"></div>
 <main class="wrap">
- <section class="hero"><div class="in"><h1 data-t="heroh">ابحث عن بيتك في السعودية</h1><p data-t="herop">فلل وشقق ومكاتب · عينات توضيحية للعرض</p></div></section>
+ <section class="hero"><div class="in"><h1 data-t="heroh">ابحث عن بيتك في السعودية</h1><p data-t="herop">فلل وشقق ومكاتب</p></div></section>
  <div class="searchrow card" style="padding:12px">
   <select id="fcity" data-t-aria="city"></select>
   <select id="ftype" data-t-aria="type"></select>
@@ -93,11 +93,11 @@ var L=[
 var CITIES=[['all','كل المدن','All cities'],['riyadh','الرياض','Riyadh'],['jeddah','جدة','Jeddah'],['khobar','الخبر','Khobar'],['dammam','الدمام','Dammam']];
 var TYPES=[['all','كل الأنواع','All types'],['villa','فيلا','Villa'],['apt','شقة','Apartment'],['office','مكتب','Office']];
 var SORTS=[['new','الأحدث','Newest'],['lo','السعر: من الأقل','Price: low to high'],['hi','السعر: من الأعلى','Price: high to low'],['area','المساحة','Area']];
-var D={title:{ar:'عقارنا | عقارات السعودية (تجريبي)',en:'Aqarna | Saudi Real Estate (Demo)'},
-heroh:{ar:'ابحث عن بيتك في السعودية',en:'Find your home in Saudi Arabia'},herop:{ar:'فلل وشقق ومكاتب · عينات توضيحية للعرض',en:'Villas, apartments and offices · illustrative samples'},
+var D={title:{ar:'عقارنا | عقارات السعودية',en:'Aqarna | Saudi Real Estate'},
+heroh:{ar:'ابحث عن بيتك في السعودية',en:'Find your home in Saudi Arabia'},herop:{ar:'فلل وشقق ومكاتب',en:'Villas, apartments and offices'},
 city:{ar:'المدينة',en:'City'},type:{ar:'النوع',en:'Type'},sort:{ar:'الترتيب',en:'Sort'},max:{ar:'أعلى سعر',en:'Max price'},
 favonly:{ar:'المفضلة ♥',en:'Favourites ♥'},close:{ar:'إغلاق',en:'Close'},beds:{ar:'غرف',en:'beds'},baths:{ar:'حمامات',en:'baths'},m:{ar:'م²',en:'m²'},
-contact:{ar:'تواصل لطلب معاينة',en:'Request a viewing'},sent:{ar:'تم إرسال الطلب (تجريبي)',en:'Request sent (demo)'},name:{ar:'الاسم',en:'Name'},email:{ar:'البريد الإلكتروني',en:'Email'},
+contact:{ar:'تواصل لطلب معاينة',en:'Request a viewing'},sent:{ar:'تم إرسال الطلب',en:'Request sent'},name:{ar:'الاسم',en:'Name'},email:{ar:'البريد الإلكتروني',en:'Email'},
 req:{ar:'هذا الحقل مطلوب',en:'This field is required'},none:{ar:'لا توجد نتائج مطابقة',en:'No matching results'}};
 var st={city:'all',type:'all',sort:'new',max:5000000,favonly:false,favs:App.get('favs',{})};
 function nm(l){return App.lang==='ar'?l.ar:l.en}function ds(l){return App.lang==='ar'?l.dar:l.den}
