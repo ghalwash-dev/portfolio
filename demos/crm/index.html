@@ -67,6 +67,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line)}
 </head>
 <body data-tip-ar="انقل عميلا بين المراحل، وسجّل مكالمة، وقرّر أي نسخة تحتفظ بها عند تعارض تعديلين." data-tip-en="Move a lead between stages, log a call, and pick which version to keep when two edits collide.">
 <div class="demo-banner" id="banner"></div>
+<div id="smp" style="background:#fff;color:#4f5d73;text-align:center;font-size:12.5px;padding:6px 14px;border-bottom:1px solid rgba(0,0,0,.06)"></div>
 <div class="shell">
  <aside class="side"><div class="logo"><span data-t="b1">زخم</span> <b>CRM</b></div><div class="pv" id="pv"></div><div><h4 data-t="fl"></h4><div class="fl" id="fl"></div></div></aside>
  <main class="main">
@@ -189,7 +190,8 @@ document.getElementById('ntb').onclick=function(){var t=document.getElementById(
  push(leads[sel],'note',t,t);document.getElementById('nt').value='';save();all();App.toast(App.t('addnote'))};
 document.getElementById('rst').onclick=function(){try{localStorage.removeItem('crm:leads')}catch(e){}location.reload()};
 addEventListener('resize',function(){chart()});
-App.init({dict:D,ns:'crm',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];all()}});
+App.init({dict:D,ns:'crm',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];
+ var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في متصفحك وحده.':'Sample data only; your changes are saved in your browser alone.');all()}});
 </script>
 </body>
 </html>
