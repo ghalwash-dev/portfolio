@@ -54,7 +54,7 @@ li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
 </head>
 <body>
 <div class="demo-banner" id="banner"></div>
-<section class="band"><div class="in"><div class="brand">وصّل<b>.</b></div>
+<section class="band"><div class="in"><div class="brand"><span data-t="brand"></span><b>.</b></div>
  <p class="sub" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
  <div class="big"><input id="tn" data-t-ph="ph" maxlength="12" autocomplete="off"><button class="btn" id="go" data-t="go">تتبع</button></div>
  <div class="chips" id="samples"></div>
@@ -76,7 +76,7 @@ var SH={
  'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2},
  'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3},
  'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1}};
-var D={title:{ar:'وصّل | تتبع الشحنات (تجريبي)',en:'Wassel | Parcel Tracking (Demo)'},
+var D={brand:{ar:'وصّل',en:'Wassel'},title:{ar:'وصّل | تتبع الشحنات (تجريبي)',en:'Wassel | Parcel Tracking (Demo)'},
 sub:{ar:'تتبع شحنتك لحظة بلحظة',en:'Track your shipment live'},ph:{ar:'SA-1001',en:'SA-1001'},go:{ar:'تتبع',en:'Track'},
 now:{ar:'الحالة الآن',en:'Status now'},sample:{ar:'بيانات الشحنات تجريبية.',en:'Shipment data is sample only.'},try:{ar:'جرّب:',en:'Try:'},notfound:{ar:'رقم غير موجود. جرّب الأرقام التجريبية أعلاه.',en:'Number not found. Try the sample numbers above.'},
 cod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},to:{ar:'إلى',en:'To'},from:{ar:'من',en:'From'},
