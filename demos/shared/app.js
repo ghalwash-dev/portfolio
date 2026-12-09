@@ -34,7 +34,7 @@ window.App = (function () {
   A.put = function (k, v) { localStorage.setItem(A.ns + ':' + k, JSON.stringify(v)); };
   A.toast = function (m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(A._tt); A._tt = setTimeout(function () { t.classList.remove('on'); }, 2200); };
   A.esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  A.banner = { ar: 'نسخة تجريبية للعرض فقط. المحتوى عينات توضيحية والأسعار والبيانات غير حقيقية.', en: 'Demo for portfolio only. Content is sample content; prices and data are illustrative, not real.' };
+  A.banner = { ar: '', en: '' };
   return A;
 })();
 

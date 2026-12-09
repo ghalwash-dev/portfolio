@@ -32,3 +32,4 @@ label{font-size:13px;color:var(--mut);display:block;margin:12px 0 4px}
 
 .demo-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:7px 14px;background:#f4f4f1;border-bottom:1px solid #0000001a;font-size:13px;color:#333;position:relative;z-index:59}.demo-nav a{color:#111;font-weight:700;text-decoration:underline}.demo-nav .tip{flex:1;min-width:200px}
 [role=button]:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+#banner.demo-banner{display:none!important}
