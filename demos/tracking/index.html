@@ -50,22 +50,37 @@ li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
 .foot{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 40px}
 @media(max-width:560px){.route{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "t t"}.route .track{grid-area:t;order:3;margin:6px 8px}.big input{font-size:18px;min-width:0}.big .btn{padding:0 16px}.brand{font-size:32px}}
 @media(prefers-reduced-motion:reduce){li.now .dot{animation:none}}
+
+.eta{padding:0 22px 10px;font-size:14px;color:var(--mut)}
+.eta b{color:var(--txt)}
+.exc{margin:0 22px 14px;border:1px solid #141414;border-radius:10px;padding:14px 16px;background:#fff6d6}
+.exc b{display:block;font-size:15px;margin-bottom:4px}
+.exc p{margin:0 0 10px;font-size:14px;color:#3a3a3a}
+.btn2{background:transparent;border:2px solid #141414;color:#141414;border-radius:8px;font:700 14px inherit;padding:8px 14px;cursor:pointer}
+.btn2:hover{background:#141414;color:var(--y)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 22px}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+@media print{.band,.demo-banner,.chips,.acts,#recent,.foot,header,footer{display:none!important}.card{border:1px solid #000!important;box-shadow:none!important}.wrap{max-width:none}}
 </style>
 </head>
-<body data-tip-ar="جرّب رقم الشحنة SA-1001 أو SA-1002 أو SA-1003 وشاهد الخط الزمني." data-tip-en="Try tracking number SA-1001, SA-1002 or SA-1003 and read the timeline.">
+<body data-tip-ar="جرّب رقم الشحنة SA-1001 أو SA-1002 أو SA-1004 أو SA-1005 وشاهد الخط الزمني." data-tip-en="Try tracking number SA-1001, SA-1002, SA-1004 or SA-1005 and read the timeline.">
 <div class="demo-banner" id="banner"></div>
 <section class="band"><div class="in"><div class="brand"><span data-t="brand"></span><b>.</b></div>
  <p class="sub" data-t="sub">تتبع شحنتك لحظة بلحظة</p>
  <div class="big"><input id="tn" data-t-ph="ph" maxlength="12" autocomplete="off"><button class="btn" id="go" data-t="go">تتبع</button></div>
  <div class="chips" id="samples"></div>
+ <div class="chips" id="recent"></div>
  <div class="err" id="err"></div></div></section>
 <main class="wrap">
  <section class="result hide" id="res">
   <div class="card">
    <div class="phead"><div><b id="rtn"></b><div class="mut" id="rto" style="font-size:13px"></div></div><div class="barcode" aria-hidden="true"></div><span class="badge2 hide" id="cod"></span></div>
    <div class="route"><div class="city" id="rf"></div><div class="track"><i id="pb"></i><span class="truck" id="truck"><svg width="26" height="16" viewBox="0 0 26 16"><rect x="1" y="2" width="14" height="10" fill="#141414"/><path d="M15 5h5l4 4v3H15z" fill="#141414"/><circle cx="6" cy="13" r="2.4" fill="#ffc400" stroke="#141414" stroke-width="1.6"/><circle cx="19" cy="13" r="2.4" fill="#ffc400" stroke="#141414" stroke-width="1.6"/></svg></span></div><div class="city" id="rt" style="text-align:end"></div></div>
-   <div class="status" id="stt"></div>
+   <div class="status" id="stt" aria-live="polite"></div>
+   <div class="eta" id="eta"></div>
+   <div class="exc hide" id="exc"></div>
    <ul class="steps" id="steps"></ul>
+   <div class="acts"><button class="btn2" id="copy" type="button"></button><button class="btn2" id="print" type="button"></button></div>
   </div>
  </section>
  <p class="foot" data-t="sample"></p>
@@ -73,28 +88,90 @@ li.now .st{font-weight:800}li.mut .st{color:var(--mut)}
 <script src="../shared/app.js"></script>
 <script>
 var SH={
- 'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2},
- 'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3},
- 'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1}};
+ 'SA-1001':{to:['الرياض','Riyadh'],from:['جدة','Jeddah'],cod:690,stage:2,eta:['الخميس 11 ديسمبر، بين 9 صباحا و6 مساء','Thursday 11 December, 9am to 6pm']},
+ 'SA-1002':{to:['الدمام','Dammam'],from:['الرياض','Riyadh'],cod:0,stage:3,eta:['اليوم، بين 12 و6 مساء','Today, 12pm to 6pm']},
+ 'SA-1003':{to:['أبها','Abha'],from:['جدة','Jeddah'],cod:240,stage:1,eta:['السبت 13 ديسمبر، بين 9 صباحا و6 مساء','Saturday 13 December, 9am to 6pm']},
+ 'SA-1004':{to:['بريدة','Buraidah'],from:['الرياض','Riyadh'],cod:0,stage:3,eta:['غدا، بين 9 صباحا و12 ظهرا','Tomorrow, 9am to 12pm'],
+   fail:['لم يكن المستلم متاحا عند الوصول.','The receiver was not available when the courier arrived.']},
+ 'SA-1005':{to:['مكة','Makkah'],from:['جدة','Jeddah'],cod:0,stage:4,eta:['تم التسليم الأحد 10:40','Delivered Sunday 10:40'],
+   receiver:['خالد ع.','Khalid A.']}};
 var D={brand:{ar:'وصّل',en:'Wassel'},title:{ar:'وصّل | تتبع الشحنات',en:'Wassel | Parcel Tracking'},
 sub:{ar:'تتبع شحنتك لحظة بلحظة',en:'Track your shipment live'},ph:{ar:'SA-1001',en:'SA-1001'},go:{ar:'تتبع',en:'Track'},
-now:{ar:'الحالة الآن',en:'Status now'},sample:{ar:'',en:''},try:{ar:'جرّب:',en:'Try:'},notfound:{ar:'رقم غير موجود. جرّب أحد الأرقام أعلاه.',en:'Number not found. Try one of the numbers above.'},
+now:{ar:'الحالة الآن',en:'Status now'},sample:{ar:'',en:''},try:{ar:'جرّب:',en:'Try:'},
+notfound:{ar:'رقم غير موجود. جرّب أحد الأرقام أعلاه.',en:'Number not found. Try one of the numbers above.'},
 cod:{ar:'الدفع عند الاستلام',en:'Cash on delivery'},to:{ar:'إلى',en:'To'},from:{ar:'من',en:'From'},
+etaLabel:{ar:'التسليم المتوقع:',en:'Estimated delivery:'},
+copy:{ar:'انسخ رابط الشحنة',en:'Copy shipment link'},copied:{ar:'تم نسخ الرابط',en:'Link copied'},
+print:{ar:'طباعة',en:'Print'},recent:{ar:'آخر ما بحثت عنه:',en:'Recent lookups:'},
+resched:{ar:'إعادة جدولة المحاولة',en:'Reschedule the attempt'},
+reschedNote:{ar:'لا ترسل هذه الصفحة أي طلب؛ إعادة الجدولة تتم في النظام الفعلي.',en:'This page does not send a request; rescheduling happens in the real system.'},
+deliveredTo:{ar:'استلمها:',en:'Received by:'},
+failTitle:{ar:'محاولة توصيل لم تنجح',en:'A delivery attempt failed'},
 steps:{ar:['تم استلام الشحنة','غادرت منشأة الفرز','في الطريق','خرجت للتوصيل','تم التوصيل'],en:['Shipment received','Left sorting facility','In transit','Out for delivery','Delivered']},
-dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40','الأحد 12:15','—'],en:['Sat 10:20','Sat 22:05','Sun 08:40','Sun 12:15','—']}};
-function show(tn){var s=SH[tn];var err=document.getElementById('err');
- if(!s){err.textContent=App.t('notfound');document.getElementById('res').classList.add('hide');return}
- err.textContent='';document.getElementById('res').classList.remove('hide');
+dates:{ar:['السبت 10:20','السبت 22:05','الأحد 08:40','الأحد 12:15','الأحد 10:40'],en:['Sat 10:20','Sat 22:05','Sun 08:40','Sun 12:15','Sun 10:40']}};
+
+function cur(){return document.getElementById('tn').value.trim().toUpperCase()}
+function show(tn,push){
+ var s=SH[tn],err=document.getElementById('err'),res=document.getElementById('res');
+ if(!s){err.textContent=App.t('notfound');res.classList.add('hide');return}
+ err.textContent='';res.classList.remove('hide');
  document.getElementById('rtn').textContent=tn;
  document.getElementById('rto').textContent='';
- var cod=document.getElementById('cod');cod.classList.toggle('hide',!s.cod);cod.textContent=App.t('cod')+' · '+App.money(s.cod);
- var pc=s.stage/4*100;document.getElementById('pb').style.width=pc+'%';document.getElementById('truck').style.insetInlineStart=pc+'%';document.getElementById('rf').innerHTML='<b>'+s.from[App.lang==='ar'?0:1]+'</b><span>'+App.t('from')+'</span>';document.getElementById('rt').innerHTML='<b>'+s.to[App.lang==='ar'?0:1]+'</b><span>'+App.t('to')+'</span>';document.getElementById('stt').innerHTML='<span>'+App.t('now')+'</span><b>'+D.steps[App.lang][s.stage]+'</b>';
- document.getElementById('steps').innerHTML=D.steps[App.lang].map(function(n,i){var c=i<s.stage?'done':i===s.stage?'now':'mut';return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?D.dates[App.lang][i]:'')+'</span></li>'}).join('')}
-document.getElementById('go').onclick=function(){show(document.getElementById('tn').value.trim().toUpperCase())};
+ var cod=document.getElementById('cod');cod.classList.toggle('hide',!s.cod);
+ cod.textContent=App.t('cod')+' · '+App.money(s.cod);
+ var pc=s.stage/4*100;document.getElementById('pb').style.width=pc+'%';
+ document.getElementById('truck').style.insetInlineStart=pc+'%';
+ document.getElementById('rf').innerHTML='<b>'+s.from[App.lang==='ar'?0:1]+'</b><span>'+App.t('from')+'</span>';
+ document.getElementById('rt').innerHTML='<b>'+s.to[App.lang==='ar'?0:1]+'</b><span>'+App.t('to')+'</span>';
+ document.getElementById('stt').innerHTML='<span>'+App.t('now')+'</span><b>'+D.steps[App.lang][s.stage]+'</b>';
+ var eta=document.getElementById('eta');
+ var line=App.t('etaLabel')+' <b>'+s.eta[App.lang==='ar'?0:1]+'</b>';
+ if(s.receiver)line+=' &nbsp;·&nbsp; '+App.t('deliveredTo')+' <b>'+s.receiver[App.lang==='ar'?0:1]+'</b>';
+ eta.innerHTML=line;
+ var exc=document.getElementById('exc');
+ if(s.fail){exc.classList.remove('hide');
+  exc.innerHTML='<b>'+App.t('failTitle')+'</b><p>'+s.fail[App.lang==='ar'?0:1]+'</p><button class="btn2" id="rs" type="button">'+App.t('resched')+'</button><p class="note" id="rsn" hidden>'+App.t('reschedNote')+'</p>';
+  document.getElementById('rs').onclick=function(){document.getElementById('rsn').hidden=false;this.disabled=true;this.style.opacity=.5};
+ }else{exc.classList.add('hide');exc.innerHTML=''}
+ document.getElementById('steps').innerHTML=D.steps[App.lang].map(function(n,i){
+  var c=i<s.stage?'done':i===s.stage?'now':'mut';
+  return '<li class="'+c+'"><span class="dot"></span><span class="st">'+n+'</span><span class="dt">'+(i<=s.stage?D.dates[App.lang][i]:'')+'</span></li>'}).join('');
+ document.getElementById('copy').textContent=App.t('copy');
+ document.getElementById('print').textContent=App.t('print');
+ if(push!==false){try{history.replaceState(null,'','?tn='+encodeURIComponent(tn))}catch(e){}}
+ saveRecent(tn);
+}
+function saveRecent(tn){
+ var k='trk_recent',a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+ a=[tn].concat(a.filter(function(x){return x!==tn})).slice(0,4);
+ try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}
+ renderRecent();
+}
+function renderRecent(){
+ var box=document.getElementById('recent'),a=[];try{a=JSON.parse(localStorage.getItem('trk_recent')||'[]')}catch(e){}
+ if(!a.length){box.innerHTML='';return}
+ box.innerHTML='<span class="mut" style="font-size:13px">'+App.t('recent')+'</span>';
+ a.forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;
+  b.onclick=function(){document.getElementById('tn').value=k;show(k)};box.appendChild(b)});
+}
+document.getElementById('go').onclick=function(){show(cur())};
 document.getElementById('tn').onkeydown=function(e){if(e.key==='Enter')document.getElementById('go').click()};
-function samples(){var c=document.getElementById('samples');c.innerHTML='<span class="mut" style="font-size:13px">'+App.t('try')+'</span>';
- Object.keys(SH).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=function(){document.getElementById('tn').value=k;show(k)};c.appendChild(b)})}
-App.init({dict:D,ns:'trk',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];samples();var v=document.getElementById('tn').value.trim().toUpperCase();if(SH[v])show(v)}});
+document.getElementById('copy').onclick=function(){
+ var url=location.origin+location.pathname+'?tn='+encodeURIComponent(cur());
+ try{navigator.clipboard.writeText(url)}catch(e){}
+ this.textContent=App.t('copied');
+ var b=this;setTimeout(function(){b.textContent=App.t('copy')},1800)};
+document.getElementById('print').onclick=function(){window.print()};
+function samples(){var c=document.getElementById('samples');
+ c.innerHTML='<span class="mut" style="font-size:13px">'+App.t('try')+'</span>';
+ Object.keys(SH).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;
+  b.onclick=function(){document.getElementById('tn').value=k;show(k)};c.appendChild(b)})}
+App.init({dict:D,ns:'trk',onLang:function(l){
+ document.getElementById('banner').textContent=App.banner[l];
+ samples();renderRecent();
+ var v=cur();if(SH[v])show(v,false)}});
+var q='';try{q=new URLSearchParams(location.search).get('tn')||''}catch(e){}
+if(q&&SH[q.toUpperCase()]){document.getElementById('tn').value=q.toUpperCase();show(q.toUpperCase(),false)}
 </script>
 </body>
 </html>
