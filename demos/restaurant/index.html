@@ -178,7 +178,7 @@ function renderDrawer(){var box=document.getElementById('ditems');box.innerHTML=
  if(!ids.length){box.innerHTML='<p class="mut" style="padding:20px 0">'+App.t('empty')+'</p>'}
  ids.forEach(function(id){var d=MENU.find(function(x){return x.id===id}),n=state.cart[id];
   var el=document.createElement('div');el.className='ditem';
-  el.innerHTML='<img src="img/'+d.img+'" alt=""><div style="flex:1"><h4>'+App.esc(dishName(d))+'</h4><div class="mut">'+App.money(d.price)+' × '+n+'</div></div><span class="qty"><button>+</button><b>'+n+'</b><button>−</button></span>';
+  el.innerHTML='<img src="img/'+d.img+'" alt="" loading="lazy" decoding="async"><div style="flex:1"><h4>'+App.esc(dishName(d))+'</h4><div class="mut">'+App.money(d.price)+' × '+n+'</div></div><span class="qty"><button>+</button><b>'+n+'</b><button>−</button></span>';
   var bs=el.querySelectorAll('button');bs[0].onclick=function(){state.cart[id]++;save();render();renderDrawer()};bs[1].onclick=function(){state.cart[id]--;if(!state.cart[id])delete state.cart[id];save();render();renderDrawer()};
   box.appendChild(el)});
  var s=subtotal(),del=ids.length?7:0,vat=(s+del)*0.15,t=s+del+vat;
