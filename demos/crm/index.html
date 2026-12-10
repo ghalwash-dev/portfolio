@@ -129,9 +129,9 @@ var leads=App.get('leads',null)||LEADS0;var flt='all',q='',fu=false,sel=-1;
 leads.forEach(function(l){if(!l.log)l.log=[]});
 function z2(n){return n<10?'0'+n:''+n}
 function fmt(d){return z2(d.getDate())+'/'+z2(d.getMonth()+1)+' '+z2(d.getHours())+':'+z2(d.getMinutes())}
-function agoDate(a){return new Date(Date.now()-a*DAY)}
+function agoDate(a,l){var d=new Date(Date.now()-a*DAY);var h=0,n=(l&&l.e)||'';for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%1000;d.setMinutes(d.getMinutes()-(h%540+37));return d}
 function lastAgo(l){var a=999;(l.log||[]).forEach(function(x){if(x[0]<a)a=x[0]});return a}
-function lastTxt(l){return lastAgo(l)>900?'-':fmt(agoDate(lastAgo(l)))}
+function lastTxt(l){return lastAgo(l)>900?'-':fmt(agoDate(lastAgo(l),l))}
 function need(l){return (l.s==='new'||l.s==='contact')&&lastAgo(l)>=7}
 function push(l,k,ar,en){l.log=l.log||[];l.log.push([0,k,{ar:ar,en:en}])}
 function vis(){return leads.map(function(l,i){return [l,i]}).filter(function(x){var l=x[0];
