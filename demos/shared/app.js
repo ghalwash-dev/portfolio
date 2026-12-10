@@ -5,6 +5,7 @@ window.App = (function () {
     A.dict = o.dict || {}; A.onLang = o.onLang || function () {}; A.ns = o.ns || 'demo'; A.cur = o.cur || 'SAR';
     var b = document.createElement('button'); b.id = 'langsw'; b.type = 'button'; b.onclick = function () { A.set(A.lang === 'ar' ? 'en' : 'ar'); };
     var t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t);
+    if (window.MutationObserver) new MutationObserver(function () { var el = document.getElementById('toast'); if (el && el.classList.contains('on')) el.classList.toggle('top', A.sheetOpen()); }).observe(document.body, { subtree: true, attributeFilter: ['class'] });
     var nv = document.createElement('div'); nv.className = 'demo-nav'; nv.id = 'demonav';
     var bl = document.createElement('a'); bl.className = 'bk'; bl.href = '../../'; nv.appendChild(bl);
     var tp = document.createElement('span'); tp.className = 'tip'; nv.appendChild(tp);
@@ -32,7 +33,8 @@ window.App = (function () {
   A.money = function (n) { var v = (Math.round(n * 100) / 100); var s = v % 1 ? v.toFixed(2) : String(v); return A.lang === 'ar' ? s + ' ر.س' : 'SAR ' + s; };
   A.get = function (k, d) { try { var v = localStorage.getItem(A.ns + ':' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   A.put = function (k, v) { localStorage.setItem(A.ns + ':' + k, JSON.stringify(v)); };
-  A.toast = function (m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(A._tt); A._tt = setTimeout(function () { t.classList.remove('on'); }, 2200); };
+  A.sheetOpen = function () { return !!document.querySelector('.sheet.on, [aria-modal="true"].on'); };
+  A.toast = function (m) { var t = document.getElementById('toast'); if (!t) return; t.classList.toggle('top', A.sheetOpen()); t.textContent = m; t.classList.add('on'); clearTimeout(A._tt); A._tt = setTimeout(function () { t.classList.remove('on'); }, 2200); };
   A.esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   A.banner = { ar: '', en: '' };
   return A;
