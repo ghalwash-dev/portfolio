@@ -99,7 +99,7 @@ city:{ar:'المدينة',en:'City'},type:{ar:'النوع',en:'Type'},sort:{ar:'
 favonly:{ar:'المفضلة ♥',en:'Favourites ♥'},close:{ar:'إغلاق',en:'Close'},beds:{ar:'غرف',en:'beds'},baths:{ar:'حمامات',en:'baths'},m:{ar:'م²',en:'m²'},
 contact:{ar:'تواصل لطلب معاينة',en:'Request a viewing'},sent:{ar:'تم إرسال الطلب',en:'Request sent'},name:{ar:'الاسم',en:'Name'},email:{ar:'البريد الإلكتروني',en:'Email'},
 req:{ar:'هذا الحقل مطلوب',en:'This field is required'},none:{ar:'لا توجد نتائج مطابقة',en:'No matching results'}};
-var st={city:'all',type:'all',sort:'new',max:5000000,favonly:false,favs:App.get('favs',{})};
+var st={city:'all',type:'all',sort:'new',max:5000000,favonly:false,favs:{}};
 function nm(l){return App.lang==='ar'?l.ar:l.en}function ds(l){return App.lang==='ar'?l.dar:l.den}
 function fill(id,arr){var s=document.getElementById(id);s.innerHTML='';arr.forEach(function(o){var x=document.createElement('option');x.value=o[0];x.textContent=App.lang==='ar'?o[1]:o[2];s.appendChild(x)})}
 function render(){fill('fcity',CITIES);document.getElementById('fcity').value=st.city;fill('ftype',TYPES);document.getElementById('ftype').value=st.type;fill('fsort',SORTS);document.getElementById('fsort').value=st.sort;
@@ -124,7 +124,7 @@ document.getElementById('ftype').onchange=function(e){st.type=e.target.value;ren
 document.getElementById('fsort').onchange=function(e){st.sort=e.target.value;render()};
 document.getElementById('fmax').oninput=function(e){st.max=+e.target.value;render()};
 document.getElementById('ffav').onclick=function(){st.favonly=!st.favonly;render()};
-App.init({dict:D,ns:'re',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+App.init({dict:D,ns:'re',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});st.favs=App.get('favs',{});App.set(App.lang,true);
 </script>
 </body>
 </html>

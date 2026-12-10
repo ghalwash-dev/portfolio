@@ -88,7 +88,7 @@ addrow:{ar:'إضافة بند',en:'Add item'},sub:{ar:'الإجمالي قبل �
 print:{ar:'طباعة / حفظ PDF',en:'Print / Save PDF'},new:{ar:'فاتورة جديدة',en:'New invoice'},inv:{ar:'فاتورة رقم',en:'Invoice'},
 znote:{ar:'صيغة مبسطة مستوحاة من متطلبات الفوترة الإلكترونية (هيئة الزكاة والضريبة والجمارك): رقم فاتورة، تاريخ، رقم ضريبي، بنود، وضريبة 15%. ليست فاتورة ضريبية رسمية.',en:'A simplified layout inspired by ZATCA e-invoicing requirements: invoice number, date, VAT number, line items and 15% VAT. Not an official tax invoice.'},
 stampt:{ar:'مسودة',en:'DRAFT'},rowph:{ar:'وصف البند',en:'Item description'}};
-var st=App.get('inv',null)||{n:Math.floor(1000+Math.random()*9000),rows:[{d:'',q:1,p:100},{d:'',q:2,p:50}],seller:'',vatno:'',client:''};
+var st={n:Math.floor(1000+Math.random()*9000),rows:[{d:'',q:1,p:100},{d:'',q:2,p:50}],seller:'',vatno:'',client:''};
 function save(){App.put('inv',st)}
 function renderRows(){var tb=document.getElementById('rows');tb.innerHTML='';
  st.rows.forEach(function(r,i){var tr=document.createElement('tr');
@@ -110,7 +110,7 @@ document.getElementById('addrow').onclick=function(){st.rows.push({d:'',q:1,p:0}
 document.getElementById('print').onclick=function(){window.print()};
 document.getElementById('newinv').onclick=function(){st={n:Math.floor(1000+Math.random()*9000),rows:[{d:'',q:1,p:0}],seller:st.seller,vatno:st.vatno,client:''};save();fill();renderRows();totals();head()};
 function fill(){document.getElementById('seller').value=st.seller||'';document.getElementById('vatno').value=st.vatno||'';document.getElementById('client').value=st.client||'';document.getElementById('cvat').value=st.cvat||''}
-App.init({dict:D,ns:'inv',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];fill();renderRows();totals();head()}});
+App.init({dict:D,ns:'inv',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];fill();renderRows();totals();head()}});var _iv=App.get('inv',null);if(_iv)st=_iv;App.set(App.lang,true);
 </script>
 </body>
 </html>

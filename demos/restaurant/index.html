@@ -157,7 +157,7 @@ viewcart:{ar:'عرض السلة',en:'View cart'},tracktitle:{ar:'تتبع الط
 orderno:{ar:'رقم الطلب',en:'Order'},placed:{ar:'تم استلام طلبك',en:'Order received'},eta:{ar:'الوصول المتوقع خلال',en:'Estimated arrival in'},min:{ar:'دقيقة',en:'min'},
 neworder:{ar:'طلب جديد',en:'New order'},items:{ar:'طبق',en:'items'},steps:{ar:['تم الاستلام','قيد التحضير','في الفرن','خرج للتوصيل','وصل'],en:['Received','Preparing','Cooking','Out for delivery','Delivered']},
 note:{ar:'لا يتم خصم أي مبلغ.',en:'No payment is taken.'}};
-var state={cart:App.get('cart',{}),cat:'all',q:'',order:App.get('order',null),pay:'cod'};
+var state={cart:{},cat:'all',q:'',order:null,pay:'cod'};
 function dishName(d){return App.lang==='ar'?d.ar:d.en}function dishDesc(d){return App.lang==='ar'?d.dar:d.den}
 function cartCount(){var n=0;for(var k in state.cart)n+=state.cart[k];return n}
 function subtotal(){var s=0;for(var k in state.cart){var d=MENU.find(function(x){return x.id===k});s+=d.price*state.cart[k]}return s}
@@ -211,7 +211,7 @@ setInterval(function(){if(document.getElementById('track').classList.contains('o
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08}):null;
 if(io)new MutationObserver(function(){document.querySelectorAll('#grid .dish:not(.in)').forEach(function(el){io.observe(el)})}).observe(document.getElementById('grid'),{childList:true});
 else document.querySelectorAll('#grid .dish').forEach(function(el){el.classList.add('in')});
-App.init({dict:D,ns:'rest',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render();if(document.getElementById('drawer').classList.contains('on'))renderDrawer();if(document.getElementById('track').classList.contains('on'))renderTrack()}});
+App.init({dict:D,ns:'rest',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render();if(document.getElementById('drawer').classList.contains('on'))renderDrawer();if(document.getElementById('track').classList.contains('on'))renderTrack()}});state.cart=App.get('cart',{});state.order=App.get('order',null);App.set(App.lang,true);
 </script>
 </body>
 </html>

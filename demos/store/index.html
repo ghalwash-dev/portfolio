@@ -126,7 +126,7 @@ vat:{ar:'الضريبة 15%',en:'VAT 15%'},tot:{ar:'الإجمالي',en:'Total'
 disc:{ar:'الخصم',en:'Discount'},promook:{ar:'تم تطبيق الخصم 10%',en:'10% discount applied'},promobad:{ar:'الكود غير صحيح',en:'Invalid code'},
 co:{ar:'إتمام الشراء',en:'Checkout'},donet:{ar:'تم استلام طلبك',en:'Order placed'},cont:{ar:'متابعة التسوق',en:'Continue shopping'},
 ord:{ar:'رقم الطلب',en:'Order number'},note:{ar:'لا يتم خصم أي مبلغ.',en:'No payment is taken.'}};
-var st={cart:App.get('cart',{}),cat:'all',q:'',max:1500,sort:'pop',disc:0};
+var st={cart:{},cat:'all',q:'',max:1500,sort:'pop',disc:0};
 function nm(p){return App.lang==='ar'?p.ar:p.en}
 function cnt(){var n=0;for(var k in st.cart)n+=st.cart[k];return n}
 function sub(){var s=0;for(var k in st.cart){var p=P.find(function(x){return x.id===k});s+=p.price*st.cart[k]}return s}
@@ -161,7 +161,7 @@ document.getElementById('scrim').onclick=function(){document.getElementById('dra
 document.getElementById('q').oninput=function(e){st.q=e.target.value;render()};
 document.getElementById('maxp').oninput=function(e){st.max=+e.target.value;render()};
 document.getElementById('sort').onchange=function(e){st.sort=e.target.value;render()};
-App.init({dict:D,ns:'store',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render();if(document.getElementById('drawer').classList.contains('on'))drawer()}});
+App.init({dict:D,ns:'store',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render();if(document.getElementById('drawer').classList.contains('on'))drawer()}});st.cart=App.get('cart',{});App.set(App.lang,true);
 </script>
 </body>
 </html>

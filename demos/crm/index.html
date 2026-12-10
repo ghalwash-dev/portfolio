@@ -125,7 +125,7 @@ used:{ar:'اعتمدت القيمة الأحدث، وسُجّل ذلك في سج
 rst:{ar:'إعادة تعيين البيانات',en:'Reset the data'},
 moved:{ar:'نُقل من',en:'Moved from'},to:{ar:'إلى',en:'to'}};
 var COL={new:'#0ea5e9',contact:'#eab308',won:'#16a34a',lost:'#dc2626'};
-var leads=App.get('leads',null)||LEADS0;var flt='all',q='',fu=false,sel=-1;
+var leads=LEADS0;var flt='all',q='',fu=false,sel=-1;
 leads.forEach(function(l){if(!l.log)l.log=[]});
 function z2(n){return n<10?'0'+n:''+n}
 function fmt(d){return z2(d.getDate())+'/'+z2(d.getMonth()+1)+' '+z2(d.getHours())+':'+z2(d.getMinutes())}
@@ -195,7 +195,7 @@ addEventListener('resize',function(){chart()});
 App.init({dict:D,ns:'crm',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];
  var _e=document.getElementById('evl');if(_e)_e.innerHTML=(l==='ar'?'ما هو مختبر وما هو غير مختبر: <a href="../../evidence/" style="color:inherit;text-decoration:underline">صفحة الأدلة</a>.':'What is tested and what is not: <a href="../../evidence/" style="color:inherit;text-decoration:underline">the evidence page</a>.');
  var _b=document.getElementById('nb');if(_b)_b.textContent=(l==='ar'?'غير مبني: مزامنة بريد وتقويم، واستيراد بيانات، وقواعد أتمتة، وصلاحيات مستخدمين.':'Not built: email and calendar sync, data import, automation rules, and user permissions.');
- var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في هذا المتصفح حتى تضغط إعادة تعيين.':'Sample data only; your changes stay in this browser until you press reset.');all()}});
+ var _s=document.getElementById('smp');if(_s)_s.textContent=(l==='ar'?'بيانات نموذجية للعرض فقط، وتُحفظ تغييراتك في هذا المتصفح حتى تضغط إعادة تعيين.':'Sample data only; your changes stay in this browser until you press reset.');all()}});leads=App.get('leads',null)||LEADS0;App.set(App.lang,true);
 </script>
 </body>
 </html>

@@ -86,7 +86,7 @@ about:{ar:'المهام',en:'Responsibilities'},name:{ar:'الاسم الكام�
 cv:{ar:'رابط السيرة الذاتية (اختياري)',en:'CV link (optional)'},send:{ar:'إرسال الطلب',en:'Submit application'},
 req:{ar:'أكمل الاسم والبريد بشكل صحيح',en:'Enter a valid name and email'},sent:{ar:'تم إرسال طلبك',en:'Application sent'},
 none:{ar:'لا توجد وظائف مطابقة',en:'No matching jobs'},found:{ar:'وظيفة',en:'jobs'},saved:{ar:'المحفوظة',en:'Saved'}};
-var st={q:'',city:'all',t:'all',saved:App.get('saved',{}),showSaved:false};
+var st={q:'',city:'all',t:'all',saved:{},showSaved:false};
 function nm(j){return App.lang==='ar'?j.ar:j.en}function coN(j){return App.lang==='ar'?COS[j.co].n:COS[j.co].e}
 function render(){var f=document.getElementById('filters');f.innerHTML='';
  var chips=[['saved','♥ '+App.t('saved'),st.showSaved],['remote','⌂ '+App.t('remote'),st.rem]]; 
@@ -110,7 +110,7 @@ function closeM(){document.getElementById('modal').classList.remove('on');docume
 document.getElementById('closem').onclick=closeM;document.getElementById('scrim').onclick=closeM;
 document.getElementById('q').oninput=function(e){st.q=e.target.value;render()};
 document.getElementById('go').onclick=render;
-App.init({dict:D,ns:'jobs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+App.init({dict:D,ns:'jobs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});st.saved=App.get('saved',{});App.set(App.lang,true);
 </script>
 </body>
 </html>

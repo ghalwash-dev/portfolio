@@ -89,7 +89,7 @@ mycourses:{ar:'دوراتي',en:'My courses'},all:{ar:'كل الدورات',en:'
 hours:{ar:'ساعة',en:'hrs'},lessons:{ar:'درساً',en:'lessons'},enroll:{ar:'ابدأ الدورة',en:'Start course'},
 progress:{ar:'التقدم',en:'Progress'},done:{ar:'أكملت هذه الدورة',en:'Course complete'},nomine:{ar:'لم تبدأ أي دورة بعد. اختر من القائمة بالأسفل.',en:'No courses yet. Pick one below.'},
 cont:{ar:'متابعة',en:'Continue'},all2:{ar:'الكل',en:'All'},nextl:{ar:'الدرس التالي',en:'Next lesson'},startl:{ar:'ابدأ أول درس',en:'Start first lesson'},cont2:{ar:'أكمل من حيث توقفت',en:'Pick up where you left off'},nocont:{ar:'ابدأ دورتك الأولى. تقدمك يُحفظ في هذا المتصفح.',en:'Start your first course. Progress is saved in this browser.'},crsn:{ar:'دورات',en:'courses'},hrsn:{ar:'ساعة محتوى',en:'hours of content'},lsn:{ar:'درسا',en:'lessons'},sample:{ar:'',en:''},reset:{ar:'إعادة ضبط التقدم',en:'Reset progress'},content:{ar:'محتوى الدورة',en:'Course content'}};
-var st=App.get('c',{});var filt='all';
+var st={};var filt='all';
 function prog(c){var p=st[c.id]||{};var n=0;c.ls.forEach(function(_,i){if(p[i])n++});return n}
 function nm(c){return App.lang==='ar'?c.ar:c.en}
 function ring(pct,big){return '<div class="ring" style="--p:'+pct+(big?'':';width:64px;height:64px')+'"><b>'+pct+'%</b></div>'}
@@ -122,7 +122,7 @@ function closeM(){document.getElementById('modal').classList.remove('on');docume
 document.getElementById('closem').onclick=closeM;document.getElementById('scrim').onclick=closeM;
 document.getElementById('reset').onclick=function(){st={};App.put('c',st);render()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-App.init({dict:D,ns:'crs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});
+App.init({dict:D,ns:'crs',onLang:function(l){document.getElementById('banner').textContent=App.banner[l];render()}});st=App.get('c',{});App.set(App.lang,true);
 </script>
 </body>
 </html>
