@@ -1,220 +1,185 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="fonts/a09efa5b4c.woff2" as="font" type="font/woff2" crossorigin><title>محمد غلوش | مطوّر أنظمة حجز ولوحات تحكم</title><meta name="description" content="مطوّر ويب متكامل لأنظمة الحجز ولوحات التحكم. Node.js، عربي أولا، مختبر، وسريع على أي جوال."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23f2eee5'%3EM%3C/text%3E%3C/svg%3E"><meta property="og:title" content="محمد غلوش | مطوّر أنظمة حجز ولوحات تحكم"><meta property="og:description" content="أنظمة حجز ولوحات تحكم بـ Node.js. عربي أولا، مختبر، سريع على أي جوال."><meta property="og:type" content="website"><meta property="og:url" content="https://ghalwash-dev.github.io/portfolio/"><meta property="og:image" content="https://ghalwash-dev.github.io/portfolio/assets/salon-home.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f2eee5"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ashraf Ghalwash","alternateName":"محمد أشرف غلوش","jobTitle":"Full-Stack Web Developer","description":"Booking systems and dashboards, Arabic-first, Node.js","email":"mailto:mohamedgl764@gmail.com","url":"https://ghalwash-dev.github.io/portfolio/","sameAs":["https://github.com/ghalwash-dev"],"address":{"@type":"PostalAddress","addressCountry":"EG"},"knowsLanguage":["ar","en"]}</script><style>@font-face {
-  font-family: 'Fraunces';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url(fonts/2a09267a0e.woff2) format('woff2'), url(fonts/2a09267a0e.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/0a5effdf0a.woff2) format('woff2'), url(fonts/0a5effdf0a.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/79612d0827.woff2) format('woff2'), url(fonts/79612d0827.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(fonts/89da2d9092.woff2) format('woff2'), url(fonts/89da2d9092.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/9e97249f92.woff2) format('woff2'), url(fonts/9e97249f92.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/ff270efc98.woff2) format('woff2'), url(fonts/ff270efc98.woff) format('woff');
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/9a04d55e7b.woff2) format('woff2'), url(fonts/9a04d55e7b.woff) format('woff');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(fonts/22c100969a.woff2) format('woff2'), url(fonts/22c100969a.woff) format('woff');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(fonts/8970773d51.woff2) format('woff2'), url(fonts/8970773d51.woff) format('woff');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: normal;
-  font-display: swap;
-  src: url(fonts/93431f6eed.woff2) format('woff2'), url(fonts/93431f6eed.woff) format('woff');
-}
-@font-face {
-  font-family: 'Amiri';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/2c7c74974d.woff2) format('woff2'), url(fonts/2c7c74974d.woff) format('woff');
-}
-@font-face {
-  font-family: 'Amiri';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/a09efa5b4c.woff2) format('woff2'), url(fonts/a09efa5b4c.woff) format('woff');
-}
-@font-face {
-  font-family: 'IBM Plex Sans Arabic';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(fonts/3714946f02.woff2) format('woff2'), url(fonts/3714946f02.woff) format('woff');
-}
-@font-face {
-  font-family: 'IBM Plex Sans Arabic';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/17b1d07202.woff2) format('woff2'), url(fonts/17b1d07202.woff) format('woff');
-}
-@font-face {
-  font-family: 'IBM Plex Sans Arabic';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/7eb8f8e39e.woff2) format('woff2'), url(fonts/7eb8f8e39e.woff) format('woff');
-}
-@font-face {
-  font-family: 'IBM Plex Sans Arabic';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/5a313541c3.woff2) format('woff2'), url(fonts/5a313541c3.woff) format('woff');
-}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}picture{display:contents}
-[data-ar]{display:none}html[lang=ar] [data-en]{display:none}html[lang=ar] [data-ar]{display:revert}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد غلوش — أنظمة حجز ولوحات تحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#"><b>محمد غلوش</b><span>GHALWASH</span></a>
+    <nav>
+      <a href="#work">الأعمال</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#proof">الأدلة</a>
+      <a href="#about">نبذة</a>
+      <a href="en/index.html">EN ↗</a>
+    </nav>
+    <a class="btn" href="#contact">تواصل</a>
+  </div>
+</header>
 
-:root{--bg:#f2eee5;--ink:#14120e;--mut:#5f5a4f;--line:#d8d1c0;--acc:#b0301c;--card:#e9e3d4}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Instrument Sans",sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--ink)}
-.logo{font:600 15px "Instrument Sans";letter-spacing:.14em;text-transform:uppercase}
-.top nav{display:flex;gap:34px;font-size:14px}.top nav a{color:var(--mut)}.top nav a:hover{color:var(--ink)}
-.lang{font:inherit;font-size:13px;border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}.lang:hover{background:var(--ink);color:var(--bg)}
-.hero{padding:90px 0 70px}
-.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:34px;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:44px;height:1px;background:var(--acc)}
-h1{font:350 clamp(44px,7.6vw,112px)/.98 Fraunces,"Amiri",serif;letter-spacing:-.025em;max-width:15ch;font-variation-settings:"opsz" 144}
-h1 em{font-style:italic;color:var(--acc)}
-html[lang=ar] h1{font-family:Amiri,serif;font-weight:700;letter-spacing:0;line-height:1.25;max-width:none;font-size:clamp(40px,6.4vw,92px)}
-.lead{max-width:52ch;font-size:20px;color:var(--mut);margin-top:42px}
-.cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border:1px solid var(--ink);font-size:15px;border-radius:99px;transition:.2s}.btn.pri{background:var(--ink);color:var(--bg)}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--ink)}
-.facts div{padding:22px 0 0;padding-inline-end:20px}.facts b{display:block;font:350 54px/1 Fraunces,serif;letter-spacing:-.02em}.facts span{font-size:14px;color:var(--mut)}
-section{padding:90px 0;border-top:1px solid var(--ink)}
-.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}.sh small{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-h2{font:350 clamp(34px,4.6vw,60px)/1.05 Fraunces,"Amiri",serif;letter-spacing:-.02em;max-width:20ch}html[lang=ar] h2{font-family:Amiri,serif;font-weight:700;letter-spacing:0}
-.stage{background:var(--card);padding:56px 56px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;overflow:hidden}
-.stage .txt{padding-bottom:56px}.stage h3{font:400 34px/1.15 Fraunces,"Amiri",serif;margin-bottom:16px}
-.stage p{color:var(--mut)}.stage ul{margin:22px 0;padding-inline-start:20px}.stage li{margin:7px 0}.stage li::marker{color:var(--acc)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--ink);padding:3px 12px;border-radius:99px;font-size:13px}
-.shot{position:relative}.shot img.d{border:1px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;width:100%;height:520px;object-fit:cover;object-position:top;box-shadow:0 -20px 60px -30px rgba(0,0,0,.35)}
-.shot img.m{position:absolute;inset-inline-end:-18px;bottom:0;width:34%;border:1px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;background:#fff}
-.links{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.note{font-size:13px;color:var(--mut);margin-top:12px}
-.dash{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center;margin-top:90px}.dash img{border:1px solid var(--ink);border-radius:10px}
-.dash h3{font:400 30px/1.15 Fraunces,"Amiri",serif;margin-bottom:14px}.dash p{color:var(--mut)}
-.rows .r{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}.rows .r:first-child{border-top:0}
-.rows h4{font:400 26px Fraunces,"Amiri",serif}.rows p{color:var(--mut);max-width:58ch}
-.about{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px}.about p{color:var(--mut);margin-bottom:14px}.about p:first-of-type{font:350 26px/1.35 Fraunces,"Amiri",serif;color:var(--ink)}
-.tl .row{padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.tl .row small{color:var(--mut);letter-spacing:0;text-transform:none;font-size:14px;white-space:nowrap}
-.contact{background:var(--ink);color:var(--bg);border:0;text-align:center}.contact h2{margin:0 auto 14px;max-width:none}.contact p{color:#b9b3a3}
-.mail{display:inline-block;margin:34px 0;font:350 clamp(26px,5vw,64px)/1.1 Fraunces,serif;letter-spacing:-.02em;border-bottom:1px solid var(--acc);color:var(--bg)}
-.contact .btn{border-color:var(--bg);color:var(--bg)}.contact .btn.pri{background:var(--bg);color:var(--ink)}.contact .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-footer{padding:26px 0;font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
-.hero>.wrap>*{animation:up .8s both}.hero .lead{animation-delay:.12s}.hero .cta{animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:860px){.wrap{padding:0 22px}.top nav{display:none}.hero{padding:56px 0 40px}.facts{margin-top:50px}.facts b{font-size:38px}.sh,.rows .r,.about{grid-template-columns:1fr;gap:12px}.sh{margin-bottom:34px}.stage{grid-template-columns:1fr;padding:28px 22px 0;gap:30px}.stage .txt{padding-bottom:0}.shot img.d{height:300px}.shot img.m{inset-inline-end:-6px}.dash{grid-template-columns:1fr;margin-top:56px;gap:24px}section{padding:60px 0}footer{flex-direction:column;gap:6px}}
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tagpill"><i></i>متاح لمشاريع فريلانس · القاهرة</span>
+      <h1>حجوزات الصالون،<br><em>من غير مكالمة واحدة.</em></h1>
+      <p class="lead">صفحة حجز للعميلة، ولوحة يومية لصاحب الصالون، ومواعيد ما تتحجزش مرتين. عربي من اليمين لليسار بـ Node.js.</p>
+      <div class="cta">
+        <a class="btn" href="#work">شوف الأعمال</a>
+        <a class="btn ghost" href="salon.html">دراسة حالة ←</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <span class="float">120 اختبار آلي ✓</span>
+        <img src="assets/salon-mobile.jpg" alt="صفحة حجز صالون لمسة على الجوال">
+      </div>
+      <div class="hero-note">صالون لمسة النسائي · حجز في ثلاث خطوات · تطبيق قابل للتثبيت</div>
+    </div>
+  </section>
+</div>
 
-.skip{position:absolute;inset-inline-start:12px;top:8px;transform:translateY(-300%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:50}.skip:focus{transform:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(242,238,229,.9);backdrop-filter:blur(10px)}
-.top{padding:18px 0}
-.hero .wrap{display:grid;grid-template-columns:1.55fr .8fr;gap:56px;align-items:center}
-.hero .hl>*{animation:up .9s both}
-h1{font-size:clamp(44px,6vw,92px)}
-html[lang=ar] h1{font-size:clamp(40px,5.2vw,78px)}
-.hero .facts{grid-column:1/-1}
-.fig{position:relative;animation:up 1.1s .25s both}
-.fig img{width:100%;max-width:300px;margin-inline:auto;border:1px solid var(--ink);border-radius:26px;box-shadow:0 40px 70px -40px rgba(20,18,14,.55);background:#fff}
-.fig figcaption{font-size:12px;letter-spacing:.06em;color:var(--mut);margin-top:14px;text-align:center}
-.avail{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-top:30px}.avail i{width:8px;height:8px;border-radius:50%;background:#3f8f5a;box-shadow:0 0 0 5px rgba(63,143,90,.15)}
-.built{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.built div{padding:26px 22px 8px;padding-inline-start:0;padding-inline-end:22px}.built b{display:block;font:400 22px/1.2 Fraunces,"Amiri",serif;margin-bottom:8px}html[lang=ar] .built b{font-family:Amiri,serif;font-weight:700}.built p{font-size:15px;color:var(--mut)}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-</style><noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript><style>.rv.in{opacity:1;transform:none}
-.nojs .rv{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:0}.fig{display:none}.built{grid-template-columns:1fr 1fr}.built div{padding-inline-end:12px}.avail{margin-top:24px}}
-html[lang=ar] h1 em{font-style:normal}.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.pk .c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}.pk h4{font:400 24px Fraunces,"Amiri",serif}.pk .pr{font:600 22px Fraunces,"Amiri",serif;color:var(--acc)}.pk ul{list-style:none;color:var(--mut);font-size:15px;display:grid;gap:6px;padding:0;margin:4px 0 0}.pk li:before{content:"\2013\00a0"}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px;counter-reset:st}.steps div{border-top:2px solid var(--ink);padding-top:14px;counter-increment:st}.steps div:before{content:"0" counter(st);display:block;font:600 13px Inter,sans-serif;color:var(--acc);margin-bottom:6px}.steps b{display:block;font-size:17px;margin-bottom:4px}.steps span{color:var(--mut);font-size:14px}.pk .fit{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.04em}.pk .c:nth-child(2){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.pnote{margin-top:28px;color:var(--mut);font-size:14px;max-width:70ch}@media(max-width:860px){.pk,.steps{grid-template-columns:1fr}}.rq{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;margin:22px auto;max-width:760px}.rq label{display:flex;flex-direction:column;gap:4px;font-size:13px;text-align:start}.rq input,.rq select{padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;font:inherit;background:#fffdf6;color:#14110c;min-width:170px}.rqn{flex-basis:100%;font-size:13px;color:var(--mut);margin:0}.rqn a{text-decoration:underline;text-underline-offset:3px}.dcard .own{align-self:flex-start;width:max-content;display:inline-block;font-size:11px;letter-spacing:.02em;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--mut);margin-inline-end:8px;vertical-align:middle}
-.dgrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.dgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grp{margin-top:56px}.grp h3{font:400 26px Fraunces,"Amiri",serif;margin:0 0 6px}.grp .gnote{color:var(--mut);font-size:14px;margin:0 0 18px;max-width:72ch}.eng{border:1px solid var(--ink);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px}.eng>.dcard{border:0;border-radius:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}.chips .cl{white-space:nowrap;color:#3f4b57}.chips a{color:var(--acc);text-decoration:none;border-bottom:1px solid #00000026;padding-bottom:1px}.chips a:hover{border-color:var(--acc)}.rdy{margin-top:64px;border:1px solid var(--ink);border-radius:16px;padding:26px 28px}.rdy h3{font:400 24px Fraunces,"Amiri",serif;margin:0 0 12px}.rdy ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;color:var(--mut)}.rdy li:before{content:"\2013\00a0"}@media(max-width:860px){.dgrid2,.dgrid3{grid-template-columns:1fr}.grp{margin-top:40px}.rdy{padding:20px 18px}}.fits{font-size:13px;color:var(--mut);margin:0;line-height:1.5}.rdy a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}.stamp{margin:14px 0 0;font-size:12px;letter-spacing:.04em;color:var(--mut);opacity:.9}.six{margin:0 0 18px;font-size:14px;color:var(--mut)}.six a{color:var(--acc);text-decoration:none;border-bottom:1px solid #00000026}</style><link rel="alternate" hreflang="ar" href="https://ghalwash-dev.github.io/portfolio/">
-<link rel="alternate" hreflang="en" href="https://ghalwash-dev.github.io/portfolio/en/">
-<link rel="alternate" hreflang="x-default" href="https://ghalwash-dev.github.io/portfolio/">
-<link rel="canonical" href="https://ghalwash-dev.github.io/portfolio/">
-</head><body><a class="skip" href="#work"><span data-ar>تخطَّ إلى المحتوى</span></a><div class="topbar"><div class="wrap"><div class="top"><a class="logo" href="#top">Mohamed Ghalwash</a><nav><a href="#work"><span data-ar>الأعمال</span></a><a href="#pricing"><span data-ar>الأسعار</span></a><a href="cases/"><span data-ar>دراسات البناء</span></a><a href="#skills"><span data-ar>المهارات</span></a><a href="#about"><span data-ar>نبذة</span></a><a href="evidence/">الأدلة</a><a href="#contact"><span data-ar>تواصل</span></a></nav><a class="lang" id="lang" href="en/index.html">English</a></div></div></div>
-<header class="hero" id="top"><div class="wrap"><div class="hl"><div class="eyebrow"><span data-ar>مطوّر ويب · مصر</span></div><h1><span data-ar>حجوزات أونلاين <em>من غير مكالمات.</em></span></h1><p class="lead"><span data-ar>أبني أنظمة حجز ولوحات تحكم بـ Node.js للصالونات والعيادات.</span></p>
-<div class="cta"><a class="btn pri" href="#work"><span data-ar>شاهد أعمالي</span></a><a class="btn" id="cvhero" href="Mohamed-Ghalwash-CV-AR.pdf"><span data-ar>تحميل السيرة الذاتية</span></a></div><div class="avail"><i></i><span data-ar>متاح لمشاريع فريلانس</span></div></div><figure class="fig"><picture><source type="image/webp" srcset="assets/salon-mobile.webp"><img src="assets/salon-mobile.jpg" alt="Salon booking page on a phone, Arabic RTL"></picture></figure>
-<div class="facts"><div><b>489</b><span><span data-ar>اختبار آلي ناجح</span></span></div><div><b>0</b><span><span data-ar>مكتبات خارجية في التشغيل</span></span></div><div><b>RTL</b><span><span data-ar>واجهات عربية أولا</span></span></div></div></div></header>
-<section id="work"><div class="wrap"><div class="sh"><small>01 / <span data-ar>الأعمال</span></small><h2><span data-ar>أعمال مختارة</span></h2></div>
-<article class="rv stage"><div class="txt"><h3><span data-ar>نظام حجوزات وإدارة صالون</span></h3><p><span data-ar>صالون رجالي يحتاج حجز أونلاين وطريقة بسيطة لإدارة اليوم. بنيت الجانبين: صفحة حجز عامة سريعة، ولوحة تحكم كاملة للمالك والموظفين.</span></p><ul><li><span data-ar>حجز الخدمة والحلاق والموعد في أقل من دقيقة، مع إلغاء بالرابط وقائمة انتظار</span></li><li><span data-ar>لوحة تحكم: مؤشرات وعملاء وتقارير إيراد لكل حلاق وخدمة وأكواد خصم وفريق ومواعيد</span></li><li><span data-ar>صلاحيات حسب الدور (مالك / حلاق)، حد لمحاولات الدخول، رؤوس أمان، فحص صحة</span></li><li><span data-ar>تطبيق ويب قابل للتثبيت، Dockerfile، إعدادات الإنتاج والمعاينة، 120 اختبارا آليا (104 وظيفي و5 أمان و11 وضع إنتاج)</span></li></ul><div class="chips"><span>Node.js</span><span>SQLite</span><span>Vanilla JS</span><span>HTML / CSS</span><span>PWA</span><span>Docker</span><span>RTL</span></div><div class="links"><a class="btn pri" href="https://salon-booking-system-orfq.onrender.com/" target="_blank" rel="noopener"><span data-ar>افتح الموقع</span></a><a class="btn" href="https://github.com/ghalwash-dev/salon-booking-system" target="_blank" rel="noopener"><span data-ar>الكود المصدري</span></a></div><p class="note"></p></div>
-<div class="shot"><picture><source type="image/webp" srcset="assets/salon-home.webp"><img class="d" loading="lazy" src="assets/salon-home.jpg" alt="Salon booking page, Arabic RTL"></picture><picture><source type="image/webp" srcset="assets/salon-mobile.webp"><img class="m" loading="lazy" src="assets/salon-mobile.jpg" alt="Salon booking page on mobile"></picture></div></article>
-<div class="rv dash"><div><h3><span data-ar>لوحة المالك</span></h3><p><span data-ar>حجوزات اليوم والإشغال واتجاه الأسبوع والإيراد المتوقع، مع تبويبات للعملاء والتقارير والفريق والخصومات والإعدادات. تعمل على الكمبيوتر والجوال.</span></p></div><picture><source type="image/webp" srcset="assets/salon-admin.webp"><img loading="lazy" src="assets/salon-admin.jpg" alt="Owner dashboard"></picture></div><div class="sh" style="margin-top:100px;margin-bottom:34px"><small><span data-ar>من الداخل</span></small><h2 style="font-size:clamp(28px,3.6vw,44px)"><span data-ar>كيف بُني نظام الصالون</span></h2></div>
-<div class="built rv"><div><b><span data-ar>Node.js بلا حزم</span></b><p><span data-ar>SQLite وخادم HTTP مدمجان. صفر مكتبات تشغيل تحتاج تحديث.</span></p></div><div><b><span data-ar>120 اختبارا آليا (104 وظيفي و5 أمان و11 وضع إنتاج)</span></b><p><span data-ar>فحوص وظيفية وأمنية ووضع الإنتاج قبل كل إصدار.</span></p></div><div><b><span data-ar>صلاحيات وأمان</span></b><p><span data-ar>أدوار المالك والحلاق، حد لمحاولات الدخول، رؤوس أمان، بلا كلمة مرور افتراضية في الإنتاج.</span></p></div><div><b><span data-ar>النشر</span></b><p><span data-ar>Dockerfile ونقطة فحص ووضع معاينة.</span></p></div></div>
-<article class="rv stage"><div class="txt"><h3><span data-ar>نظام حجز وإدارة العيادات</span></h3><p><span data-ar>العيادة تحتاج حجزا بدون مكالمات وطاقما يدير اليوم من شاشة واحدة. بنيت الاثنين: مسار حجز عام بدون تسجيل، ولوحة موظفين كاملة.</span></p><ul><li><span data-ar>حجز التخصص والطبيب والموعد في أقل من دقيقة، مع إلغاء وقائمة انتظار وتذكيرات محاكاة</span></li><li><span data-ar>لوحة موظفين: صلاحيات (مدير واستقبال وطبيب) وجداول لكل طبيب وملفات مرضى بحد أدنى وتقارير يومية</span></li><li><span data-ar>وضع الإنتاج يرفض الإقلاع بدون كلمة سر المدير، مع حد لمحاولات الدخول ورؤوس أمان</span></li><li><span data-ar>تطبيق ويب قابل للتثبيت، Dockerfile، بدون مكتبات تشغيل، 110 اختبارات آلية لكل نسخة (82 وظيفية و19 أمنية و9 وضع إنتاج)</span></li></ul><div class="chips"><span>Node.js</span><span>SQLite</span><span>Vanilla JS</span><span>HTML / CSS</span><span>PWA</span><span>Docker</span><span>RTL</span></div><div class="links"><a class="btn pri" href="https://mawid-polyclinic.onrender.com/" target="_blank" rel="noopener"><span data-ar>افتح الموقع</span></a><a class="btn" href="https://github.com/ghalwash-dev/mawid-clinic-system" target="_blank" rel="noopener"><span data-ar>الكود المصدري</span></a></div><p class="note"></p></div><div class="shot"><picture><source type="image/webp" srcset="assets/clinic-home.webp"><img class="d" loading="lazy" src="assets/clinic-home.jpg" alt="Clinic booking page, Arabic RTL"></picture><picture><source type="image/webp" srcset="assets/clinic-mobile.webp"><img class="m" loading="lazy" src="assets/clinic-mobile.jpg" alt="Clinic booking page on mobile"></picture></div></article>
-</div></section>
-<section id="demos"><div class="wrap"><div class="sh"><small>02 / <span data-ar>نماذج حية</span></small><h2><span data-ar>جرّبها في متصفحك</span></h2></div>
-<p style="max-width:640px;color:var(--mut);margin-bottom:34px"><span data-ar>النماذج من تصميمي، والبيانات للتوضيح.</span></p>
-<style>
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.dcard{border:1px solid var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:.18s;background:transparent}
-.dcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
-.dcard .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
-.dcard b{font-size:17px}
-.dcard p{font-size:13px;color:var(--mut);margin:0}
-.dcard .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--acc)}
-.dcard .chk{font-size:12px;color:var(--mut)}
-.dcard .out{font-size:13px;color:var(--txt);font-weight:600}
-html,body{overflow-x:clip}.mail{overflow-wrap:anywhere}.hl{min-width:0}@media(max-width:380px){.mail{font-size:clamp(19px,6vw,26px)}.rq input,.rq select{min-width:0;width:100%}.rq label{width:100%}.eyebrow{flex-wrap:wrap;letter-spacing:.12em;font-size:12px}}@media(max-width:380px){.mail{font-size:clamp(19px,6vw,26px)}.rq input,.rq select{min-width:0;width:100%}.rq label{width:100%}}@media(max-width:860px){.lang,.sw{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}</style>
-<div class="grp rv" id="try"><h3><span data-ar>جرّب نموذجا الآن</span></h3><p class="gnote"><span data-ar>ثلاثة نماذج تعمل الآن، ولكل واحد مسار واحد يستغرق دقيقة.</span></p><div class="dgrid"><a class="dcard" href="demos/tracking/"><b><span data-ar>وصّل للشحن</span></b><p><span data-ar>تتبّع شحنة، ثم افتح رابطها القابل للمشاركة.</span></p><p class="out"><span data-ar>ترى الخط الزمني كاملا ثم تشارك نفس الشحنة برابط.</span></p><p class="chk"><span data-ar>فحص إمكانية الوصول: axe، 9 ديسمبر 2026</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/gym/"><b><span data-ar>نادي القمة</span></b><p><span data-ar>صفِّ الحصص، وانضم لقائمة انتظار حصة ممتلئة.</span></p><p class="out"><span data-ar>تحجز مقعدا، وحين تمتلئ الحصة تدخل قائمة الانتظار.</span></p><p class="chk"><span data-ar>فحص إمكانية الوصول: axe، 9 ديسمبر 2026</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/crm/"><b><span data-ar>زخم CRM</span></b><p><span data-ar>افتح عميلا بلا نشاط منذ سبعة أيام، وسجّل مكالمة.</span></p><p class="out"><span data-ar>تسجّل مكالمة فيخرج العميل من قائمة المتابعة.</span></p><p class="chk"><span data-ar>فحص إمكانية الوصول: axe، 9 ديسمبر 2026</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a></div><p class="gnote" style="margin-top:12px"><span data-ar>النماذج الثلاثة أعلاه للعرض فقط، وتُحفظ تغييراتك في متصفحك وحده.</span> <a href="evidence/" style="color:inherit;text-decoration:underline">ما هو مختبر وما هو غير مختبر &larr;</a></p></div>
-<p class="rv" style="max-width:640px;color:var(--mut);margin:0 0 18px;font-size:14px"><span data-ar>التطبيقات الحية تعمل على استضافة مجانية وقد تستغرق حتى دقيقة للاستيقاظ أول مرة.</span></p><div class="grp rv"><h3><span data-ar>أنظمة حجز</span></h3><p class="gnote"><span data-ar>محرّك واحد، ستة تطبيقات: صالونات وعيادات. كل نسخة بهوية وخدمات مختلفة.<br>١. اختر الخدمة. ٢. اختر الوقت. ٣. أكمل الحجز. الحجوزات اللي بتجربها بتتحفظ في قاعدة البيانات، وتُعاد بيانات العرض عند كل نشر.</span></p><p class="six">المواقع الستة: <a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener">لمسة</a> &middot; <a href="https://salon-bareeq.onrender.com" target="_blank" rel="noopener">بريق</a> &middot; <a href="https://salon-miqass.onrender.com" target="_blank" rel="noopener">المقص</a> &middot; <a href="https://mawid-polyclinic.onrender.com" target="_blank" rel="noopener">الأندلس</a> &middot; <a href="https://mawid-dental.onrender.com" target="_blank" rel="noopener">الابتسامة</a> &middot; <a href="https://mawid-derm.onrender.com" target="_blank" rel="noopener">إشراقة</a></p><div class="dgrid2"><div class="eng"><a class="dcard" href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>حجوزات · Node.js</span></span><b><span data-ar>صالون لمسة النسائي</span></b><p><span data-ar>تطبيق حجز حي لصالون نسائي في الرياض: اختيار الموظفة وقائمة أسعار ولوحة إدارة كاملة.</span></p><span class="go"><span data-ar>جرّب الحجز &larr;</span></span></a><p class="fits">يناسب صالونا واحدا بخدماته وموظفيه. لو كبر العمل، أنقل البيانات إلى قاعدة أكبر عند الطلب.</p><div class="chips"><span class="cl"><span data-ar>نفس المحرك</span>:</span> <a href="https://salon-bareeq.onrender.com" target="_blank" rel="noopener"><span data-ar>بريق للأظافر</span></a> <a href="https://salon-miqass.onrender.com" target="_blank" rel="noopener"><span data-ar>حلاقة المقص</span></a></div></div><div class="eng"><a class="dcard" href="https://mawid-polyclinic.onrender.com" target="_blank" rel="noopener"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>حجز عيادات · Node.js</span></span><b><span data-ar>عيادات الأندلس الطبية</span></b><p><span data-ar>تطبيق حجز عيادات حي: تخصصات وأطباء ومواعيد وقائمة انتظار ولوحة موظفين كاملة.</span></p><span class="go"><span data-ar>جرّب الحجز &larr;</span></span></a><p class="fits">يناسب عيادة واحدة بتخصصاتها وأطبائها. التوسع إلى فروع متعددة يتم عند الطلب.</p><div class="chips"><span class="cl"><span data-ar>نفس المحرك</span>:</span> <a href="https://mawid-dental.onrender.com" target="_blank" rel="noopener"><span data-ar>عيادات الابتسامة</span></a> <a href="https://mawid-derm.onrender.com" target="_blank" rel="noopener"><span data-ar>عيادات إشراقة</span></a></div></div></div></div>
-<div class="grp rv"><h3><span data-ar>لوحات تحكم وأدوات</span></h3><p class="gnote"><span data-ar>شاشات إدارة وأدوات عمل: بيانات وإجراءات.</span></p><div class="dgrid3"><a class="dcard" href="demos/crm/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>لوحة تحكم</span></span><b><span data-ar>زخم CRM</span></b><p><span data-ar>مسار صفقات وسجل نشاط لكل عميل ومعالجة تعديلين متعارضين.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/invoice/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>فوترة</span></span><b><span data-ar>مولّد فواتير ضريبية</span></b><p><span data-ar>صيغة مستوحاة من زاتكا وحساب ضريبة 15% وطباعة PDF.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/tracking/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>شحن</span></span><b><span data-ar>وصّل للشحن</span></b><p><span data-ar>بحث برقم الشحنة وخط زمني حي وشارة دفع عند الاستلام.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a></div></div>
-<div class="grp rv"><h3><span data-ar>واجهات جاهزة</span></h3><p class="gnote"><span data-ar>واجهات كاملة بمحتوى تجريبي: قوائم وسلال وفلاتر ونماذج.<br>افتح أي موقع وجرّب مساره كاملا؛ البيانات للعرض فقط.</span></p><div class="dgrid3"><a class="dcard" href="demos/restaurant/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>طلب طعام</span></span><b><span data-ar>مطعم دُرة</span></b><p><span data-ar>قائمة وسلة ودفع بضريبة 15% وتتبع طلب حي بخمس مراحل.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/store/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>تجارة إلكترونية</span></span><b><span data-ar>متجر سوقنا</span></b><p><span data-ar>كتالوج وفلاتر وأكواد خصم وشحن مجاني ودفع.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/realestate/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>عقارات</span></span><b><span data-ar>عقارنا</span></b><p><span data-ar>فلاتر مدينة وسعر ومفضلة وطلب معاينة.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/jobs/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>وظائف</span></span><b><span data-ar>وظفني</span></b><p><span data-ar>بحث وفلتر عن بُعد وحفظ وظائف وتقديم مع تحقق.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/courses/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>تعليم</span></span><b><span data-ar>منصتنا</span></b><p><span data-ar>دورات ودروس وتقدم يُحفظ لكل زائر.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/gym/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>لياقة</span></span><b><span data-ar>نادي القمة</span></b><p><span data-ar>جدول أسبوعي وسعة وحجز وإلغاء بضغطة.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/carrental/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>تنقل</span></span><b><span data-ar>سيارتي للتأجير</span></b><p><span data-ar>بحث بالتواريخ والمدينة وأسعار يومية وتأمين وضريبة وحجز.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a><a class="dcard" href="demos/hotel/"><span class="own"><span data-ar>مشروع شخصي</span></span><span class="k"><span data-ar>ضيافة</span></span><b><span data-ar>نُزُل الواحة للفنادق</span></b><p><span data-ar>تواريخ وضيوف وأنواع غرف وسعر الليلة مع الضريبة وتأكيد الحجز.</span></p><span class="go"><span data-ar>افتح الموقع &larr;</span></span></a></div></div>
-<div class="rdy rv"><h3><span data-ar>ما هو مبني فعلا</span></h3><p class="gnote" style="margin:0 0 12px"> <a href="evidence/" style="color:inherit;text-decoration:underline">ما هو مختبر وما هو غير مختبر &larr;</a></p><ul><li><span data-ar>نسخ مستمر إلى Backblaze B2 عبر Litestream: تُنسخ القاعدة كل دقائق، وأقصى ما يمكن فقده دقائق قليلة لا يوم كامل. والاستعادة اختُبرت مرة واحدة في 9 ديسمبر 2026 بحجز حقيقي بقي بعد إعادة النشر، وليست اختبارا دوريا.</span></li><li><span data-ar>فحوص آلية مع كل إصدار: 120 على محرك الصالون و110 على كل محرك عيادات (<a href="https://github.com/ghalwash-dev/salon-booking-system/tree/main/test">ملفات الاختبار في المستودع</a>).</span></li><li><span data-ar>رؤوس أمان (سياسة أمان المحتوى، منع التضمين، HSTS في الإنتاج) وحد لمحاولات تسجيل الدخول.</span></li><li><span data-ar>نقطة فحص صحة لكل تطبيق، مثل <a href="https://salon-lamsa.onrender.com/healthz">/healthz</a>، وفحص يومي لكل التطبيقات الستة؛ وأي تطبيق لا يستجيب أصلحه وأعيد نشره. (لمسة، بريق، المقص، الأندلس، الابتسامة، إشراقة).</span></li><li><span data-ar>لا حجز مزدوج: 200 طلب متزامن على موعد واحد، وينجح واحد فقط. لو اختار عميلان نفس الموعد في نفس اللحظة، ينجح واحد ويجد الثاني الموعد محجوزا.</span></li><li><span data-ar>الحجز يعمل بالكيبورد وحده، وفحص الوصولية نظيف بالعربية والإنجليزية.</span></li></ul><p class="gnote"><span data-ar><p class="gnote" style="margin-top:14px"><b>عند التسليم:</b> دخول لوحة الإدارة، تعديل الخدمات والأسعار وأوقات العمل، مكان الحجوزات، طريقة النسخ الاحتياطي والاستعادة، وكيف تطلب الإضافات المدفوعة.</p><p class="gnote">غير مبني بعد ويُنفَّذ عند الطلب: تذكيرات الرسائل وواتساب، بوابة دفع (بطاقة بنكية أو محفظة إلكترونية)، فاتورة زاتكا الإلكترونية، ونطاق وبريد باسمك.</span></p><p class="stamp">آخر فحص: 9 ديسمبر 2026.</p></div>
-</div></section>
-<section id="pricing"><div class="wrap"><div class="sh"><small>03 / <span data-ar>طريقة العمل</span></small><h2><span data-ar>كيف يسير المشروع وكم يكلّف.</span></h2></div><div class="pk rv"><div class="c"><h4><span data-ar>موقع تعريفي</span></h4><div class="pr"><span data-ar>من 1,500 إلى 5,000 ر.س</span></div><ul><li><span data-ar>حتى 5 صفحات بالعربية والإنجليزية</span></li><li><span data-ar>متوافق مع الجوال وسريع مع نموذج تواصل</span></li><li><span data-ar>إعداد الاستضافة والتسليم</span></li><li><span data-ar>غير مشمول: النطاق والاستضافة ورسوم الرسائل وبوابة الدفع (تدفعها أنت للمزود)</span></li><li><span data-ar>المدة: تُكتب في عرض السعر قبل بدء العمل</span></li></ul></div><div class="c"><div class="fit"><span data-ar>الأنسب للصالونات والعيادات</span></div><h4><span data-ar>نظام حجز</span></h4><div class="pr"><span data-ar>من 4,000 إلى 12,000 ر.س</span></div><ul><li><span data-ar>حجز إلكتروني مع الموظفين والخدمات</span></li><li><span data-ar>لوحة تحكم، RTL، تطبيق قابل للتثبيت</span></li><li><span data-ar>اختبار دورة الحجز ومنع الحجز المزدوج</span></li><li><span data-ar>غير مشمول: النطاق والاستضافة ورسوم الرسائل وبوابة الدفع (تدفعها أنت للمزود)</span></li><li><span data-ar>المدة: تُكتب في عرض السعر قبل بدء العمل</span></li></ul></div><div class="c"><h4><span data-ar>لوحة تحكم أو تطبيق مخصص</span></h4><div class="pr"><span data-ar>من 6,000 ر.س بعد تحديد النطاق</span></div><ul><li><span data-ar>صلاحيات وتقارير واستيراد وتصدير</span></li><li><span data-ar>مبني حول طريقة عملك</span></li><li><span data-ar>توثيق بالعربية والإنجليزية</span></li><li><span data-ar>غير مشمول: النطاق والاستضافة ورسوم الرسائل وبوابة الدفع (تدفعها أنت للمزود)</span></li><li><span data-ar>المدة: تُكتب في عرض السعر قبل بدء العمل</span></li></ul></div></div><div class="steps rv"><div><b><span data-ar>نبدأ برسالة</span></b><span><span data-ar>ترسل لي المشكلة ومن سيستخدم النظام.</span></span></div><div><b><span data-ar>نطاق وسعر ثابت</span></b><span><span data-ar>قائمة مكتوبة بما يشمله العمل والسعر.</span></span></div><div><b><span data-ar>معاينة التصميم</span></b><span><span data-ar>ترى الشكل على رابط حي قبل البناء.</span></span></div><div><b><span data-ar>بناء واختبار</span></b><span><span data-ar>اختبارات آلية للمسارات الأساسية.</span></span></div><div><b><span data-ar>إطلاق وتسليم</span></b><span><span data-ar>الإطلاق مع شرح مختصر.</span></span></div></div><p class="pnote"><span data-ar>هذه أسعار بداية تتوافق مع أسعار السوق السعودي المنشورة للمستقلين والوكالات الصغيرة وليست عرضا نهائيا. يتحدد السعر النهائي حسب النطاق ويتفق عليه كتابيا قبل البدء. السعر النهائي لا يُؤخذ من هذه الصفحة، بل من عرض السعر المكتوب.</span> <a href="evidence/" style="color:inherit;text-decoration:underline">ما هو مختبر وما هو غير مختبر &larr;</a></p><p class="pnote" style="margin-top:10px"><b>النطاق والاستضافة والرسائل وبوابة الدفع:</b> تدفعها أنت للمزود مباشرة. <b>الحجوزات الهاتفية:</b> يسجّلها الموظف من صفحة الحجز نفسها، وتظهر في لوحة الإدارة.</p><p class="rv" style="margin-top:26px"><a class="btn pri" href="#contact"><span data-ar>ابدأ مشروعك &larr;</span></a></p></div></section>
-<section id="skills"><div class="wrap"><div class="sh"><small>04 / <span data-ar>المهارات</span></small><h2><span data-ar>ما أستخدمه.</span></h2></div><div class="rows rv"><div class="r"><h4>Back end</h4><p><span data-ar>Node.js، واجهات REST، SQLite، مصادقة، صلاحيات، حد للمحاولات، فحص المدخلات.</span></p></div><div class="r"><h4>Front end</h4><p><span data-ar>JavaScript، HTML وCSS متجاوبة، تخطيط من اليمين لليسار، PWA.</span></p></div><div class="r"><h4><span data-ar>الجودة والتسليم</span></h4><p><span data-ar>اختبارات آلية، رؤوس أمان، Docker، إعدادات الإنتاج والمعاينة، توثيق واضح بالعربية والإنجليزية.</span></p></div></div></div></section>
-<section id="about"><div class="wrap about"><small style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)">05 / <span data-ar>نبذة</span></small><div><p><span data-ar>أنا محمد أشرف غلوش، مطوّر ويب من مصر. أبني أدوات ويب صغيرة للأعمال التي تستقبل الحجوزات بالهاتف: صفحة حجز للعملاء، ولوحة يومية للمالك، وفواتير. الواجهة بالعربية أولا ومعها الإنجليزية.</span></p><p><span data-ar>درست ليسانس آداب وتربية، قسم اللغة الإنجليزية، في جامعة الأزهر. أكتب نصوص الواجهات والتوثيق بنفسي، بالعربية والإنجليزية.</span></p></div><div class="tl"><div class="row"><div><b><span data-ar>ليسانس آداب وتربية، اللغة الإنجليزية</span></b><br><span style="color:var(--mut);font-size:14px">Al-Azhar University</span></div><small>2020 – 2024</small></div><div class="row"><div><b><span data-ar>اللغات</span></b><br><span style="color:var(--mut);font-size:14px"><span data-ar>العربية (الأم)، الإنجليزية</span></span></div><small></small></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><h2><span data-ar>أخبرني بما تحتاجه.</span></h2><p><span data-ar>متاح لمشاريع ويب فريلانس.</span></p><a class="mail" href="mailto:mohamedgl764@gmail.com">mohamedgl764@gmail.com</a><p class="rqn" style="max-width:760px;margin:18px auto 0;text-align:center"><span data-ar>لست متأكدا مما يناسبك؟ جرّب أقرب نموذج أولا:</span> <a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" style="color:inherit"><span data-ar>صالون</span></a> &middot; <a href="https://mawid-polyclinic.onrender.com" target="_blank" rel="noopener" style="color:inherit"><span data-ar>عيادة</span></a> &middot; <a href="demos/restaurant/" style="color:inherit"><span data-ar>مطعم</span></a> &middot; <a href="demos/store/" style="color:inherit"><span data-ar>متجر</span></a></p><form class="rq" id="rqf" onsubmit="return false"><label><span data-ar>اسمك</span><input id="rq-n" autocomplete="name"></label><label><span data-ar>نوع المشروع</span><select id="rq-t"><option value="site" data-e="Business website" data-a="موقع تعريفي">موقع تعريفي</option><option value="booking" data-e="Booking system" data-a="نظام حجز">نظام حجز</option><option value="dash" data-e="Dashboard or app" data-a="لوحة تحكم أو تطبيق">لوحة تحكم أو تطبيق</option></select></label><label><span data-ar>المدينة</span><input id="rq-c" autocomplete="address-level2"></label><button class="btn pri" id="rq-go" type="button"><span data-ar>اكتب الطلب بالبريد</span></button><p class="rqn"><span data-ar>يفتح هذا تطبيق البريد برسالة جاهزة. لا يُرسل شيء حتى تضغط إرسال.</span></p><p class="rqn"><span data-ar>الخطوة التالية: اكتب نوع النشاط وعدد الموظفين وما تريد أن يحجزه عملاؤك، وسيصلني ذلك في بريد جاهز ترسله أنت.</span></p></form><div id="rqfb" hidden style="max-width:760px;margin:0 auto 18px;text-align:start"><p class="rqn" style="margin-bottom:6px"><span data-ar>إذا لم يُفتح تطبيق البريد، انسخ هذه الرسالة وأرسلها إلى mohamedgl764@gmail.com.</span></p><textarea id="rqtx" readonly rows="6" style="width:100%;padding:10px;border-radius:10px;font:inherit;background:#fffdf6;color:#14110c"></textarea><p><button class="btn" id="rqcp" type="button"><span data-ar>انسخ الرسالة</span></button></p></div><p class="rqn"><span data-ar>قبل أن ترسل: هذه هي الأسئلة التي سأسألها قبل أن أكتب نطاقا وسعرا. <a href="scope/" style="color:inherit">قالب النطاق</a>.</span></p>
-<div class="cta" style="justify-content:center"><a class="btn pri" href="Mohamed-Ghalwash-CV.pdf"><span data-ar>السيرة الذاتية (EN)</span></a><a class="btn" href="Mohamed-Ghalwash-CV-AR.pdf"><span data-ar>السيرة الذاتية بالعربية</span></a><a class="btn" href="https://github.com/ghalwash-dev" target="_blank" rel="noopener">GitHub</a></div></div></section>
-<footer class="wrap"><span>© 2026 Mohamed Ashraf Ghalwash</span><a href="evidence/" style="color:inherit"><span data-ar>الأدلة</span></a><a href="cases/" style="color:inherit"><span data-ar>دراسات البناء</span></a><span>Egypt</span></footer><script>(function(){var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){d.className+=' nojs';return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.02,rootMargin:'0px 0px -4% 0px'});document.querySelectorAll('.rv').forEach(function(n){o.observe(n)});setTimeout(function(){document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')})},1200)})();</script><script>(function(){var g=document.getElementById('rq-go');if(!g)return;function fx(){var ar=document.documentElement.lang==='ar';document.querySelectorAll('#rq-t option').forEach(function(o){o.textContent=ar?o.dataset.a:o.dataset.e})}fx();new MutationObserver(fx).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});g.onclick=function(){var ar=document.documentElement.lang==='ar',t=document.getElementById('rq-t'),n=document.getElementById('rq-n').value.trim(),c=document.getElementById('rq-c').value.trim();var kinds={site:[ 'Business website','موقع تعريفي'],booking:['Booking system','نظام حجز'],dash:['Dashboard or app','لوحة تحكم أو تطبيق']}[t.value][ar?1:0];var sub=ar?('طلب مشروع: '+kinds):('Project request: '+kinds);var body=ar?('مرحبا محمد،\nاسمي '+n+'.\nأحتاج: '+kinds+'.\nالمدينة: '+c+'.\nيمكنك التواصل معي على هذا البريد.'):('Hi Mohamed,\nMy name is '+n+'.\nI need: '+kinds+'.\nCity: '+c+'.\nYou can reply to this email.');var tx=document.getElementById('rqtx');tx.value=(ar?'إلى: mohamedgl764@gmail.com\nالموضوع: ':'To: mohamedgl764@gmail.com\nSubject: ')+sub+'\n\n'+body;document.getElementById('rqfb').hidden=false;document.getElementById('rqcp').onclick=function(){tx.select();try{navigator.clipboard.writeText(tx.value)}catch(x){document.execCommand('copy')}this.textContent=ar?'تم النسخ':'Copied'};location.href='mailto:mohamedgl764@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}})();</script></body></html>
+<div class="band">
+  <div class="wrap">
+    <div><b>120</b><span>اختبار آلي على محرك الحجز</span></div>
+    <div><b>0</b><span>مكتبات خارجية في التشغيل</span></div>
+    <div><b>6</b><span>تطبيقات حجز تعمل الآن</span></div>
+    <div><b>2</b><span>محرّكان: صالون وعيادة</span></div>
+  </div>
+</div>
+
+<div class="wrap" id="work">
+  <section>
+    <div class="shead">
+      <div><span class="mono">٠١ — أعمال مختارة</span><h2>اللي بنيته وشغّال</h2></div>
+      <a class="link" href="salon.html">دراسة الحالة الكاملة ↗</a>
+    </div>
+    <div class="blocks">
+      <a class="blk green" href="salon.html">
+        <span class="n">01 · حجوزات</span>
+        <h3>صالون لمسة النسائي</h3>
+        <p>العميلة تختار الخدمة والموظفة والوقت في أقل من دقيقة. والمالك يشوف اليوم كله من شاشة واحدة.</p>
+        <div class="media"><img src="assets/salon-home.jpg" alt="صفحة حجز صالون لمسة"></div>
+        <div class="foot"><span class="pills"><span>120 اختبار</span><span>Node.js</span><span>PWA</span></span><span>←</span></div>
+      </a>
+      <a class="blk cream" href="salon.html">
+        <span class="n">02 · عيادات</span>
+        <h3>عيادات الأندلس الطبية</h3>
+        <p>تخصص وطبيب وموعد وقائمة انتظار، ولوحة موظفين بثلاثة أدوار وملفات مرضى بحد أدنى.</p>
+        <div class="media"><img src="assets/clinic-home.jpg" alt="صفحة حجز عيادات الأندلس"></div>
+        <div class="foot"><span class="pills"><span>110 اختبارات</span><span>3 أدوار</span></span><span>←</span></div>
+      </a>
+      <a class="blk cream" href="#contact">
+        <span class="n">03 · لوحة تحكم</span>
+        <h3>زخم — CRM</h3>
+        <p>مسار صفقات وسجل نشاط لكل عميل، ومعالجة تعديلين متعارضين في نفس الوقت.</p>
+        <div class="foot"><span class="pills"><span>JS</span><span>واجهة واحدة</span></span><span>←</span></div>
+      </a>
+      <a class="blk terra" href="#contact">
+        <span class="n">04 · فوترة</span>
+        <h3>مولّد فواتير ضريبية</h3>
+        <p>فاتورة بضريبة ١٥٪ وطباعة PDF من المتصفح مباشرة، بدون برامج.</p>
+        <div class="foot"><span class="pills"><span>ضريبة 15%</span><span>PDF</span></span><span>←</span></div>
+      </a>
+      <a class="blk cream" href="#contact">
+        <span class="n">05 · شحن</span>
+        <h3>وصّل للشحن</h3>
+        <p>تتبع برقم الشحنة، وخط زمني، ورابط مشترك للعميل يفتحه من غير تسجيل.</p>
+        <div class="foot"><span class="pills"><span>تتبع</span><span>رابط مشترك</span></span><span>←</span></div>
+      </a>
+      <a class="blk green" href="#contact">
+        <span class="n">06 · مطاعم</span>
+        <h3>مطعم دُرة</h3>
+        <p>قائمة وسلة ودفع بضريبة، وتتبع طلب بخمس مراحل من أول الطلب للتسليم.</p>
+        <div class="foot"><span class="pills"><span>طلب</span><span>تتبع حي</span></span><span>←</span></div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="prices">
+  <section style="padding-top:0">
+    <div class="shead"><div><span class="mono">٠٢ — الأسعار</span><h2>نطاقات مكتوبة قبل البداية</h2></div></div>
+    <div class="prices">
+      <div class="price"><h4>موقع تعريفي</h4><div class="amt">1,500 – 5,000 ر.س</div><p>حتى ٥ صفحات بالعربية والإنجليزية، متوافق مع الجوال، ونموذج تواصل.</p></div>
+      <div class="price hot"><span class="badge">الأنسب للصالونات والعيادات</span><h4>نظام حجز</h4><div class="amt">4,000 – 12,000 ر.س</div><p>حجز إلكتروني بالموظفين والخدمات، لوحة تحكم، RTL، ومنع الحجز المزدوج.</p></div>
+      <div class="price"><h4>لوحة تحكم أو تطبيق مخصص</h4><div class="amt">من 6,000 ر.س</div><p>صلاحيات وتقارير واستيراد وتصدير، مبني حول طريقة عملك.</p></div>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted);max-width:70ch">أسعار بداية تتوافق مع أسعار السوق السعودي المنشورة للمستقلين والوكالات الصغيرة، وليست عرضًا نهائيًا. النطاق والاستضافة والرسائل وبوابة الدفع تدفعها للمزوّد مباشرة.</p>
+  </section>
+</div>
+
+<div class="wrap" id="proof">
+  <section style="padding-top:0">
+    <div class="shead"><div><span class="mono">٠٣ — الأدلة</span><h2>اللي متبني واللي لسه</h2></div></div>
+    <div class="proof">
+      <div class="card-soft">
+        <h3>مبني ومختبر</h3>
+        <ul class="chk">
+          <li><b>✓</b><span>لا حجز مزدوج: ٢٠٠ طلب متزامن على موعد واحد، وينجح واحد فقط.</span></li>
+          <li><b>✓</b><span>وضع الإنتاج يرفض الإقلاع بدون كلمة سر المدير، مع حد لمحاولات الدخول.</span></li>
+          <li><b>✓</b><span>نسخ مستمر للقاعدة، والاستعادة اختُبرت بحجز حقيقي بقي بعد إعادة النشر.</span></li>
+          <li><b>✓</b><span>الحجز يعمل بالكيبورد وحده، وفحص الوصولية نظيف بالعربية والإنجليزية.</span></li>
+        </ul>
+      </div>
+      <div class="card-soft">
+        <h3>غير مبني بعد</h3>
+        <ul class="chk">
+          <li class="n"><b>×</b><span>تذكيرات الرسائل وواتساب.</span></li>
+          <li class="n"><b>×</b><span>بوابة دفع بالبطاقة أو المحفظة.</span></li>
+          <li class="n"><b>×</b><span>الفاتورة الإلكترونية المتوافقة مع زاتكا.</span></li>
+          <li class="n"><b>×</b><span>نطاق وبريد باسمك — تدفعهما للمزوّد مباشرة.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="about">
+  <section style="padding-top:0">
+    <div class="about">
+      <div>
+        <span class="mono">٠٤ — نبذة</span>
+        <h2 style="font-size:30px;margin:12px 0 16px">محمد أشرف غلوش</h2>
+        <p>مطوّر ويب من مصر. أبني أدوات صغيرة للأعمال اللي بتستقبل حجوزاتها بالتليفون: صفحة حجز للعملاء، ولوحة يومية للمالك، وفواتير. الواجهة بالعربية أولًا ومعها الإنجليزية.</p>
+        <p style="margin-top:14px;color:var(--muted)">أكتب نصوص الواجهات والتوثيق بنفسي، بالعربية والإنجليزية.</p>
+      </div>
+      <div class="meta">
+        <div><span>التعليم</span><span>ليسانس آداب وتربية، اللغة الإنجليزية</span></div>
+        <div><span>الجامعة</span><span>الأزهر · 2020 – 2024</span></div>
+        <div><span>اللغات</span><span>العربية · الإنجليزية</span></div>
+        <div><span>البريد</span><span>mohamedgl764@gmail.com</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <h2>تحب نبدأ بمكالمة؟<br>أو برسالة.</h2>
+    <p>ابعت نوع النشاط وعدد الموظفين واللي عايز العملاء يحجزوه. ترد عليك رسالة فيها النطاق والسعر قبل أي شغل.</p>
+    <a class="mail" href="mailto:mohamedgl764@gmail.com">mohamedgl764@gmail.com</a>
+    <div class="links">
+      <a href="Mohamed-Ghalwash-CV.pdf">السيرة الذاتية (EN) ↗</a>
+      <a href="Mohamed-Ghalwash-CV-AR.pdf">السيرة الذاتية بالعربية ↗</a>
+      <a href="https://github.com/ghalwash-dev">GitHub ↗</a>
+      <a href="salon.html">دراسة حالة ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 محمد أشرف غلوش</span>
+    <span>أنظمة حجز · لوحات تحكم · Node.js</span>
+    <span><a href="cases/" style="text-decoration:none">دراسات البناء</a> · <a href="evidence/" style="text-decoration:none">الأدلة</a> · <a href="en/index.html" style="text-decoration:none">English</a></span>
+  </div>
+</footer>
+</body>
+</html>
