@@ -96,12 +96,12 @@ img.media{height:auto}
 <script>
 (()=>{const d=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 d.dataset.theme=get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-let lang=get('lang')||'en';
+const LK='portfolio_lang_v2';try{localStorage.removeItem('lang')}catch{};let lang=get(LK)==='ar'?'ar':'en';
 function apply(){const ar=lang==='ar';d.lang=lang;d.dir=ar?'rtl':'ltr';
 [['a','textContent'],['al','aria-label'],['aa','alt']].forEach(([k,p])=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const s='o'+k;if(e.dataset[s]===undefined)e.dataset[s]=p==='textContent'?e.textContent:e.getAttribute(p);const v=ar?e.dataset[k]:e.dataset[s];p==='textContent'?e.textContent=v:e.setAttribute(p,v)}));
 document.title=ar?'محمد أشرف غلوش | أنظمة حجز ولوحات تحكم':'Mohamed Ashraf Ghalwash | Booking systems and dashboards'}
 addEventListener('DOMContentLoaded',()=>{apply();const $=i=>document.getElementById(i),nav=$('nav'),m=$('menu'),close=()=>{nav.classList.remove('open');m.setAttribute('aria-expanded',false)};
-$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';set('lang',lang);apply()};
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';set(LK,lang);apply()};
 $('theme').onclick=()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';set('theme',d.dataset.theme)};
 m.onclick=()=>m.setAttribute('aria-expanded',nav.classList.toggle('open'));
 nav.onclick=e=>{if(e.target.closest('a'))close()};
