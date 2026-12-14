@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1.5px solid var(--line)}
+.feat li{display:flex;gap:10px;padding:14px 0;border-bottom:1.5px solid var(--line);font-size:14.5px;color:#33403A;line-height:1.6}
+.feat li:before{content:"✓";color:var(--green);font-weight:700;flex:none}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -56,6 +62,23 @@
   </section>
 </div>
 
+
+<div class="wrap" id="features">
+  <section style="padding-top:0">
+    <div class="shead"><h2>أهم المميزات</h2></div>
+    <ul class="feat">
+      <li>عربي RTL من الأول — مش قالب اتظبط بالعافية.</li>
+      <li>Node.js + SQLite، صفر مكتبات تشغيل: مفيش تحديثات بتكسر الموقع.</li>
+      <li>PWA — بيتثبّت على الموبايل ويفتح زي التطبيق.</li>
+      <li>١٢٠ اختبار آلي على محرك الحجز — التسليم بيتبعت متجرّب مش مكتوب.</li>
+      <li>٢٠٠ طلب متزامن على نفس الموعد: واحد بس بينجح، مفيش تعارض.</li>
+      <li>لوحة تحكم عربي كاملة لصاحب النشاط.</li>
+      <li>الكود ملك العميل، مش اشتراك شهري.</li>
+      <li>تسليم في أيام، مش شهور.</li>
+    </ul>
+  </section>
+</div>
+
 <div class="band">
   <div class="wrap">
     <div><b>120</b><span>اختبار آلي على محرك الحجز</span></div>
@@ -77,14 +100,14 @@
         <h3>صالون لمسة النسائي</h3>
         <p>العميلة تختار الخدمة والموظفة والوقت في أقل من دقيقة. والمالك يشوف اليوم كله من شاشة واحدة.</p>
         <div class="media"><img src="assets/salon-home.jpg" alt="صفحة حجز صالون لمسة"></div>
-        <div class="foot"><span class="pills"><span>120 اختبار</span><span>Node.js</span><span>PWA</span></span><span>←</span></div>
+        <div class="foot"><a href="https://salon-lamsa.onrender.com">جرّب النظام ↗</a><a href="salon.html">اقرأ المزيد ←</a></div>
       </a>
       <a class="blk cream" href="salon.html">
         <span class="n">02 · عيادات</span>
         <h3>عيادات الأندلس الطبية</h3>
         <p>تخصص وطبيب وموعد وقائمة انتظار، ولوحة موظفين بثلاثة أدوار وملفات مرضى بحد أدنى.</p>
         <div class="media"><img src="assets/clinic-home.jpg" alt="صفحة حجز عيادات الأندلس"></div>
-        <div class="foot"><span class="pills"><span>110 اختبارات</span><span>3 أدوار</span></span><span>←</span></div>
+        <div class="foot"><a href="https://github.com/ghalwash-dev/mawid-clinic-system">الكود ↗</a><a href="salon.html">اقرأ المزيد ←</a></div>
       </a>
       <a class="blk cream" href="#contact">
         <span class="n">03 · لوحة تحكم</span>
