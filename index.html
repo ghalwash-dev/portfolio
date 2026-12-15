@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EFE6D8;--card:#FBF7F0;--ink:#1B1B18;--mut:#635C52;--green:#14392F;--terra:#C2532F;--link:#94391D;--btn:#AD4527;--line:#14392F26;--body:"IBM Plex Sans Arabic",Inter,sans-serif;--head:Alexandria,Inter,sans-serif;--sec:96px;--r:16px}
-[data-theme=dark]{--bg:#0B1714;--card:#12241F;--ink:#EFE6D8;--mut:#B9B0A0;--green:#A9D3C3;--terra:#E8805C;--link:#F09A7A;--line:#EFE6D826}
+:root{--bg:#F1F0EC;--card:#FBFAF7;--ink:#1F1F1D;--mut:#5E5D56;--green:#22332E;--terra:#3E6B62;--link:#2E5A51;--btn:#35645B;--line:#22332E22;--body:"IBM Plex Sans Arabic",Inter,sans-serif;--head:Alexandria,Inter,sans-serif;--sec:96px;--r:16px}
+[data-theme=dark]{--bg:#14171A;--card:#1B1F22;--ink:#ECECE7;--mut:#A8A8A1;--green:#CFE0DA;--terra:#8FBDB0;--link:#A7CFC4;--line:#ECECE726}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body);overflow-wrap:break-word}
@@ -43,8 +43,8 @@ nav a:hover{color:var(--link)}
 #menu{display:none}
 @media(max-width:1099px){#menu{display:grid}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px;max-height:calc(100vh - 73px);overflow:auto}nav.open{display:flex}}
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
-.ring{width:176px;height:176px;border-radius:50%;padding:0;background:#14392F;border:6px solid var(--bg);display:grid;place-items:center}
-.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#14392F;color:#EFE6D8;font:800 2.75rem var(--head)}
+.ring{width:176px;height:176px;border-radius:50%;padding:0;background:var(--green);border:6px solid var(--bg);display:grid;place-items:center}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--green);color:var(--bg);font:800 2.75rem var(--head)}
 .n1{color:var(--ink)}.n2{color:var(--terra)}
 .role{font:700 1.25rem var(--head);color:var(--green)}
 .mut{color:var(--mut)}
@@ -99,7 +99,7 @@ d.dataset.theme=get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches
 const LK='portfolio_lang_v2';try{localStorage.removeItem('lang')}catch{};let lang=get(LK)==='ar'?'ar':'en';
 function apply(){const ar=lang==='ar';d.lang=lang;d.dir=ar?'rtl':'ltr';
 [['a','textContent'],['al','aria-label'],['aa','alt']].forEach(([k,p])=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const s='o'+k;if(e.dataset[s]===undefined)e.dataset[s]=p==='textContent'?e.textContent:e.getAttribute(p);const v=ar?e.dataset[k]:e.dataset[s];p==='textContent'?e.textContent=v:e.setAttribute(p,v)}));
-document.title=ar?'محمد أشرف غلوش | أنظمة حجز ولوحات تحكم':'Mohamed Ashraf Ghalwash | Booking systems and dashboards'}
+document.title=ar?'محمد أشرف غلوش | أنظمة حجز ولوحات تحكم':'Mohamed Ashraf Ghalwash | Booking systems and dashboards';var WA={en:'https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business.',ar:'https://wa.me/201016866053?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7+%D9%85%D8%AD%D9%85%D8%AF%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D8%AA%D9%81%D8%A7%D9%84%D9%8A%D9%88+%D8%A8%D8%AA%D8%A7%D8%B9%D9%83.+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%86%D8%B8%D8%A7%D9%85+%D8%AD%D8%AC%D8%B2+%D8%A3%D9%88+%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF+%D9%84%D8%B4%D8%BA%D9%84%D9%8A.'};document.querySelectorAll('[data-wa]').forEach(function(a){a.href=WA[ar?'ar':'en']});}
 addEventListener('DOMContentLoaded',()=>{apply();const $=i=>document.getElementById(i),nav=$('nav'),m=$('menu'),close=()=>{nav.classList.remove('open');m.setAttribute('aria-expanded',false)};
 $('lang').onclick=()=>{lang=lang==='en'?'ar':'en';set(LK,lang);apply()};
 $('theme').onclick=()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';set('theme',d.dataset.theme)};
@@ -114,7 +114,31 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 .card.proj details.code{margin-top:.7rem;font-size:.85rem}
 .card.proj details.code summary{cursor:pointer;color:var(--mut)}
 .card.proj details.code .fn{font-family:ui-monospace,Menlo,monospace;font-size:.8em;opacity:.8}
-.card.proj details.code pre{margin:.6rem 0 0;background:var(--green);color:#EFE6D8;border-radius:10px;padding:12px 14px;overflow:auto;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
+.card.proj details.code pre{margin:.6rem 0 0;background:var(--green);color:var(--bg);border-radius:10px;padding:12px 14px;overflow:auto;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
+</style>
+<style>
+.hshot img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 20px 44px -26px rgba(0,0,0,.45)}
+.hshot .cap{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+@media(min-width:960px){
+ .hero{text-align:start;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+ .hero .row{justify-content:flex-start}
+ .hcopy .ring{width:112px;height:112px;border-width:5px}
+ .hcopy .ring span{font-size:1.85rem}
+}
+@media(max-width:959px){
+ .hero .ring{width:84px;height:84px;border-width:4px}
+ .hero .ring span{font-size:1.5rem}
+ .hshot{margin-top:4px}
+}
+.vwrap{position:relative}
+.vplay{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;border:0;background:rgba(16,22,20,.68);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(2px)}
+.vplay svg{width:22px;height:22px;fill:currentColor;margin-inline-start:3px}
+.vplay:hover{background:rgba(16,22,20,.85)}
+#theme .i-sun{display:none}
+#theme .i-sun{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+[data-theme=dark] #theme .i-moon{display:none}
+[data-theme=dark] #theme .i-sun{display:block}
+.btn.wa{background:transparent;border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -132,7 +156,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <a href="#about" data-a="نبذة">About</a>
 <a href="#contact" data-a="تواصل">Contact</a>
 </nav>
-<button class="icb" id="theme" aria-label="Toggle dark mode" data-al="تبديل الوضع الداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button>
+<button class="icb" id="theme" aria-label="Toggle dark mode" data-al="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button>
 <button class="icb" id="lang" aria-label="Switch to Arabic" data-al="Switch to English" data-a="EN">AR</button>
 <button class="icb" id="menu" aria-label="Menu" data-al="القائمة" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
@@ -140,13 +164,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <main id="main">
 <section id="top">
 <div class="wrap hero">
+<div class="hcopy">
 <div class="ring" aria-hidden="true"><span>MG</span></div>
 <h1><span class="n1" data-a="محمد أشرف">Mohamed Ashraf</span> <span class="n2" data-a="غلوش">Ghalwash</span></h1>
 <p class="role" data-a="مطوّر ويب لأنظمة الحجز والإدارة">Web developer for booking and management systems</p>
 <p class="mut" data-a="Node.js وSQLite وPWA، وأنظمة حجز عربية من اليمين لليسار، ولوحات تحكم">Node.js, SQLite, PWA, Arabic right-to-left booking and admin dashboards</p>
 <p class="lead" data-a="أبني صفحة حجز لعميلك، ولوحة يومية لك، وقاعدة بيانات تمنع حجز الموعد نفسه مرتين.">I build a booking page for your customers, a daily dashboard for you, and a database that never lets two people take the same slot.</p>
-<div class="row"><a class="btn p" href="#work" data-a="شاهد أعمالي">See my work</a><a class="btn" href="#contact" data-a="تواصل معي">Contact me</a></div>
-<div class="row"><a class="btn chip" href="#experience" data-a="الخبرة">Experience</a><a class="btn chip" href="#education" data-a="التعليم والشهادات">Education &amp; certificates</a><a class="btn chip" href="#skills" data-a="المهارات والتقنيات">Skills &amp; stack</a><a class="btn chip" href="#cv" data-a="السيرة الذاتية">CV</a></div>
+<div class="row"><a class="btn p" href="#work" data-a="شاهد أعمالي">See my work</a><a class="btn wa" data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="واتساب">WhatsApp</a></div>
 <div class="row">
 <a class="icb" href="https://github.com/ghalwash-dev" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.400-.5-2 3-.3 5.500-1.500 5.500-6a4.600 4.600 0 00-1.300-3.200 4.200 4.200 0 00-.1-3.200s-1.100-.3-3.600 1.300a12 12 0 00-6 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 00-.1 3.200A4.600 4.600 0 004 9.500c0 4.500 2.500 5.700 5.500 6-.6.6-.6 1.200-.5 2V21"/></svg></a>
 <a class="icb" href="https://www.linkedin.com/in/mohamed-ashraf-144a8a20b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7v.1M12 17v-6m0 2.500c0-3.500 5-3.500 5 0V17"/></svg></a>
@@ -154,6 +178,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 
 <a class="icb" href="tel:+201016866053" aria-label="Phone +201016866053" data-al="الهاتف ‎+201016866053"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
+</div>
+<div class="hshot"><img data-mi="salon" alt="Lamsa Salon booking page" data-aa="صفحة حجز صالون لمسة" width="900" height="563"><p class="cap" data-a="صالون لمسة · صفحة الحجز وهي شغالة">Lamsa Salon · the booking page as it runs</p></div>
 </div>
 </section>
 <section id="features">
@@ -166,8 +192,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg><span data-a="لوحة تحكم عربية كاملة لصاحب النشاط.">A complete Arabic dashboard for the business owner.</span></p>
 <p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4m6-8l5 4-5 4"/></svg><span data-a="الكود ملكك، دون اشتراك شهري.">You own the code. No monthly subscription.</span></p>
 <p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-a="تسليم خلال أيام، لا شهور.">Delivered in days, not months.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-a="120 اختبارًا آليًا على محرك الحجز تُشغَّل قبل كل تسليم.">120 automated tests on the booking engine, run before every delivery.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-a="200 طلب متزامن على موعد واحد: ينجح طلب واحد فقط.">200 simultaneous requests for one slot: exactly one wins.</span></p>
+
+
 </div>
 </div>
 </section>
@@ -175,7 +201,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <div class="wrap g stats">
 <p class="s3"><b>120</b><span data-a="اختبارًا آليًا على محرك الحجز">automated tests on the booking engine</span></p>
 <p class="s3"><b>0</b><span data-a="مكتبات خارجية عند التشغيل">external runtime libraries</span></p>
-<p class="s3"><b>6</b><span data-a="تطبيقات حجز تعمل الآن">booking apps running now</span></p>
+<p class="s3"><b>6</b><span data-a="أنظمة مبنية وشغالة">systems built</span></p>
 <p class="s3"><b>2</b><span data-a="محرّكان: للصالونات وللعيادات">engines: salon and clinic</span></p>
 </div>
 </section>
@@ -184,7 +210,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <h2 data-a="الأعمال">Projects</h2>
 <div class="g">
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="salon" data-mi="salon" width="640" height="400" aria-label="Lamsa salon walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="salon" data-mi="salon" width="640" height="400" aria-label="Lamsa salon walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="صالون لمسة النسائي">Lamsa Women&#x27;s Salon</h3>
 <p data-a="تختار العميلة الخدمة والموظفة والوقت في أقل من دقيقة، ويرى المالك يومه كله من شاشة واحدة.">Clients pick a service, stylist and time in under a minute. The owner sees the whole day on one screen.</p>
@@ -202,7 +228,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 }</code></pre></details>
 <div class="links"><a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a></div></div></article>
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="clinic" data-mi="clinic" width="640" height="400" aria-label="Al Andalus clinic walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="clinic" data-mi="clinic" width="640" height="400" aria-label="Al Andalus clinic walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="عيادات الأندلس الطبية">Al Andalus Medical Clinics</h3>
 <p data-a="اختيار التخصص والطبيب والموعد مع قائمة انتظار، ولوحة للموظفين بثلاثة أدوار.">Specialty, doctor, appointment and waiting list, with a three-role staff dashboard.</p>
@@ -219,9 +245,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
     `&lt;div class=&quot;slot ${s.available?&#x27;&#x27;:&#x27;taken&#x27;}&quot; data-t=&quot;${s.available?s.time:&#x27;&#x27;}&quot;&gt;${s.time}&lt;/div&gt;`
   ).join(&#x27;&#x27;) + &#x27;&lt;/div&gt;&#x27;;
 }</code></pre></details>
-<div class="links"><a href="https://github.com/ghalwash-dev/mawid-clinic-system" target="_blank" rel="noopener" data-a="الكود المصدري">Source code</a></div></div></article>
+<div class="links"><a href="https://mawid-polyclinic.onrender.com/" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a><a href="https://github.com/ghalwash-dev/mawid-clinic-system" target="_blank" rel="noopener" data-a="الكود المصدري">Source code</a></div></div></article>
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="crm" data-mi="crm" width="640" height="400" aria-label="Zakhm CRM walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="crm" data-mi="crm" width="640" height="400" aria-label="Zakhm CRM walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="زخم لإدارة علاقات العملاء">Zakhm CRM</h3>
 <p data-a="مسار للصفقات وسجل نشاط لكل عميل، مع معالجة التعديلين المتعارضين في اللحظة نفسها.">A deal pipeline and per-client activity log that handles two conflicting edits at once.</p>
@@ -239,9 +265,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
     push(l,&#x27;note&#x27;,App.t(&#x27;used&#x27;)+&#x27; (&#x27;+App.money(old)+&#x27;)&#x27;); save(); all();
   };
 }</code></pre></details>
-<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/crm/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
+<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/crm/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="invoice" data-mi="invoice" width="640" height="400" aria-label="Tax invoice generator walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="invoice" data-mi="invoice" width="640" height="400" aria-label="Tax invoice generator walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="مولّد الفواتير الضريبية">Tax Invoice Generator</h3>
 <p data-a="فاتورة بضريبة 15% تُطبع ملف PDF من المتصفح مباشرة، دون برامج.">Invoices with 15% VAT, printed to PDF straight from the browser with no software.</p>
@@ -255,9 +281,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
   document.getElementById(&#x27;tvat&#x27;).textContent = App.money(v);
   document.getElementById(&#x27;tg&#x27;).textContent   = App.money(s + v);
 }</code></pre></details>
-<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/invoice/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
+<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/invoice/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="tracking" data-mi="tracking" width="640" height="400" aria-label="Wassel shipment tracking walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="tracking" data-mi="tracking" width="640" height="400" aria-label="Wassel shipment tracking walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="وصّل للشحن">Wassel Shipping</h3>
 <p data-a="تتبّع برقم الشحنة وخط زمني، ورابط يفتحه العميل دون تسجيل.">Tracking by shipment number, a timeline, and a shared link that opens without sign-up.</p>
@@ -270,9 +296,9 @@ document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(fun
   return &#x27;&lt;li class=&quot;&#x27;+c+&#x27;&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;st&quot;&gt;&#x27;+n+&#x27;&lt;/span&gt;&#x27; +
          &#x27;&lt;span class=&quot;dt&quot;&gt;&#x27;+(i &lt;= s.stage ? s.dates[App.lang][i] : &#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;;
 }).join(&#x27;&#x27;);</code></pre></details>
-<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/tracking/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
+<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/tracking/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 <article class="card proj s4">
-<video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="restaurant" data-mi="restaurant" width="640" height="400" aria-label="Durra restaurant walkthrough"></video>
+<div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="restaurant" data-mi="restaurant" width="640" height="400" aria-label="Durra restaurant walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="مطعم دُرة">Durra Restaurant</h3>
 <p data-a="قائمة طعام وسلة ودفع يشمل الضريبة، وتتبّع للطلب عبر خمس مراحل.">Menu, cart and checkout with VAT, plus five-stage order tracking.</p>
@@ -288,7 +314,7 @@ document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(fun
   return s;
 }
 document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() + 7);</code></pre></details>
-<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/restaurant/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
+<div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/restaurant/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 </div>
 </section>
 <style>.ck li{display:flex;gap:12px;align-items:flex-start}.no svg{color:var(--mut)}.ck svg{color:var(--link)}</style>
@@ -412,6 +438,7 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <div class="row">
 <a class="btn p" href="mailto:mohamedgl764@gmail.com" data-a="راسلني بالبريد">Email me</a>
 <a class="btn" href="tel:+201016866053" data-a="اتصل بي">Call me</a>
+<a class="btn wa" data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="واتساب">WhatsApp</a>
 </div>
 <p><bdi dir="ltr">mohamedgl764@gmail.com</bdi></p>
 <p><bdi dir="ltr">+20 101 686 6053</bdi></p>
@@ -427,5 +454,6 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 </footer>
 <script src="media-v.js"></script><script src="media-i.js"></script>
 <script>(function(){var M=window.PM||{};document.querySelectorAll('[data-mv]').forEach(function(v){var k=v.dataset.mv;if(M.v&&M.v[k]){v.src=M.v[k];v.preload='metadata';}if(M.i&&M.i[k])v.poster=M.i[k];});document.querySelectorAll('[data-mi]:not([data-mv])').forEach(function(im){var k=im.dataset.mi;if(M.i&&M.i[k])im.src=M.i[k];});})();</script>
+<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('.vplay');if(!b)return;var w=b.parentNode,v=w.querySelector('video');if(!v)return;v.controls=true;v.muted=true;b.style.display='none';var p=v.play();if(p&&p.catch)p.catch(function(){});});})();</script>
 </body>
 </html>
