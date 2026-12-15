@@ -101,7 +101,7 @@ function apply(){const ar=lang==='ar';d.lang=lang;d.dir=ar?'rtl':'ltr';
 [['a','textContent'],['al','aria-label'],['aa','alt']].forEach(([k,p])=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const s='o'+k;if(e.dataset[s]===undefined)e.dataset[s]=p==='textContent'?e.textContent:e.getAttribute(p);const v=ar?e.dataset[k]:e.dataset[s];p==='textContent'?e.textContent=v:e.setAttribute(p,v)}));
 document.title=ar?'محمد أشرف غلوش | أنظمة حجز ولوحات تحكم':'Mohamed Ashraf Ghalwash | Booking systems and dashboards';var WA={en:'https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business.',ar:'https://wa.me/201016866053?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7+%D9%85%D8%AD%D9%85%D8%AF%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D8%AA%D9%81%D8%A7%D9%84%D9%8A%D9%88+%D8%A8%D8%AA%D8%A7%D8%B9%D9%83.+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%86%D8%B8%D8%A7%D9%85+%D8%AD%D8%AC%D8%B2+%D8%A3%D9%88+%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF+%D9%84%D8%B4%D8%BA%D9%84%D9%8A.'};document.querySelectorAll('[data-wa]').forEach(function(a){a.href=WA[ar?'ar':'en']});}
 addEventListener('DOMContentLoaded',()=>{apply();const $=i=>document.getElementById(i),nav=$('nav'),m=$('menu'),close=()=>{nav.classList.remove('open');m.setAttribute('aria-expanded',false)};
-$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';set(LK,lang);apply()};
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';set(LK,lang);apply();if(window.setPortfolioMedia)window.setPortfolioMedia(lang==='ar')};
 $('theme').onclick=()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';set('theme',d.dataset.theme)};
 m.onclick=()=>m.setAttribute('aria-expanded',nav.classList.toggle('open'));
 nav.onclick=e=>{if(e.target.closest('a'))close()};
@@ -217,7 +217,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="واجهة توفر لكل موظفة وخدمة ويوم: المنتقي ينط لأول يوم فيه معاد متاح، وقائمة انتظار تشتغل لما اليوم يكتمل.">Availability API per stylist, service and day: the picker jumps to the first day with an open slot, and a waitlist takes over when a day is full.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="صفحة حجز واحدة تخدم الصالون كاملًا، من اختيار الخدمة حتى آخر تقرير إيرادات.">One booking page runs the whole salon, from choosing a service to the latest revenue report.</p></details>
 <ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>No framework</li></ul>
-<details class="code"><summary>Code <span class="fn"> app.js · served by the app</span></summary><pre><code>async function firstDay(){
+<details class="code"><summary>Code&nbsp;<span class="fn"> app.js · served by the app</span></summary><pre><code>async function firstDay(){
   for (const d of days){
     if (d.closed) continue;
     const r = await api(`/api/availability?barberId=${S.barber.id}` +
@@ -235,7 +235,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="نقطة توفر لكل طبيب وتاريخ، والمواعيد المحجوزة تظهر معطّلة بدل ما تختفي، وقائمة انتظار تستلم الأيام المكتملة.">Availability endpoint per doctor and date; booked slots render disabled instead of hidden, and a waitlist catches the days that are full.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="تحتفظ ملفات المرضى بالحد الأدنى من البيانات فقط.">Patient files keep only the minimum data needed.</p></details>
 <ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>3 roles</li></ul>
-<details class="code"><summary>Code <span class="fn"> app.js · served by the app</span></summary><pre><code>async function loadSlots(){
+<details class="code"><summary>Code&nbsp;<span class="fn"> app.js · served by the app</span></summary><pre><code>async function loadSlots(){
   const av = (await J(`/api/availability?doctorId=${state.doc.id}` +
                       `&amp;date=${state.date}`)).b;
   if (!av || av.closed) { $(&#x27;#slotArea&#x27;).innerHTML = waitlistBox(); return; }
@@ -254,7 +254,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="حالة المسار وسجل نشاط لكل عميل، وحماية من تعارض التعديلين: يعرض القيمتين ويسأل أي نسخة تُحفظ ثم يكتب القرار في السجل.">Pipeline state plus a per-lead activity log, and an edit guard: when two edits collide it shows both values, asks which one to keep, then writes the choice to the trail.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="لو عدّل شخصان السجل نفسه في اللحظة نفسها، يسأل النظام أي نسخة تُحفظ بدل أن يكتب فوقها.">Two people editing the same record at once: the app asks which version to keep instead of overwriting it.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>localStorage</li><li>No framework</li></ul>
-<details class="code"><summary>Code <span class="fn"> demos/crm/index.html</span></summary><pre><code>function cflbar(){
+<details class="code"><summary>Code&nbsp;<span class="fn"> demos/crm/index.html</span></summary><pre><code>function cflbar(){
   var i=-1; leads.forEach(function(l,k){ if (l.cfl != null) i = k });
   if (i &lt; 0) return; var l = leads[i];
   document.getElementById(&#x27;cfk&#x27;).onclick = function(){
@@ -274,7 +274,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="البنود تعيد حساب المجموع والضريبة 15% والإجمالي مع كل حرف، والفاتورة تُطبع من المتصفح بورقة أنماط طباعة تحمل رقم الفاتورة والتاريخ والرقم الضريبي.">Line items recalculate subtotal, 15% VAT and total on every keystroke; the invoice prints from the browser through a print stylesheet, carrying invoice number, date and VAT number.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="البنود وضريبة 15% والإجمالي تتحدث أثناء الكتابة، والـPDF يحتفظ برقم الفاتورة وتاريخها.">Line items, 15% VAT and the total update as you type, and the PDF keeps the invoice number and date.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>VAT 15%</li><li>Print CSS</li><li>No backend</li></ul>
-<details class="code"><summary>Code <span class="fn"> demos/invoice/index.html</span></summary><pre><code>function totals(){
+<details class="code"><summary>Code&nbsp;<span class="fn"> demos/invoice/index.html</span></summary><pre><code>function totals(){
   var s = 0; st.rows.forEach(function(r){ s += r.q * r.p });
   var v = s * 0.15;
   document.getElementById(&#x27;tsub&#x27;).textContent = App.money(s);
@@ -290,7 +290,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="بحث برقم الشحنة، والتقدم محسوب من رقم المرحلة، وتاريخ لكل مرحلة، ورقم الشحنة محفوظ في الرابط ليقدر العميل يشارك الصفحة.">Lookup by shipment number, progress derived from the stage index, a date per stage, and the number written into the URL so the customer can share the page.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="كل شحنة تعرض مراحلها وتاريخ كل حركة، ورابط العميل يفتح دون كلمة سر.">Every shipment shows its stages and the date of each move, and the customer link opens without a password.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>URL state</li><li>Print view</li></ul>
-<details class="code"><summary>Code <span class="fn"> demos/tracking/index.html</span></summary><pre><code>document.getElementById(&#x27;pb&#x27;).style.width = (s.stage/4*100) + &#x27;%&#x27;;
+<details class="code"><summary>Code&nbsp;<span class="fn"> demos/tracking/index.html</span></summary><pre><code>document.getElementById(&#x27;pb&#x27;).style.width = (s.stage/4*100) + &#x27;%&#x27;;
 document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(function(n,i){
   var c = i &lt; s.stage ? &#x27;done&#x27; : i === s.stage ? &#x27;now&#x27; : &#x27;mut&#x27;;
   return &#x27;&lt;li class=&quot;&#x27;+c+&#x27;&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;st&quot;&gt;&#x27;+n+&#x27;&lt;/span&gt;&#x27; +
@@ -305,7 +305,7 @@ document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(fun
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="فلترة القائمة وحالة السلة، والمجموع الفرعي مع التوصيل وضريبة 15% قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Menu filtering, cart state, subtotal plus delivery and 15% VAT before checkout, then five order stages the customer can follow.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="السلة والضريبة ورسوم التوصيل قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Cart, VAT and delivery fee before confirming, then five order stages the customer can follow.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>Cart state</li><li>VAT + delivery</li></ul>
-<details class="code"><summary>Code <span class="fn"> demos/restaurant/index.html</span></summary><pre><code>function subtotal(){
+<details class="code"><summary>Code&nbsp;<span class="fn"> demos/restaurant/index.html</span></summary><pre><code>function subtotal(){
   var s = 0;
   for (var k in state.cart){
     var d = MENU.find(function(x){ return x.id === k });
@@ -452,8 +452,23 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 </div>
 
 </footer>
-<script src="media-v.js"></script><script src="media-i.js"></script>
-<script>(function(){var M=window.PM||{};document.querySelectorAll('[data-mv]').forEach(function(v){var k=v.dataset.mv;if(M.v&&M.v[k]){v.src=M.v[k];v.preload='metadata';}if(M.i&&M.i[k])v.poster=M.i[k];});document.querySelectorAll('[data-mi]:not([data-mv])').forEach(function(im){var k=im.dataset.mi;if(M.i&&M.i[k])im.src=M.i[k];});})();</script>
+<script src="media-v1.js"></script><script src="media-v2.js"></script><script src="media-va1.js"></script><script src="media-va2.js"></script><script src="media-i.js"></script><script src="media-ia.js"></script>
+<script>(function(){
+function pick(ar,key){var m=window.PM||{};return (ar?m[key+'a']:m[key])||m[key]||{}}
+window.setPortfolioMedia=function(ar){
+  var V=pick(ar,'v'),I=pick(ar,'i');
+  document.querySelectorAll('[data-mv]').forEach(function(v){
+    var k=v.dataset.mv; v.controls=false; try{v.pause()}catch(e){}
+    if(V[k]){v.src=V[k];v.preload='metadata'}
+    if(I[k])v.poster=I[k];
+    var b=v.parentNode.querySelector('.vplay'); if(b)b.style.display='';
+  });
+  document.querySelectorAll('[data-mi]:not([data-mv])').forEach(function(im){
+    var k=im.dataset.mi; if(I[k])im.src=I[k];
+  });
+};
+window.setPortfolioMedia(document.documentElement.lang==='ar');
+})();</script>
 <script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('.vplay');if(!b)return;var w=b.parentNode,v=w.querySelector('video');if(!v)return;v.controls=true;v.muted=true;b.style.display='none';var p=v.play();if(p&&p.catch)p.catch(function(){});});})();</script>
 </body>
 </html>
