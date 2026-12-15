@@ -108,6 +108,14 @@ nav.onclick=e=>{if(e.target.closest('a'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();m.focus()}})})})();
 </script>
 <style>.card.proj{display:flex;flex-direction:column}.card.proj .body{display:flex;flex-direction:column;flex:1}.card.proj .links{margin-top:auto}</style>
+<style>
+.card.proj .built{font-size:.92rem;line-height:1.55;color:var(--mut);margin:.5rem 0 0}
+.card.proj .built b{color:var(--ink)}
+.card.proj details.code{margin-top:.7rem;font-size:.85rem}
+.card.proj details.code summary{cursor:pointer;color:var(--mut)}
+.card.proj details.code .fn{font-family:ui-monospace,Menlo,monospace;font-size:.8em;opacity:.8}
+.card.proj details.code pre{margin:.6rem 0 0;background:var(--green);color:#EFE6D8;border-radius:10px;padding:12px 14px;overflow:auto;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
+</style>
 </head>
 <body>
 
@@ -178,50 +186,108 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="salon" data-mi="salon" width="640" height="400" aria-label="Lamsa salon walkthrough"></video>
 <div class="body">
-<h3 data-a="صالون لمسة النسائي">Lamsa Women's Salon</h3>
+<h3 data-a="صالون لمسة النسائي">Lamsa Women&#x27;s Salon</h3>
 <p data-a="تختار العميلة الخدمة والموظفة والوقت في أقل من دقيقة، ويرى المالك يومه كله من شاشة واحدة.">Clients pick a service, stylist and time in under a minute. The owner sees the whole day on one screen.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="واجهة توفر لكل موظفة وخدمة ويوم: المنتقي ينط لأول يوم فيه معاد متاح، وقائمة انتظار تشتغل لما اليوم يكتمل.">Availability API per stylist, service and day: the picker jumps to the first day with an open slot, and a waitlist takes over when a day is full.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="صفحة حجز واحدة تخدم الصالون كاملًا، من اختيار الخدمة حتى آخر تقرير إيرادات.">One booking page runs the whole salon, from choosing a service to the latest revenue report.</p></details>
-<ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li></ul>
+<ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>No framework</li></ul>
+<details class="code"><summary>Code <span class="fn"> app.js · served by the app</span></summary><pre><code>async function firstDay(){
+  for (const d of days){
+    if (d.closed) continue;
+    const r = await api(`/api/availability?barberId=${S.barber.id}` +
+                        `&amp;serviceId=${S.service.id}&amp;date=${d.date}`);
+    if (r.body.slots &amp;&amp; r.body.slots.some(s =&gt; s.available)) return d.date;
+  }
+  return (days.find(d =&gt; !d.closed) || {}).date;
+}</code></pre></details>
 <div class="links"><a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a></div></div></article>
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="clinic" data-mi="clinic" width="640" height="400" aria-label="Al Andalus clinic walkthrough"></video>
 <div class="body">
 <h3 data-a="عيادات الأندلس الطبية">Al Andalus Medical Clinics</h3>
 <p data-a="اختيار التخصص والطبيب والموعد مع قائمة انتظار، ولوحة للموظفين بثلاثة أدوار.">Specialty, doctor, appointment and waiting list, with a three-role staff dashboard.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="نقطة توفر لكل طبيب وتاريخ، والمواعيد المحجوزة تظهر معطّلة بدل ما تختفي، وقائمة انتظار تستلم الأيام المكتملة.">Availability endpoint per doctor and date; booked slots render disabled instead of hidden, and a waitlist catches the days that are full.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="تحتفظ ملفات المرضى بالحد الأدنى من البيانات فقط.">Patient files keep only the minimum data needed.</p></details>
-<ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li></ul>
+<ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>3 roles</li></ul>
+<details class="code"><summary>Code <span class="fn"> app.js · served by the app</span></summary><pre><code>async function loadSlots(){
+  const av = (await J(`/api/availability?doctorId=${state.doc.id}` +
+                      `&amp;date=${state.date}`)).b;
+  if (!av || av.closed) { $(&#x27;#slotArea&#x27;).innerHTML = waitlistBox(); return; }
+  const open = av.slots.filter(s=&gt;s.available);
+  if (!open.length) { $(&#x27;#slotArea&#x27;).innerHTML = waitlistBox(); return; }
+  $(&#x27;#slotArea&#x27;).innerHTML = &#x27;&lt;div class=&quot;slotgrid&quot;&gt;&#x27; + av.slots.map(s =&gt;
+    `&lt;div class=&quot;slot ${s.available?&#x27;&#x27;:&#x27;taken&#x27;}&quot; data-t=&quot;${s.available?s.time:&#x27;&#x27;}&quot;&gt;${s.time}&lt;/div&gt;`
+  ).join(&#x27;&#x27;) + &#x27;&lt;/div&gt;&#x27;;
+}</code></pre></details>
 <div class="links"><a href="https://github.com/ghalwash-dev/mawid-clinic-system" target="_blank" rel="noopener" data-a="الكود المصدري">Source code</a></div></div></article>
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="crm" data-mi="crm" width="640" height="400" aria-label="Zakhm CRM walkthrough"></video>
 <div class="body">
 <h3 data-a="زخم لإدارة علاقات العملاء">Zakhm CRM</h3>
 <p data-a="مسار للصفقات وسجل نشاط لكل عميل، مع معالجة التعديلين المتعارضين في اللحظة نفسها.">A deal pipeline and per-client activity log that handles two conflicting edits at once.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="حالة المسار وسجل نشاط لكل عميل، وحماية من تعارض التعديلين: يعرض القيمتين ويسأل أي نسخة تُحفظ ثم يكتب القرار في السجل.">Pipeline state plus a per-lead activity log, and an edit guard: when two edits collide it shows both values, asks which one to keep, then writes the choice to the trail.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="لو عدّل شخصان السجل نفسه في اللحظة نفسها، يسأل النظام أي نسخة تُحفظ بدل أن يكتب فوقها.">Two people editing the same record at once: the app asks which version to keep instead of overwriting it.</p></details>
-<ul class="tags"><li>JavaScript</li><li data-a="واجهة واحدة">Single interface</li></ul>
+<ul class="tags"><li>Vanilla JS</li><li>localStorage</li><li>No framework</li></ul>
+<details class="code"><summary>Code <span class="fn"> demos/crm/index.html</span></summary><pre><code>function cflbar(){
+  var i=-1; leads.forEach(function(l,k){ if (l.cfl != null) i = k });
+  if (i &lt; 0) return; var l = leads[i];
+  document.getElementById(&#x27;cfk&#x27;).onclick = function(){
+    push(l,&#x27;note&#x27;,App.t(&#x27;kept&#x27;)); l.cfl = null; save(); all();
+  };
+  document.getElementById(&#x27;cfu&#x27;).onclick = function(){
+    var old = l.v; l.v = l.cfl; l.cfl = null;
+    push(l,&#x27;note&#x27;,App.t(&#x27;used&#x27;)+&#x27; (&#x27;+App.money(old)+&#x27;)&#x27;); save(); all();
+  };
+}</code></pre></details>
 <div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/crm/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="invoice" data-mi="invoice" width="640" height="400" aria-label="Tax invoice generator walkthrough"></video>
 <div class="body">
 <h3 data-a="مولّد الفواتير الضريبية">Tax Invoice Generator</h3>
 <p data-a="فاتورة بضريبة 15% تُطبع ملف PDF من المتصفح مباشرة، دون برامج.">Invoices with 15% VAT, printed to PDF straight from the browser with no software.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="البنود تعيد حساب المجموع والضريبة 15% والإجمالي مع كل حرف، والفاتورة تُطبع من المتصفح بورقة أنماط طباعة تحمل رقم الفاتورة والتاريخ والرقم الضريبي.">Line items recalculate subtotal, 15% VAT and total on every keystroke; the invoice prints from the browser through a print stylesheet, carrying invoice number, date and VAT number.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="البنود وضريبة 15% والإجمالي تتحدث أثناء الكتابة، والـPDF يحتفظ برقم الفاتورة وتاريخها.">Line items, 15% VAT and the total update as you type, and the PDF keeps the invoice number and date.</p></details>
-<ul class="tags"><li data-a="فوترة">Invoicing</li><li>PDF</li></ul>
+<ul class="tags"><li>Vanilla JS</li><li>VAT 15%</li><li>Print CSS</li><li>No backend</li></ul>
+<details class="code"><summary>Code <span class="fn"> demos/invoice/index.html</span></summary><pre><code>function totals(){
+  var s = 0; st.rows.forEach(function(r){ s += r.q * r.p });
+  var v = s * 0.15;
+  document.getElementById(&#x27;tsub&#x27;).textContent = App.money(s);
+  document.getElementById(&#x27;tvat&#x27;).textContent = App.money(v);
+  document.getElementById(&#x27;tg&#x27;).textContent   = App.money(s + v);
+}</code></pre></details>
 <div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/invoice/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="tracking" data-mi="tracking" width="640" height="400" aria-label="Wassel shipment tracking walkthrough"></video>
 <div class="body">
 <h3 data-a="وصّل للشحن">Wassel Shipping</h3>
 <p data-a="تتبّع برقم الشحنة وخط زمني، ورابط يفتحه العميل دون تسجيل.">Tracking by shipment number, a timeline, and a shared link that opens without sign-up.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="بحث برقم الشحنة، والتقدم محسوب من رقم المرحلة، وتاريخ لكل مرحلة، ورقم الشحنة محفوظ في الرابط ليقدر العميل يشارك الصفحة.">Lookup by shipment number, progress derived from the stage index, a date per stage, and the number written into the URL so the customer can share the page.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="كل شحنة تعرض مراحلها وتاريخ كل حركة، ورابط العميل يفتح دون كلمة سر.">Every shipment shows its stages and the date of each move, and the customer link opens without a password.</p></details>
-<ul class="tags"><li data-a="تتبّع">Tracking</li><li data-a="رابط مشترك">Shared link</li></ul>
+<ul class="tags"><li>Vanilla JS</li><li>URL state</li><li>Print view</li></ul>
+<details class="code"><summary>Code <span class="fn"> demos/tracking/index.html</span></summary><pre><code>document.getElementById(&#x27;pb&#x27;).style.width = (s.stage/4*100) + &#x27;%&#x27;;
+document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(function(n,i){
+  var c = i &lt; s.stage ? &#x27;done&#x27; : i === s.stage ? &#x27;now&#x27; : &#x27;mut&#x27;;
+  return &#x27;&lt;li class=&quot;&#x27;+c+&#x27;&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;st&quot;&gt;&#x27;+n+&#x27;&lt;/span&gt;&#x27; +
+         &#x27;&lt;span class=&quot;dt&quot;&gt;&#x27;+(i &lt;= s.stage ? s.dates[App.lang][i] : &#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;;
+}).join(&#x27;&#x27;);</code></pre></details>
 <div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/tracking/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
 <article class="card proj s4">
 <video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" controls muted playsinline preload="none" data-mv="restaurant" data-mi="restaurant" width="640" height="400" aria-label="Durra restaurant walkthrough"></video>
 <div class="body">
 <h3 data-a="مطعم دُرة">Durra Restaurant</h3>
 <p data-a="قائمة طعام وسلة ودفع يشمل الضريبة، وتتبّع للطلب عبر خمس مراحل.">Menu, cart and checkout with VAT, plus five-stage order tracking.</p>
+<p class="built"><b data-a="اتبنى">Built</b> <span data-a="فلترة القائمة وحالة السلة، والمجموع الفرعي مع التوصيل وضريبة 15% قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Menu filtering, cart state, subtotal plus delivery and 15% VAT before checkout, then five order stages the customer can follow.</span></p>
 <details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="السلة والضريبة ورسوم التوصيل قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Cart, VAT and delivery fee before confirming, then five order stages the customer can follow.</p></details>
-<ul class="tags"><li data-a="طلبات">Ordering</li><li data-a="تتبّع حي">Live tracking</li></ul>
+<ul class="tags"><li>Vanilla JS</li><li>Cart state</li><li>VAT + delivery</li></ul>
+<details class="code"><summary>Code <span class="fn"> demos/restaurant/index.html</span></summary><pre><code>function subtotal(){
+  var s = 0;
+  for (var k in state.cart){
+    var d = MENU.find(function(x){ return x.id === k });
+    s += d.price * state.cart[k];
+  }
+  return s;
+}
+document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() + 7);</code></pre></details>
 <div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/restaurant/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a href="#contact" data-a="اطلب نظامًا مثله">Request one like this</a></div></div></article>
 </div>
 </section>
@@ -362,4 +428,4 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <script src="media-v.js"></script><script src="media-i.js"></script>
 <script>(function(){var M=window.PM||{};document.querySelectorAll('[data-mv]').forEach(function(v){var k=v.dataset.mv;if(M.v&&M.v[k]){v.src=M.v[k];v.preload='metadata';}if(M.i&&M.i[k])v.poster=M.i[k];});document.querySelectorAll('[data-mi]:not([data-mv])').forEach(function(im){var k=im.dataset.mi;if(M.i&&M.i[k])im.src=M.i[k];});})();</script>
 </body>
-  </html>
+</html>
