@@ -149,10 +149,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <a class="logo" href="#top"><b aria-hidden="true">MG</b><span data-a="محمد غلوش">Mohamed Ghalwash</span></a>
 <nav id="nav" aria-label="Main" data-al="التنقل الرئيسي">
 <a href="#work" data-a="الأعمال">Work</a>
-<a href="#experience" data-a="الخبرة">Experience</a>
-<a href="#skills" data-a="المهارات">Skills</a>
-<a href="#cv" data-a="السيرة">CV</a>
-<a href="#pricing" data-a="الأسعار">Pricing</a>
+<a href="#pricing" data-a="الخدمة والسعر">Pricing</a>
+<a href="#evidence" data-a="الإثبات">Evidence</a>
 <a href="#about" data-a="نبذة">About</a>
 <a href="#contact" data-a="تواصل">Contact</a>
 </nav>
@@ -182,29 +180,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <div class="hshot"><img data-mi="salon" alt="Lamsa Salon booking page" data-aa="صفحة حجز صالون لمسة" width="900" height="563"><p class="cap" data-a="صالون لمسة · صفحة الحجز وهي شغالة">Lamsa Salon · the booking page as it runs</p></div>
 </div>
 </section>
-<section id="features">
-<div class="wrap">
-<h2 data-a="ما الذي تحصل عليه">What you get</h2>
-<div class="g">
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H8m12 6H10m10 6H8M5 9l-3 3 3 3"/></svg><span data-a="عربي من اليمين لليسار منذ البداية، لا قالب مُعدَّل بالعافية.">Arabic right-to-left from the start, not a patched template.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span data-a="Node.js وSQLite دون مكتبات تشغيل خارجية، فلا تحديثات تُعطّل موقعك.">Node.js and SQLite with no runtime libraries, so no update breaks your site.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-a="تطبيق ويب تقدّمي يُثبَّت على الجوال ويفتح كأي تطبيق.">A PWA that installs on the phone and opens like an app.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg><span data-a="لوحة تحكم عربية كاملة لصاحب النشاط.">A complete Arabic dashboard for the business owner.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4m6-8l5 4-5 4"/></svg><span data-a="الكود ملكك، دون اشتراك شهري.">You own the code. No monthly subscription.</span></p>
-<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-a="تسليم خلال أيام، لا شهور.">Delivered in days, not months.</span></p>
-
-
-</div>
-</div>
-</section>
-<section id="stats" aria-label="Key numbers" data-al="أرقام أساسية">
-<div class="wrap g stats">
-<p class="s3"><b>120</b><span data-a="اختبارًا آليًا على محرك الحجز">automated tests on the booking engine</span></p>
-<p class="s3"><b>0</b><span data-a="مكتبات خارجية عند التشغيل">external runtime libraries</span></p>
-<p class="s3"><b>6</b><span data-a="أنظمة مبنية وشغالة">systems built</span></p>
-<p class="s3"><b>2</b><span data-a="محرّكان: للصالونات وللعيادات">engines: salon and clinic</span></p>
-</div>
-</section>
 <section id="work">
 <div class="wrap">
 <h2 data-a="الأعمال">Projects</h2>
@@ -215,7 +190,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <h3 data-a="صالون لمسة النسائي">Lamsa Women&#x27;s Salon</h3>
 <p data-a="تختار العميلة الخدمة والموظفة والوقت في أقل من دقيقة، ويرى المالك يومه كله من شاشة واحدة.">Clients pick a service, stylist and time in under a minute. The owner sees the whole day on one screen.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="واجهة توفر لكل موظفة وخدمة ويوم: المنتقي ينط لأول يوم فيه معاد متاح، وقائمة انتظار تشتغل لما اليوم يكتمل.">Availability API per stylist, service and day: the picker jumps to the first day with an open slot, and a waitlist takes over when a day is full.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="صفحة حجز واحدة تخدم الصالون كاملًا، من اختيار الخدمة حتى آخر تقرير إيرادات.">One booking page runs the whole salon, from choosing a service to the latest revenue report.</p></details>
 <ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>No framework</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> app.js · served by the app</span></summary><pre><code>async function firstDay(){
   for (const d of days){
@@ -226,14 +200,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
   }
   return (days.find(d =&gt; !d.closed) || {}).date;
 }</code></pre></details>
-<div class="links"><a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a></div></div></article>
+<div class="links"><a href="https://salon-lamsa.onrender.com" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 <article class="card proj s4">
 <div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="clinic" data-mi="clinic" width="640" height="400" aria-label="Al Andalus clinic walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="عيادات الأندلس الطبية">Al Andalus Medical Clinics</h3>
 <p data-a="اختيار التخصص والطبيب والموعد مع قائمة انتظار، ولوحة للموظفين بثلاثة أدوار.">Specialty, doctor, appointment and waiting list, with a three-role staff dashboard.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="نقطة توفر لكل طبيب وتاريخ، والمواعيد المحجوزة تظهر معطّلة بدل ما تختفي، وقائمة انتظار تستلم الأيام المكتملة.">Availability endpoint per doctor and date; booked slots render disabled instead of hidden, and a waitlist catches the days that are full.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="تحتفظ ملفات المرضى بالحد الأدنى من البيانات فقط.">Patient files keep only the minimum data needed.</p></details>
 <ul class="tags"><li>Node.js</li><li>SQLite</li><li>RTL</li><li>3 roles</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> app.js · served by the app</span></summary><pre><code>async function loadSlots(){
   const av = (await J(`/api/availability?doctorId=${state.doc.id}` +
@@ -245,14 +218,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
     `&lt;div class=&quot;slot ${s.available?&#x27;&#x27;:&#x27;taken&#x27;}&quot; data-t=&quot;${s.available?s.time:&#x27;&#x27;}&quot;&gt;${s.time}&lt;/div&gt;`
   ).join(&#x27;&#x27;) + &#x27;&lt;/div&gt;&#x27;;
 }</code></pre></details>
-<div class="links"><a href="https://mawid-polyclinic.onrender.com/" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a><a href="https://github.com/ghalwash-dev/mawid-clinic-system" target="_blank" rel="noopener" data-a="الكود المصدري">Source code</a></div></div></article>
+<div class="links"><a href="https://mawid-polyclinic.onrender.com/" target="_blank" rel="noopener" data-a="جرّب النظام">Try the system</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 <article class="card proj s4">
 <div class="vwrap"><video class="media" style="width:100%;height:auto;display:block;aspect-ratio:8/5" muted playsinline preload="none" data-mv="crm" data-mi="crm" width="640" height="400" aria-label="Zakhm CRM walkthrough"></video><button class="vplay" type="button" aria-label="Play walkthrough" data-al="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
 <div class="body">
 <h3 data-a="زخم لإدارة علاقات العملاء">Zakhm CRM</h3>
 <p data-a="مسار للصفقات وسجل نشاط لكل عميل، مع معالجة التعديلين المتعارضين في اللحظة نفسها.">A deal pipeline and per-client activity log that handles two conflicting edits at once.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="حالة المسار وسجل نشاط لكل عميل، وحماية من تعارض التعديلين: يعرض القيمتين ويسأل أي نسخة تُحفظ ثم يكتب القرار في السجل.">Pipeline state plus a per-lead activity log, and an edit guard: when two edits collide it shows both values, asks which one to keep, then writes the choice to the trail.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="لو عدّل شخصان السجل نفسه في اللحظة نفسها، يسأل النظام أي نسخة تُحفظ بدل أن يكتب فوقها.">Two people editing the same record at once: the app asks which version to keep instead of overwriting it.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>localStorage</li><li>No framework</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> demos/crm/index.html</span></summary><pre><code>function cflbar(){
   var i=-1; leads.forEach(function(l,k){ if (l.cfl != null) i = k });
@@ -272,7 +244,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <h3 data-a="مولّد الفواتير الضريبية">Tax Invoice Generator</h3>
 <p data-a="فاتورة بضريبة 15% تُطبع ملف PDF من المتصفح مباشرة، دون برامج.">Invoices with 15% VAT, printed to PDF straight from the browser with no software.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="البنود تعيد حساب المجموع والضريبة 15% والإجمالي مع كل حرف، والفاتورة تُطبع من المتصفح بورقة أنماط طباعة تحمل رقم الفاتورة والتاريخ والرقم الضريبي.">Line items recalculate subtotal, 15% VAT and total on every keystroke; the invoice prints from the browser through a print stylesheet, carrying invoice number, date and VAT number.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="البنود وضريبة 15% والإجمالي تتحدث أثناء الكتابة، والـPDF يحتفظ برقم الفاتورة وتاريخها.">Line items, 15% VAT and the total update as you type, and the PDF keeps the invoice number and date.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>VAT 15%</li><li>Print CSS</li><li>No backend</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> demos/invoice/index.html</span></summary><pre><code>function totals(){
   var s = 0; st.rows.forEach(function(r){ s += r.q * r.p });
@@ -288,7 +259,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open
 <h3 data-a="وصّل للشحن">Wassel Shipping</h3>
 <p data-a="تتبّع برقم الشحنة وخط زمني، ورابط يفتحه العميل دون تسجيل.">Tracking by shipment number, a timeline, and a shared link that opens without sign-up.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="بحث برقم الشحنة، والتقدم محسوب من رقم المرحلة، وتاريخ لكل مرحلة، ورقم الشحنة محفوظ في الرابط ليقدر العميل يشارك الصفحة.">Lookup by shipment number, progress derived from the stage index, a date per stage, and the number written into the URL so the customer can share the page.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="كل شحنة تعرض مراحلها وتاريخ كل حركة، ورابط العميل يفتح دون كلمة سر.">Every shipment shows its stages and the date of each move, and the customer link opens without a password.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>URL state</li><li>Print view</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> demos/tracking/index.html</span></summary><pre><code>document.getElementById(&#x27;pb&#x27;).style.width = (s.stage/4*100) + &#x27;%&#x27;;
 document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(function(n,i){
@@ -303,7 +273,6 @@ document.getElementById(&#x27;steps&#x27;).innerHTML = D.steps[App.lang].map(fun
 <h3 data-a="مطعم دُرة">Durra Restaurant</h3>
 <p data-a="قائمة طعام وسلة ودفع يشمل الضريبة، وتتبّع للطلب عبر خمس مراحل.">Menu, cart and checkout with VAT, plus five-stage order tracking.</p>
 <p class="built"><b data-a="اتبنى">Built</b> <span data-a="فلترة القائمة وحالة السلة، والمجموع الفرعي مع التوصيل وضريبة 15% قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Menu filtering, cart state, subtotal plus delivery and 15% VAT before checkout, then five order stages the customer can follow.</span></p>
-<details><summary data-a="اقرأ المزيد">Read more</summary><p data-a="السلة والضريبة ورسوم التوصيل قبل التأكيد، ثم خمس مراحل يتابعها العميل.">Cart, VAT and delivery fee before confirming, then five order stages the customer can follow.</p></details>
 <ul class="tags"><li>Vanilla JS</li><li>Cart state</li><li>VAT + delivery</li></ul>
 <details class="code"><summary>Code&nbsp;<span class="fn"> demos/restaurant/index.html</span></summary><pre><code>function subtotal(){
   var s = 0;
@@ -317,60 +286,6 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <div class="links"><a href="https://ghalwash-dev.github.io/portfolio/demos/restaurant/" target="_blank" rel="noopener" data-a="جرّبه">Try it</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="اطلب عرضًا على واتساب">Ask for a quote</a></div></div></article>
 </div>
 </section>
-<style>.ck li{display:flex;gap:12px;align-items:flex-start}.no svg{color:var(--mut)}.ck svg{color:var(--link)}</style>
-<section id="experience">
-<div class="wrap split">
-<h2 data-a="الخبرة">Experience</h2>
-<ol class="tl col">
-<li><p class="mut" data-a="2026 حتى الآن">2026 to present</p>
-<h3 data-a="مطوّر ويب مستقل">Freelance Web Developer</h3>
-<p data-a="بناء أنظمة حجز ولوحات تحكم باستخدام Node.js للصالونات والعيادات.">Building booking systems and dashboards with Node.js for salons and clinics.</p></li>
-<li><p class="mut" data-a="2025 حتى الآن">2025 to present</p>
-<h3 data-a="مدرّس لغة إنجليزية، دروس خاصة">Private English Tutor</h3>
-<p data-a="تدريس فردي وجماعي للمرحلتين الابتدائية والإعدادية، مع متابعة مستوى كل طالب.">One-to-one and group lessons for primary and preparatory students, tracking each learner's progress.</p></li>
-<li><p class="mut" data-a="من 2024 إلى 2025">2024 to 2025</p>
-<h3 data-a="مدرّس لغة إنجليزية، المرحلتان الابتدائية والإعدادية">English Teacher, primary and preparatory</h3>
-<p data-a="التدريس داخل المدرسة، وتخطيط الدروس، وتقييم الطلاب.">Classroom teaching, lesson planning and student assessment.</p></li>
-</ol>
-</div>
-</section>
-<section id="education">
-<div class="wrap">
-<h2 data-a="التعليم والشهادات">Education &amp; certificates</h2>
-<div class="g">
-<div class="card s8"><p class="mut" data-a="من 2020 إلى 2024">2020 to 2024</p>
-<h3 data-a="ليسانس الآداب والتربية، قسم اللغة الإنجليزية">Bachelor of Arts and Education, English</h3>
-<p data-a="جامعة الأزهر، القاهرة، مصر">Al-Azhar University, Cairo, Egypt</p></div>
-<div class="card s4"><h3 data-a="اللغات">Languages</h3><p data-a="العربية والإنجليزية">Arabic and English</p></div>
-</div>
-</div>
-</section>
-<section id="skills">
-<div class="wrap">
-<h2 data-a="المهارات والتقنيات">Skills &amp; stack</h2>
-<div class="g">
-
-<div class="card s3"><h3 data-a="الخادم">Backend</h3><ul class="tags"><li>Node.js</li><li>REST APIs</li><li data-a="المصادقة والصلاحيات">Authentication and roles</li><li data-a="تقييد محاولات الدخول">Login rate limiting</li><li data-a="التحقق من المدخلات">Input validation</li></ul></div>
-<div class="card s3"><h3 data-a="قواعد البيانات">Databases</h3><ul class="tags"><li data-a="SQLite المدمج">Built-in SQLite</li><li data-a="منع الحجز المزدوج">Double-booking prevention</li><li data-a="نسخ احتياطي مستمر">Continuous backup</li><li data-a="الاستعادة بعد إعادة النشر">Restore after redeploy</li></ul></div>
-<div class="card s3"><h3 data-a="الواجهات">Frontend</h3><ul class="tags"><li>JavaScript</li><li>HTML / CSS</li><li data-a="تخطيط من اليمين لليسار">RTL layout</li><li data-a="تطبيق يُثبَّت على الجوال">Installable PWA</li></ul></div>
-<div class="card s3"><h3 data-a="الجودة والتسليم">Quality and delivery</h3><ul class="tags"><li data-a="اختبارات آلية">Automated tests</li><li data-a="ترويسات الأمان">Security headers</li><li>Docker</li><li data-a="فحص إمكانية الوصول">Accessibility checks</li><li data-a="توثيق بالعربية والإنجليزية">Arabic and English docs</li></ul></div>
-</div>
-</div>
-</section>
-<section id="cv">
-<div class="wrap">
-<h2 data-a="السيرة الذاتية">CV</h2>
-<div class="g">
-<p class="s12" data-a="صفحة واحدة بالعربية أو الإنجليزية. اطّلع عليها أولًا أو حمّلها مباشرة.">One page, in Arabic or English. Preview it first or download it straight away.</p>
-<div class="card s6"><h3 data-a="النسخة الإنجليزية">English version</h3><div class="row">
-<a class="btn p" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV.pdf" download data-a="تحميل">Download</a>
-<a class="btn" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV.pdf" target="_blank" rel="noopener" data-a="معاينة">Preview</a></div></div>
-<div class="card s6"><h3 data-a="النسخة العربية">Arabic version</h3><div class="row">
-<a class="btn p" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV-AR.pdf" download data-a="تحميل">Download</a>
-<a class="btn" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV-AR.pdf" target="_blank" rel="noopener" data-a="معاينة">Preview</a></div></div>
-</div>
-</div>
-</section>
 <section id="pricing">
 <div class="wrap">
 <h2 data-a="الأسعار">Pricing</h2>
@@ -381,7 +296,7 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <div class="card hot s4"><h3 data-a="نظام حجز">Booking system</h3><p class="price" data-a="4,000 – 12,000 ر.س">SAR 4,000 – 12,000</p>
 <p class="mut" data-a="الأنسب للصالونات والعيادات">Best for salons and clinics</p>
 <p data-a="حجز إلكتروني بالموظفين والخدمات، ولوحة تحكم، وواجهة عربية، ومنع الحجز المزدوج.">Online booking by staff and service, a dashboard, RTL and double-booking prevention.</p>
-<div class="links"><a class="btn p" href="#contact" data-a="اطلب عرض سعر">Ask for a quote</a></div></div>
+<div class="links"><a class="btn p" href="#contact" data-a="ابدأ التنفيذ">Start the build</a></div></div>
 
 <div class="card s4"><h3 data-a="لوحة تحكم أو تطبيق مخصّص">Custom dashboard or app</h3><p class="price" data-a="من 6,000 ر.س">From SAR 6,000</p>
 <p data-a="صلاحيات وتقارير واستيراد وتصدير، مبنية حول طريقة عملك.">Roles, reports, import and export, built around the way you work.</p>
@@ -389,8 +304,31 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <p class="s12 mut" data-a="أسعار البداية مبنية على السوق السعودي.">Starting prices are set for the Saudi market.</p>
 </div>
 </div>
+
+<div class="wrap">
+<h2 data-a="ما الذي تحصل عليه">What you get</h2>
+<div class="g">
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H8m12 6H10m10 6H8M5 9l-3 3 3 3"/></svg><span data-a="عربي من اليمين لليسار منذ البداية، لا قالب مُعدَّل بالعافية.">Arabic right-to-left from the start, not a patched template.</span></p>
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span data-a="Node.js وSQLite دون مكتبات تشغيل خارجية، فلا تحديثات تُعطّل موقعك.">Node.js and SQLite with no runtime libraries, so no update breaks your site.</span></p>
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-a="تطبيق ويب تقدّمي يُثبَّت على الجوال ويفتح كأي تطبيق.">A PWA that installs on the phone and opens like an app.</span></p>
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg><span data-a="لوحة تحكم عربية كاملة لصاحب النشاط.">A complete Arabic dashboard for the business owner.</span></p>
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4m6-8l5 4-5 4"/></svg><span data-a="الكود ملكك، دون اشتراك شهري.">You own the code. No monthly subscription.</span></p>
+<p class="card feat s3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-a="تسليم خلال أيام، لا شهور.">Delivered in days, not months.</span></p>
+
+
+</div>
+</div>
+
 </section>
 <section id="evidence">
+<div class="wrap g stats">
+<p class="s3"><b>120</b><span data-a="اختبارًا آليًا على محرك الحجز">automated tests on the booking engine</span></p>
+<p class="s3"><b>0</b><span data-a="مكتبات خارجية عند التشغيل">external runtime libraries</span></p>
+<p class="s3"><b>6</b><span data-a="أنظمة مبنية وشغالة">systems built</span></p>
+<p class="s3"><b>2</b><span data-a="محرّكان: للصالونات وللعيادات">engines: salon and clinic</span></p>
+</div>
+
+
 <div class="wrap">
 <h2 data-a="الأدلة">Evidence</h2>
 <div class="g">
@@ -417,6 +355,59 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <p class="lead" data-a="أنا مطوّر ويب من مصر. أبني أدوات صغيرة للأنشطة التي ما زالت تستقبل حجوزاتها بالهاتف: صفحة حجز للعملاء، ولوحة يومية للمالك، وفواتير.">I'm a web developer from Egypt. I build small tools for businesses that still take bookings by phone: a booking page for customers, a daily dashboard for the owner, and invoices.</p>
 
 <p class="lead" data-a="الواجهة عربية أولًا ومعها الإنجليزية، وأكتب نصوصها وتوثيقها بنفسي باللغتين.">Arabic comes first, with English alongside, and I write the interface text and documentation in both myself.</p></div>
+</div>
+
+
+<div class="wrap split">
+<h2 data-a="الخبرة">Experience</h2>
+<ol class="tl col">
+<li><p class="mut" data-a="2026 حتى الآن">2026 to present</p>
+<h3 data-a="مطوّر ويب مستقل">Freelance Web Developer</h3>
+<p data-a="بناء أنظمة حجز ولوحات تحكم باستخدام Node.js للصالونات والعيادات.">Building booking systems and dashboards with Node.js for salons and clinics.</p></li>
+<li><p class="mut" data-a="2025 حتى الآن">2025 to present</p>
+<h3 data-a="مدرّس لغة إنجليزية، دروس خاصة">Private English Tutor</h3>
+<p data-a="تدريس فردي وجماعي للمرحلتين الابتدائية والإعدادية، مع متابعة مستوى كل طالب.">One-to-one and group lessons for primary and preparatory students, tracking each learner's progress.</p></li>
+<li><p class="mut" data-a="من 2024 إلى 2025">2024 to 2025</p>
+<h3 data-a="مدرّس لغة إنجليزية، المرحلتان الابتدائية والإعدادية">English Teacher, primary and preparatory</h3>
+<p data-a="التدريس داخل المدرسة، وتخطيط الدروس، وتقييم الطلاب.">Classroom teaching, lesson planning and student assessment.</p></li>
+</ol>
+</div>
+
+
+<div class="wrap">
+<h2 data-a="التعليم والشهادات">Education &amp; certificates</h2>
+<div class="g">
+<div class="card s8"><p class="mut" data-a="من 2020 إلى 2024">2020 to 2024</p>
+<h3 data-a="ليسانس الآداب والتربية، قسم اللغة الإنجليزية">Bachelor of Arts and Education, English</h3>
+<p data-a="جامعة الأزهر، القاهرة، مصر">Al-Azhar University, Cairo, Egypt</p></div>
+<div class="card s4"><h3 data-a="اللغات">Languages</h3><p data-a="العربية والإنجليزية">Arabic and English</p></div>
+</div>
+</div>
+
+
+<div class="wrap">
+<h2 data-a="المهارات والتقنيات">Skills &amp; stack</h2>
+<div class="g">
+
+<div class="card s3"><h3 data-a="الخادم">Backend</h3><ul class="tags"><li>Node.js</li><li>REST APIs</li><li data-a="المصادقة والصلاحيات">Authentication and roles</li><li data-a="تقييد محاولات الدخول">Login rate limiting</li><li data-a="التحقق من المدخلات">Input validation</li></ul></div>
+<div class="card s3"><h3 data-a="قواعد البيانات">Databases</h3><ul class="tags"><li data-a="SQLite المدمج">Built-in SQLite</li><li data-a="منع الحجز المزدوج">Double-booking prevention</li><li data-a="نسخ احتياطي مستمر">Continuous backup</li><li data-a="الاستعادة بعد إعادة النشر">Restore after redeploy</li></ul></div>
+<div class="card s3"><h3 data-a="الواجهات">Frontend</h3><ul class="tags"><li>JavaScript</li><li>HTML / CSS</li><li data-a="تخطيط من اليمين لليسار">RTL layout</li><li data-a="تطبيق يُثبَّت على الجوال">Installable PWA</li></ul></div>
+<div class="card s3"><h3 data-a="الجودة والتسليم">Quality and delivery</h3><ul class="tags"><li data-a="اختبارات آلية">Automated tests</li><li data-a="ترويسات الأمان">Security headers</li><li>Docker</li><li data-a="فحص إمكانية الوصول">Accessibility checks</li><li data-a="توثيق بالعربية والإنجليزية">Arabic and English docs</li></ul></div>
+</div>
+</div>
+
+
+<div class="wrap">
+<h2 data-a="السيرة الذاتية">CV</h2>
+<div class="g">
+<p class="s12" data-a="صفحة واحدة بالعربية أو الإنجليزية. اطّلع عليها أولًا أو حمّلها مباشرة.">One page, in Arabic or English. Preview it first or download it straight away.</p>
+<div class="card s6"><h3 data-a="النسخة الإنجليزية">English version</h3><div class="row">
+<a class="btn p" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV.pdf" download data-a="تحميل">Download</a>
+<a class="btn" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV.pdf" target="_blank" rel="noopener" data-a="معاينة">Preview</a></div></div>
+<div class="card s6"><h3 data-a="النسخة العربية">Arabic version</h3><div class="row">
+<a class="btn p" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV-AR.pdf" download data-a="تحميل">Download</a>
+<a class="btn" href="https://ghalwash-dev.github.io/portfolio/Mohamed-Ghalwash-CV-AR.pdf" target="_blank" rel="noopener" data-a="معاينة">Preview</a></div></div>
+</div>
 </div>
 </section>
 <section id="faq">
@@ -448,7 +439,7 @@ document.getElementById(&#x27;cbtotal&#x27;).textContent = App.money(subtotal() 
 <footer>
 <div class="wrap row" style="padding-block:32px;justify-content:space-between;border-top:1px solid var(--line)">
 <p class="mut" data-a="© 2026 محمد أشرف غلوش">© 2026 Mohamed Ashraf Ghalwash</p>
-<div class="links"><a href="mailto:mohamedgl764@gmail.com" data-a="البريد">Email</a><a href="https://github.com/ghalwash-dev" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamed-ashraf-144a8a20b" target="_blank" rel="noopener">LinkedIn</a><a href="https://ghalwash-dev.github.io/portfolio/cases/" target="_blank" rel="noopener" data-a="دراسة الحالة">Case study</a><a href="#top" data-a="العودة للأعلى">Back to top</a></div>
+<div class="links"><a href="mailto:mohamedgl764@gmail.com" data-a="البريد">Email</a><a href="https://github.com/ghalwash-dev" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamed-ashraf-144a8a20b" target="_blank" rel="noopener">LinkedIn</a><a data-wa href="https://wa.me/201016866053?text=Hi+Mohamed%2C+I+saw+your+portfolio.+I+want+a+booking+system+or+dashboard+for+my+business." target="_blank" rel="noopener" data-a="واتساب">WhatsApp</a><a href="#top" data-a="العودة للأعلى">Back to top</a></div>
 </div>
 
 </footer>
